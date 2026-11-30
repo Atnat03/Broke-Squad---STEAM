@@ -25,12 +25,12 @@ MonoBehaviour:
       Icon: {fileID: 21300000, guid: 770f05e22d18fd849912136c5a53566d, type: 3}
     IsItem: 1
     TooltipInHand:
-      Message: Break walls
+      Message: Break Wall
       Icon: {fileID: 21300000, guid: 8ae8f158311cc8642a15ba853aef5b8c, type: 3}
     _requiresItemModule: 1
     _tooltipWithItem:
-      Message: 
-      Icon: {fileID: 0}
+      Message: Recharge
+      Icon: {fileID: 21300000, guid: cbf4aff0f9ca4fc4487c1988fb98daf6, type: 3}
     _requiredModule:
       rid: 7693030253545914594
   Weight: 1
@@ -65,6 +65,7 @@ MonoBehaviour:
         _minVelocityForDamage: 3
         _damage: 10
         _canDamagePlayer: 1
+        _destroyOnApplyDamage: 0
     - rid: 7202345609054912652
       type: {class: BreakThingsModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
