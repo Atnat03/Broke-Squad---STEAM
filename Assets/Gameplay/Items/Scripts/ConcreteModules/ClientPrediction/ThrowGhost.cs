@@ -14,6 +14,13 @@ namespace Gameplay.Items
         private const float MaxLifeTime = 4f;
         private const float BlendDuration = 0.2f;
         private const float SettledSpeed = 0.05f;
+        
+        private const float CorrectionDeadZone = 0.15f;
+        private const float CorrectionRate = 6f;
+        private const float CorrectionRampTime = 0.3f;
+        private const float MaxErrorBeforeBlend = 2.5f;
+
+        private float _claimedAt;
 
         private static readonly List<ThrowGhost> Alive = new();
 
@@ -40,7 +47,6 @@ namespace Gameplay.Items
         public static void Create(ItemPickup prefab, Vector3 position, Quaternion rotation, Vector3 velocity, Vector3 angularVelocity, Collider[] ignoredColliders, Action onUnclaimed = null)
         {
             //On Instancie un holder vide et pour pas faire proc les Awake, OnEnable sur sur ItemPickup, on le desactive
-            
             GameObject holder = new GameObject("ThrowGhostHolder");
             holder.SetActive(false);
             
@@ -75,7 +81,7 @@ namespace Gameplay.Items
             rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             rb.linearVelocity = velocity;
             rb.angularVelocity = angularVelocity;
-            rb.interpolation = RigidbodyInterpolation.Interpolate;
+            rb.interpolation = RigidbodyInterpolation.None;
 
             //On ajoute ce script sur le nouvel item
             ThrowGhost ghost = go.AddComponent<ThrowGhost>();
@@ -84,6 +90,24 @@ namespace Gameplay.Items
             //On s'abonne a la delegate passé en parametre une fois la claim reclamé
             ghost._onUnclaimed = onUnclaimed;
             Alive.Add(ghost);
+            
+            Collider[] ghostCols = go.GetComponentsInChildren<Collider>();
+            foreach (var gc in ghostCols)
+            {
+                foreach (var ic in ignoredColliders)
+                {
+                    if (ic != null)
+                        Physics.IgnoreCollision(gc, ic, true);
+                }
+            }
+            
+            if (go.TryGetComponent(out BoxCollider box))
+                box.isTrigger = true;
+            
+            foreach (MeshRenderer mr in go.GetComponentsInChildren<MeshRenderer>())
+            {
+                mr.material.color = Color.black;
+            }
         }
 
         #endregion
@@ -106,9 +130,11 @@ namespace Gameplay.Items
         private void Claim(ItemPickup real)
         {
             _claimed = true;
+            _claimedAt = Time.time;
             _real = real;
             _lastRealPos = real.transform.position;
-
+            
+            /*
             foreach (Renderer r in real.GetComponentsInChildren<Renderer>())
             {
                 if (r.enabled)
@@ -116,7 +142,7 @@ namespace Gameplay.Items
                     r.enabled = false;
                     _hiddenRenderers.Add(r);
                 }
-            }
+            }*/
 
             foreach (Collider c in real.GetComponentsInChildren<Collider>())
             {
@@ -189,6 +215,28 @@ namespace Gameplay.Items
             //Une fois au bout du blend => on détruit le ghost
             if (_blendT >= 1f)
                 Destroy(gameObject);
+        }
+
+        private void FixedUpdate()
+        {
+            if (!_claimed || _real == null || _blending) return;
+
+            Vector3 error = _real.transform.position - _rb.position;
+            float dist = error.magnitude;
+
+            if (dist > MaxErrorBeforeBlend)
+            {
+                BeginBlend();
+                return;
+            }
+
+            if (dist < CorrectionDeadZone) return;
+
+            float ramp = Mathf.Clamp01((Time.time - _claimedAt) / CorrectionRampTime);
+
+            float k = 1f - Mathf.Exp(-CorrectionRate * ramp * Time.fixedDeltaTime);
+            Vector3 excess = error * ((dist - CorrectionDeadZone) / dist);
+            _rb.position += excess * k;
         }
 
         private void BeginBlend()
