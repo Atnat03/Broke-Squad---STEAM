@@ -59,6 +59,10 @@ namespace Gameplay.Items
         private void Awake()
         {
             _outline = GetComponentInChildren<Outline>();
+            
+            if(_outline)
+                Destroy(_outline);
+            
             _rb = GetComponent<Rigidbody>();
             _box = GetComponent<BoxCollider>();
             _nt = GetComponent<NetworkTransform>();

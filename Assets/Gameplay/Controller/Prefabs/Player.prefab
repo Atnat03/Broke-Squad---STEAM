@@ -5019,6 +5019,7 @@ GameObject:
   - component: {fileID: 1162342278505117994}
   - component: {fileID: 8757740270961154763}
   - component: {fileID: 3686038176522723902}
+  - component: {fileID: 4731095777531971527}
   m_Layer: 7
   m_Name: Camera
   m_TagString: MainCamera
@@ -5184,6 +5185,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraShake
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &4731095777531971527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6898851361772400344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f724338967dd491d903a77897718e5aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Controller.CameraRenderingOptimisation
+  _camera: {fileID: 8333721531469245462}
+  _layerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _distanceOffset: 2
+  _maxDistance: 30
 --- !u!1 &7029029424905418398
 GameObject:
   m_ObjectHideFlags: 0
