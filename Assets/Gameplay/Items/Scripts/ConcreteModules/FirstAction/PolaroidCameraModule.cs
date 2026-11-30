@@ -29,6 +29,13 @@ namespace Gameplay.Items
             _photoCamera.targetTexture = _renderTexture;
             _photoCamera.enabled = false;
             
+            Context.SendEventToEveryone(new OnModuleDoAction_EVENT
+            {
+                ClientId = Context.Inventory.OwnerClientId,
+                KeyEvent = _keyEvent,
+                InstanceId = Context.Core.Instance.InstanceId,
+            });
+            
             Context.StartCoroutine(CapturePhoto());
         }
 
@@ -68,16 +75,13 @@ namespace Gameplay.Items
         private void ShowPhoto()
         {
             byte[] photoData = CreateNetworkPhoto(_screenCapture, 320, 60);
-
-            ItemCore core = Context.Core;
             
             Context.SendToServer(this, new OnModuleDoAction_EVENT
             {
                 KeyEvent = _keyEvent,
-                InstanceId = core.Instance.InstanceId,
+                InstanceId = Context.Core.Instance.InstanceId,
                 BytesData = photoData,
-                Position = core.transform.position,
-                Rotation = core.transform.rotation,
+                Position = Context.Camera.transform.position + Context.Camera.transform.forward,
             });
         }
         
@@ -124,10 +128,8 @@ namespace Gameplay.Items
             RenderTexture.active = previous;
             RenderTexture.ReleaseTemporary(rt);
 
-            byte[] jpgData = resizedTexture.EncodeToJPG(quality); ;
-
-            Debug.Log($"Photo réseau : {size}x{size} | {jpgData.Length / 1024f:F1} KB");
-
+            byte[] jpgData = resizedTexture.EncodeToJPG(quality);
+            
             return jpgData;
         }
 
@@ -160,8 +162,10 @@ namespace Gameplay.Items
             
             Context.SendEventToEveryone(new OnModuleDoAction_EVENT
             {
+                ClientId = ulong.MaxValue,
                 KeyEvent = data.KeyEvent,
                 InstanceId = data.InstanceId,
+                Position = data.Position,
             });
         }
     }
