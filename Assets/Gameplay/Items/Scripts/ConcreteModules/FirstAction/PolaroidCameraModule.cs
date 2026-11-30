@@ -8,6 +8,8 @@ namespace Gameplay.Items
     [Serializable]
     public class PolaroidCameraModule : ActionModule, IFirstAction, IServerAction
     {
+        private string _keyEvent = "On_TAKE_PHOTO_EVENT";
+        
         [SerializeField] private PhotoModuleOnGroundView _pictureToDropPrefab;
         [SerializeField] private Vector2Int _photoSize = new Vector2Int(640, 640);
         
@@ -66,12 +68,16 @@ namespace Gameplay.Items
         private void ShowPhoto()
         {
             byte[] photoData = CreateNetworkPhoto(_screenCapture, 320, 60);
+
+            ItemCore core = Context.Core;
             
             Context.SendToServer(this, new OnModuleDoAction_EVENT
             {
+                KeyEvent = _keyEvent,
+                InstanceId = core.Instance.InstanceId,
                 BytesData = photoData,
-                Position = Context.Core.transform.position,
-                Rotation = Context.Core.transform.rotation,
+                Position = core.transform.position,
+                Rotation = core.transform.rotation,
             });
         }
         
@@ -151,6 +157,12 @@ namespace Gameplay.Items
 
                 pickup.SyncByteModulesToClients();
             }
+            
+            Context.SendEventToEveryone(new OnModuleDoAction_EVENT
+            {
+                KeyEvent = data.KeyEvent,
+                InstanceId = data.InstanceId,
+            });
         }
     }
 }

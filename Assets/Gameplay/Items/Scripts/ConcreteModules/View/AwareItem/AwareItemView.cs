@@ -2,7 +2,7 @@
 
 namespace Gameplay.Items
 {
-    public class AwareItemView : MonoBusListener
+    public class AwareItemView : ItemModuleView
     {
         protected ulong GetHostId()
         {
@@ -13,17 +13,6 @@ namespace Gameplay.Items
 
             ItemCore core = GetComponentInParent<ItemCore>();
             return core != null ? core.HostId : ulong.MaxValue;
-        }
-
-        protected ItemInstance GetInstance()
-        {
-            ItemPickup pickup = GetComponentInParent<ItemPickup>();
-            
-            if (pickup != null) 
-                return pickup.Instance;
-
-            ItemCore core = GetComponentInParent<ItemCore>();
-            return core != null ? core.Instance : null;
         }
     }
 }
