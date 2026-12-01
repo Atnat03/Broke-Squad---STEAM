@@ -52,6 +52,7 @@ namespace Gameplay.Items
         private void UpdateExplosion(OnModuleDoAction_EVENT data)
         {
             if (data.KeyEvent != _eventKey) return;
+            if (data.InstanceId != GetInstance().InstanceId) return;
             if (data.HostId != GetHostId())
             {
                 if(data.HostId != ulong.MinValue) 

@@ -2,7 +2,7 @@
 
 namespace Gameplay.Items
 {
-    public class AwareItemView : MonoBusListener
+    public class AwareItemView : ItemModuleView
     {
         protected ulong GetHostId()
         {

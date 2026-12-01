@@ -76,7 +76,7 @@ namespace Network.Connections
 
             _readyButton.color = _isReady ? _confirmColor[0] : _confirmColor[1];
 
-            _readyText.text = _isReady ? "READY" : "NOT READY";
+            _readyText.text = _isReady ? "NOT READY" : "READY";
         }
     }
 }
