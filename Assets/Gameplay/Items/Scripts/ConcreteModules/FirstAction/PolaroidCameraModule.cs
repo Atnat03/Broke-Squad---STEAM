@@ -8,6 +8,8 @@ namespace Gameplay.Items
     [Serializable]
     public class PolaroidCameraModule : ActionModule, IFirstAction, IServerAction
     {
+        private string _keyEvent = "On_TAKE_PHOTO_EVENT";
+        
         [SerializeField] private PhotoModuleOnGroundView _pictureToDropPrefab;
         [SerializeField] private Vector2Int _photoSize = new Vector2Int(640, 640);
         
@@ -26,6 +28,13 @@ namespace Gameplay.Items
             _photoCamera = Context.Inventory.PhotoCamera;
             _photoCamera.targetTexture = _renderTexture;
             _photoCamera.enabled = false;
+            
+            Context.SendEventToEveryone(new OnModuleDoAction_EVENT
+            {
+                ClientId = Context.Inventory.OwnerClientId,
+                KeyEvent = _keyEvent,
+                InstanceId = Context.Core.Instance.InstanceId,
+            });
             
             Context.StartCoroutine(CapturePhoto());
         }
@@ -69,9 +78,10 @@ namespace Gameplay.Items
             
             Context.SendToServer(this, new OnModuleDoAction_EVENT
             {
+                KeyEvent = _keyEvent,
+                InstanceId = Context.Core.Instance.InstanceId,
                 BytesData = photoData,
-                Position = Context.Core.transform.position,
-                Rotation = Context.Core.transform.rotation,
+                Position = Context.Camera.transform.position + Context.Camera.transform.forward,
             });
         }
         
@@ -118,10 +128,8 @@ namespace Gameplay.Items
             RenderTexture.active = previous;
             RenderTexture.ReleaseTemporary(rt);
 
-            byte[] jpgData = resizedTexture.EncodeToJPG(quality); ;
-
-            Debug.Log($"Photo réseau : {size}x{size} | {jpgData.Length / 1024f:F1} KB");
-
+            byte[] jpgData = resizedTexture.EncodeToJPG(quality);
+            
             return jpgData;
         }
 
@@ -151,6 +159,14 @@ namespace Gameplay.Items
 
                 pickup.SyncByteModulesToClients();
             }
+            
+            Context.SendEventToEveryone(new OnModuleDoAction_EVENT
+            {
+                ClientId = ulong.MaxValue,
+                KeyEvent = data.KeyEvent,
+                InstanceId = data.InstanceId,
+                Position = data.Position,
+            });
         }
     }
 }

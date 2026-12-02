@@ -104,14 +104,13 @@ namespace Gameplay.Items
             if (IsOwner)
             {
                 ListenToEvent<OnPickupItem_EVENT>(TryPickupItem);
+                _playerInput.OnMouseRoll += OnSelectedItemChange;
             }
             
             _playerInput.OnDropInput += OnDropPreviewStart;
             _playerInput.OnDropInputCanceled += OnPerformDrop;
             
             _playerInput.OnSelectedItemInInventory += SelectSlot;
-            
-            _playerInput.OnMouseRoll += OnSelectedItemChange;
             
             OnInventorySpawned?.Invoke(this);
         }
@@ -252,7 +251,7 @@ namespace Gameplay.Items
         {
             if (OwnerClientId != data.ClientId) return;
 
-            PickUpRpc(data.ItemPickUpRef);
+            PickUpRpc(data.ItemPickUpRef, transform.forward * 0.5f + Vector3.up * 0.25f);
         }
 
         public void TryAddItem(ItemInstance instance)
@@ -266,7 +265,7 @@ namespace Gameplay.Items
         }
         
         [Rpc(SendTo.Server)]
-        private void PickUpRpc(NetworkObjectReference pickupRef)
+        private void PickUpRpc(NetworkObjectReference pickupRef, Vector3 position)
         {
             if (!pickupRef.TryGet(out NetworkObject netObj)) return;
             if (!netObj.TryGetComponent(out ItemPickup pickup)) return;
@@ -282,7 +281,16 @@ namespace Gameplay.Items
             });
             
             int slot = FindFreeSlot();
-            if (slot == -1) return;
+            
+            if (slot == -1)
+            {
+                DropItemRpc(position, Quaternion.identity);
+                
+                slot = FindFreeSlot();
+
+                if (slot == -1)
+                    return;
+            }
             
             SetSlot(slot, pickup.Instance);
             netObj.Despawn();
@@ -370,6 +378,8 @@ namespace Gameplay.Items
             
             _isPreviewDrop = true;
             _dropPos = transform.position + transform.forward * (_baseDropPosition.z) + Vector3.up * (_baseDropPosition.y);
+            _dropAngle = 0f;
+            _dropRot = Quaternion.Euler(item.Data.OffsetRotationDrop);
             
             _previewVisual = Instantiate(item.Data.PickupPrefab.gameObject);
 
@@ -426,7 +436,7 @@ namespace Gameplay.Items
         {
             if (_isPreviewDrop)
             {
-                ItemInstance item = GetCurrentItemInHand();
+                ItemInstance item = GetLocalInstance();
                 if (item == null) return;
                             
                 _dropAngle = (_dropAngle + 90f) % 360f;

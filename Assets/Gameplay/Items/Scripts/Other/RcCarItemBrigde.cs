@@ -12,6 +12,7 @@ namespace Gameplay.Item
     {
         private string _keyEvent = "RC_CAR_EVENT";
         [SerializeField] private int _carID = 0;
+        [SerializeField] private Camera _camera;
 
         VehicleBehavior _vehicleBehavior;
 
@@ -36,8 +37,7 @@ namespace Gameplay.Item
 
             if (data.ValueB)
             {
-                if (_vehicleBehavior.DriverId != VehicleBehavior.NoDriver &&
-                    _vehicleBehavior.DriverId != data.ClientId) return;
+                if (_vehicleBehavior.DriverId != VehicleBehavior.NoDriver && _vehicleBehavior.DriverId != data.ClientId) return;
 
                 _vehicleBehavior.SetDriver(data.ClientId);
             }
@@ -45,9 +45,14 @@ namespace Gameplay.Item
             {
                 _vehicleBehavior.SetDriver(VehicleBehavior.NoDriver);
             }
+
+            UpdateCameraStateRpc(data.ValueB);
         }
 
         [Rpc(SendTo.Server)]
         private void TryActivateCarServerRpc(OnModuleDoAction_EVENT data) => UpdateRcCarState(data);
+        
+        [Rpc(SendTo.Everyone)]
+        private void UpdateCameraStateRpc(bool state) => _camera.enabled = state;
     }
 }

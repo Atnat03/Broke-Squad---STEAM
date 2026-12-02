@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Gameplay.Items
 {
-    public class ItemCore : MonoBusListener
+    public class ItemCore : NetworkBusListener
     {
         private List<IFirstAction> _firstActionList;
         private List<ISecondAction> _secondActionList;
