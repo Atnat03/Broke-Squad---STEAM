@@ -14,5 +14,16 @@ namespace Gameplay.Items
             ItemCore core = GetComponentInParent<ItemCore>();
             return core != null ? core.Instance : null;
         }
+        
+        protected ulong GetClientId()
+        {
+            ItemPickup pickup = GetComponentInParent<ItemPickup>();
+            
+            if (pickup != null) 
+                return pickup.OwnerClientId;
+
+            ItemCore core = GetComponentInParent<ItemCore>();
+            return core != null ? core.OwnerClientId : ulong.MaxValue;
+        }
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using Bus;
+using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -47,7 +48,7 @@ namespace Gameplay.Controller.Emote
             _playerController.PushLock();
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
-
+            
             InvokeEvent(new OnEmoteWheelShow_EVENT { State = true });
         }
         
@@ -76,6 +77,8 @@ namespace Gameplay.Controller.Emote
 
         private void ResetEmoteState()
         {
+            if (!IsOwner) return;
+            
             _playerController.SetInputEnabled(true);
             _emoteData = new OnSetAnimationWillPlay_EVENT { EmoteId = 0 };
         }
@@ -93,10 +96,10 @@ namespace Gameplay.Controller.Emote
             _emoteCamera.SetActive(true);
             
             yield return new WaitForSeconds(dataAnimationDuration);
-
-            _emoteRoutine = null;
-
+            
             StopEmoting();
+            
+            _emoteRoutine = null;
         }
 
         private void TryPlayEmote(string s)

@@ -18,6 +18,9 @@ namespace Gameplay.Items
         {
             if (data.KeyEvent != _keyEvent) return;
             if (data.InstanceId != GetInstance().InstanceId) return;
+
+            if(data.ClientId != GetClientId())
+                _flashParticle.transform.position = data.Position;
             
             _flashParticle.Play();
         }

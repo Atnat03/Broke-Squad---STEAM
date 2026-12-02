@@ -251,7 +251,7 @@ namespace Gameplay.Items
         {
             if (OwnerClientId != data.ClientId) return;
 
-            PickUpRpc(data.ItemPickUpRef);
+            PickUpRpc(data.ItemPickUpRef, transform.forward * 0.5f + Vector3.up * 0.25f);
         }
 
         public void TryAddItem(ItemInstance instance)
@@ -265,7 +265,7 @@ namespace Gameplay.Items
         }
         
         [Rpc(SendTo.Server)]
-        private void PickUpRpc(NetworkObjectReference pickupRef)
+        private void PickUpRpc(NetworkObjectReference pickupRef, Vector3 position)
         {
             if (!pickupRef.TryGet(out NetworkObject netObj)) return;
             if (!netObj.TryGetComponent(out ItemPickup pickup)) return;
@@ -281,7 +281,16 @@ namespace Gameplay.Items
             });
             
             int slot = FindFreeSlot();
-            if (slot == -1) return;
+            
+            if (slot == -1)
+            {
+                DropItemRpc(position, Quaternion.identity);
+                
+                slot = FindFreeSlot();
+
+                if (slot == -1)
+                    return;
+            }
             
             SetSlot(slot, pickup.Instance);
             netObj.Despawn();

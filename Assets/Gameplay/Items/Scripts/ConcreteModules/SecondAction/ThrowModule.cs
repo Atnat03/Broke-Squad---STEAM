@@ -94,6 +94,7 @@ namespace Gameplay.Items
                 ValueF = _charge,
                 Rotation = camRot,
                 Position = finalPos,
+                Target = Context.Inventory.NetworkObject
             });
             
             _isInputPressed = false;
@@ -125,8 +126,18 @@ namespace Gameplay.Items
             if (thrown == null || !thrown.TryGetComponent(out Rigidbody rb))
                 return;
             
-            rb.AddForce(linear, ForceMode.VelocityChange);
-            rb.AddTorque(angular, ForceMode.VelocityChange);
+            rb.linearVelocity = linear;
+            rb.angularVelocity = angular;
+            
+            Collider[] ghostCols = thrown.GetComponentsInChildren<Collider>();
+            foreach (var gc in ghostCols)
+            {
+                foreach (var ic in data.GetTarget().GetComponentsInChildren<Collider>())
+                {
+                    if (ic != null)
+                        Physics.IgnoreCollision(gc, ic, true);
+                }
+            }
             
             //SFX
             Context.Inventory.InvokeEvent(new PlaySoundEvent
