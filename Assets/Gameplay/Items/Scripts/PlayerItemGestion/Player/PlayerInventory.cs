@@ -403,7 +403,6 @@ namespace Gameplay.Items
                     }        
                 }
             }
-           
 
             foreach (var r in _previewVisual.GetComponentsInChildren<Renderer>())
                 r.material = _previewMaterial;

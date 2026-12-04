@@ -29,16 +29,7 @@ namespace Gameplay.Items
         private Rigidbody _rb;
         private BoxCollider _box;
         private Outline _outline;
-
-        //Network
-        private readonly NetworkVariable<bool> _onRack = new();
-
-        //Cached Data
-        private Collider[] _collidersOffOnRack;
-        private Vector3 _baseSize;
-        private Vector3 _baseSizeRack;
-        private Vector3 _baseScale;
-
+        
         //States
         private ItemInstance _instance;
         private bool _canCollide;
@@ -60,9 +51,6 @@ namespace Gameplay.Items
         {
             _outline = GetComponentInChildren<Outline>();
             
-            if(_outline)
-                Destroy(_outline);
-            
             _rb = GetComponent<Rigidbody>();
             _box = GetComponent<BoxCollider>();
             _nt = GetComponent<NetworkTransform>();
@@ -73,25 +61,13 @@ namespace Gameplay.Items
             _nt.SyncScaleZ = false;
             _nt.Interpolate = false;
             
-            _baseSizeRack = new Vector3(_box.size.x, _box.size.y / 2, _box.size.z);
-            _baseSize = new Vector3(_box.size.x, _box.size.y, _box.size.z);
-            _baseScale = transform.localScale;
-
             _hoverInfo = GetComponent<IHoverItemInfo>();
-
-            if (_collidersOffOnRack == null || _collidersOffOnRack.Length == 0)
-            {
-                List<Collider> list = new List<Collider>();
-                foreach (Collider c in GetComponentsInChildren<Collider>(true))
-                    if (c != _box) list.Add(c);
-                _collidersOffOnRack = list.ToArray();
-            }
         }
         
         public override void OnNetworkSpawn()
         {
-            _onRack.OnValueChanged += OnRackChanged;
-
+            _rb.isKinematic = true;
+            
             if (IsServer)
             {
                 if (_instance == null)
@@ -107,6 +83,7 @@ namespace Gameplay.Items
                 {
                     _rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
                     _rb.interpolation = RigidbodyInterpolation.None;
+                    
                 }
             }
             else
@@ -116,8 +93,6 @@ namespace Gameplay.Items
                 if (_networkInstanceId.Value != 0)
                     OnInstanceIdChanged(0, _networkInstanceId.Value);
             }
-            
-            ApplyRack();
             
             if (ThrownBy.Value == NetworkManager.LocalClientId)
             {
@@ -129,7 +104,6 @@ namespace Gameplay.Items
         {
             base.OnNetworkDespawn();
 
-            _onRack.OnValueChanged -= OnRackChanged;
             _networkInstanceId.OnValueChanged -= OnInstanceIdChanged;
         }
         
@@ -148,49 +122,7 @@ namespace Gameplay.Items
 
             _canCollide = true;
         }
-
-        private void OnRackChanged(bool previous, bool current) => ApplyRack();
-
-        public void SetOnRack()
-        {
-            if (!IsServer) return;
-            _onRack.Value = true;
-            ApplyRack();
-        }
-
-        void ApplyRack()
-        {
-            bool on = _onRack.Value;
-
-            if (on)
-            {
-                if (_rb != null)
-                {
-                    Destroy(_rb);
-                    _rb = null;
-                }
-            }
-            else
-            {
-                if (_rb == null)
-                    _rb = gameObject.AddComponent<Rigidbody>();
-
-                _rb.isKinematic = !IsServer;
-                _rb.useGravity = true;
-            }
-
-            foreach (var c in _collidersOffOnRack)
-            {
-                if (c != null)
-                    c.enabled = !on;
-            }
-
-            _box.size = on ? new Vector3(_baseSizeRack.x / _rackRatio, 
-                (_baseSizeRack.y / _rackRatio) / 2,
-                _baseSizeRack.z / _rackRatio) : _baseSize;
-            transform.localScale = on ? _baseScale * _rackRatio : _baseScale;
-        }
-
+        
         public void SetOutline(StartOutliningData data)
         {
             bool state = data.State;
@@ -235,8 +167,12 @@ namespace Gameplay.Items
             
             GetComponent<BoxCollider>().isTrigger = true;
             
+            _rb.isKinematic = false;
+            
             if (IsServer && IsSpawned)
+            { 
                 SyncByteModulesToClients();
+            }
         }
         
         public void OnCollisionEnter(Collision collision)

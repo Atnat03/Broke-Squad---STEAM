@@ -58,9 +58,7 @@ namespace Gameplay.Equipment
 
             if (!pickupNO.TrySetParent(NetworkObject, worldPositionStays: true))
                 Debug.LogWarning("Reparent failed");
-
-            pickup.SetOnRack();
-
+            
             playerSender.ClearCurrentSlot();
         }
 
