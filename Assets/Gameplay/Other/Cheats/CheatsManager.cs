@@ -148,7 +148,7 @@ namespace Gameplay.Controller
         [Rpc(SendTo.Server)]
         private void DamageServerRpc()
         {
-            _playerHealth.ApplyDamage(50);
+            _playerHealth.ApplyDamage(50, null);
         }
 
         private void Heal(InputAction.CallbackContext context)

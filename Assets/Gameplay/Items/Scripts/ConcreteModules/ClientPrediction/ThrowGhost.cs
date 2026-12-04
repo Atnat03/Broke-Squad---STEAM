@@ -91,13 +91,16 @@ namespace Gameplay.Items
             ghost._onUnclaimed = onUnclaimed;
             Alive.Add(ghost);
             
-            Collider[] ghostCols = go.GetComponentsInChildren<Collider>();
-            foreach (var gc in ghostCols)
+            if(ignoredColliders != null)
             {
-                foreach (var ic in ignoredColliders)
+                Collider[] ghostCols = go.GetComponentsInChildren<Collider>();
+                foreach (var gc in ghostCols)
                 {
-                    if (ic != null)
-                        Physics.IgnoreCollision(gc, ic, true);
+                    foreach (var ic in ignoredColliders)
+                    {
+                        if (ic != null)
+                            Physics.IgnoreCollision(gc, ic, true);
+                    }
                 }
             }
             
