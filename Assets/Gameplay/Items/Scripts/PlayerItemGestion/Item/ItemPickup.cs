@@ -29,6 +29,7 @@ namespace Gameplay.Items
         private Rigidbody _rb;
         private BoxCollider _box;
         private Outline _outline;
+        private GameObject _model;
         
         //States
         private ItemInstance _instance;
@@ -36,6 +37,11 @@ namespace Gameplay.Items
         private readonly NetworkVariable<ulong> _networkInstanceId = new();
         [HideInInspector] public readonly NetworkVariable<ulong> ThrownBy = new(ulong.MaxValue);
         private Coroutine _bufferRoutine;
+        
+        //Saving for vision
+        private bool _alreadySaving = false;
+        private readonly NetworkVariable<bool> _isSaveForVision = new();
+        public bool IsSaveForVision => _isSaveForVision.Value;
         
         //Hover
         private IHoverItemInfo _hoverInfo;
@@ -55,6 +61,8 @@ namespace Gameplay.Items
             _box = GetComponent<BoxCollider>();
             _nt = GetComponent<NetworkTransform>();
             
+            _model = transform.GetChild(0).gameObject;
+            
             _nt.InLocalSpace = true;
             _nt.SyncScaleX = false;
             _nt.SyncScaleY = false;
@@ -67,6 +75,8 @@ namespace Gameplay.Items
         public override void OnNetworkSpawn()
         {
             _rb.isKinematic = true;
+
+            _isSaveForVision.OnValueChanged += ChangeLayerForModel;
             
             if (IsServer)
             {
@@ -83,7 +93,6 @@ namespace Gameplay.Items
                 {
                     _rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
                     _rb.interpolation = RigidbodyInterpolation.None;
-                    
                 }
             }
             else
@@ -99,7 +108,25 @@ namespace Gameplay.Items
                 ThrowGhost.TryClaim(this);
             }
         }
+
+        private void ChangeLayerForModel(bool previousValue, bool newValue)
+        {
+            if (newValue)
+            {
+                SetLayerRecursively(_model, LayerMask.NameToLayer("SaveForVision"));
+            }
+        }
         
+        private void SetLayerRecursively(GameObject g, int layer)
+        {
+            g.layer = layer;
+
+            foreach (Transform child in g.transform)
+            {
+                SetLayerRecursively(child.gameObject, layer);
+            }
+        }
+
         public override void OnNetworkDespawn()
         {
             base.OnNetworkDespawn();
@@ -139,9 +166,16 @@ namespace Gameplay.Items
             {
                 _hoverInfo.OnHoverUpdate(state);
             }
+
+            if (!_alreadySaving && !_isSaveForVision.Value)
+            {
+                AskForSaveForVisionRpc();
+            }
         }
 
-
+        [Rpc(SendTo.Server)]
+        private void AskForSaveForVisionRpc() => _isSaveForVision.Value = true;
+        
         public void Interact(ulong clientId)
         {
             if (DetectNotGrabbable())
