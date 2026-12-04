@@ -20,7 +20,6 @@ namespace Gameplay.Other
         
         public override void OnNetworkSpawn()
         {
-            _win.OnValueChanged += OnWin;
             _loose.OnValueChanged += OnLoose;
             
             if (IsServer)
@@ -34,7 +33,6 @@ namespace Gameplay.Other
         
         public override void OnNetworkDespawn()
         {
-            _win.OnValueChanged -= OnWin;
             _loose.OnValueChanged -= OnLoose;
             
             if (IsServer)
@@ -64,25 +62,14 @@ namespace Gameplay.Other
 
             if (total == 0) return;
 
-            ABPrint.Print("All players are down", ABColor.Red);
             _loose.Value = true;
-        }
-        
-        private void OnWin(bool previous, bool current)
-        {
-            if (current) InvokeEvent(new OnGameEnded_EVENT
-            {
-                Win = true,
-                TotalMoney = _totalMoneyInTruck.Value
-            });
         }
 
         private void OnLoose(bool previous, bool current)
         {
             if (current) InvokeEvent(new OnGameEnded_EVENT
             {
-                Win = false,
-                TotalMoney = _totalMoneyInTruck.Value
+                Win = false
             });
         }
         
@@ -103,12 +90,22 @@ namespace Gameplay.Other
             if (data.HasGoal)
             {
                 ABPrint.Print("WIN !!", ABColor.Green);
-                _win.Value = true;
+                GameEndedClientRpc(true, _totalMoneyInTruck.Value);
             }
             else
             {
                 ABPrint.Print("U cant win, u dont have the goal !!", ABColor.Red);
             }
+        }
+        
+        [ClientRpc]
+        private void GameEndedClientRpc(bool win, int totalMoney)
+        {
+            InvokeEvent(new OnGameEnded_EVENT
+            {
+                Win = win,
+                TotalMoney = totalMoney
+            });
         }
     }
 }
