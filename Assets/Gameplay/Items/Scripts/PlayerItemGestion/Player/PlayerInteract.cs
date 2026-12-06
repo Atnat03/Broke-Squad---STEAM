@@ -35,6 +35,7 @@
                 {
                     _playerInput.OnInteractInput += TryToInteract;
                     _playerInput.OnInteractInputCanceled += ReleaseHold;
+                    _playerInput.OnStartLeftInput += TryToInteractWithLeftCLick;
                 }
             }
             
@@ -44,6 +45,7 @@
                 {
                     _playerInput.OnInteractInput -= TryToInteract;
                     _playerInput.OnInteractInputCanceled -= ReleaseHold;
+                    _playerInput.OnStartLeftInput -= TryToInteractWithLeftCLick;
                     ReleaseHold();
                 }
             }
@@ -144,6 +146,12 @@
                 }
 
                 return null;
+            }
+
+            private void TryToInteractWithLeftCLick()
+            {
+                if (_playerInventory.GetCurrentItemInHand() == null) TryToInteract();
+                
             }
             
             // When press E => check if they're an IInteractable in front of us then Interact with it is there is
