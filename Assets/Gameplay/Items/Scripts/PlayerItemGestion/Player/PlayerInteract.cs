@@ -150,7 +150,7 @@
 
             private void TryToInteractWithLeftCLick()
             {
-                if (_playerInventory.GetCurrentItemInHand() == null) TryToInteract();
+                if (_playerInventory.GetCurrentItemInHand() == null || _playerInventory.GetCurrentItemInHand().FirstActionList.Count == 0) TryToInteract();
                 
             }
             
