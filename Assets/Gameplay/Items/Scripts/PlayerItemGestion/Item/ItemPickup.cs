@@ -20,6 +20,10 @@ namespace Gameplay.Items
     [RequireComponent(typeof(NetworkTransform))]
     public class ItemPickup : NetworkBusListener, IInteractable
     {
+        public static readonly HashSet<ItemPickup> VisionItems = new();
+        public static event Action<ItemPickup> VisionItemAdded;
+        public static event Action<ItemPickup> VisionItemRemoved;
+        
         //Inspector
         [SerializeField] private SO_Item _itemData;
         [SerializeField] private float _rackRatio = 0.5f;
@@ -78,6 +82,9 @@ namespace Gameplay.Items
 
             _isSaveForVision.OnValueChanged += ChangeLayerForModel;
             
+            if (_isSaveForVision.Value)
+                ChangeLayerForModel(false, true);
+            
             if (IsServer)
             {
                 if (_instance == null)
@@ -111,11 +118,14 @@ namespace Gameplay.Items
 
         private void ChangeLayerForModel(bool previousValue, bool newValue)
         {
-            if (newValue)
-            {
-                SetLayerRecursively(_model, LayerMask.NameToLayer("SaveForVision"));
-            }
+            if (!newValue) return;
+
+            SetLayerRecursively(_model, LayerMask.NameToLayer("SaveForVision"));
+
+            if (VisionItems.Add(this))
+                VisionItemAdded?.Invoke(this);
         }
+
         
         private void SetLayerRecursively(GameObject g, int layer)
         {
@@ -129,11 +139,16 @@ namespace Gameplay.Items
 
         public override void OnNetworkDespawn()
         {
-            base.OnNetworkDespawn();
-
+            _isSaveForVision.OnValueChanged -= ChangeLayerForModel;
             _networkInstanceId.OnValueChanged -= OnInstanceIdChanged;
+
+            if (VisionItems.Remove(this))
+                VisionItemRemoved?.Invoke(this);
+            
+            base.OnNetworkDespawn();
         }
-        
+
+
         private void OnInstanceIdChanged(ulong previous, ulong current)
         {
             if (current == 0) return;

@@ -12,6 +12,7 @@ namespace Gameplay.Controller
         [SerializeField] UniversalRendererData rendererData;
         [SerializeField] string featureName = "AgentVisionHighlight";
         [SerializeField, Min(0.01f)] private float fadeDuration = 0.2f;
+        [SerializeField] private AgentVisionPings _pings;
 
         ScriptableRendererFeature highlightFeature;
         bool active;
@@ -47,7 +48,11 @@ namespace Gameplay.Controller
         void StartVision() => SetVision(true);
         void EndVision() => SetVision(false);
 
-        public void SetVision(bool on) => active = on;
+        public void SetVision(bool on)
+        {
+            active = on;
+            if (_pings != null) _pings.SetVisible(on);
+        }
 
         void Update()
         {

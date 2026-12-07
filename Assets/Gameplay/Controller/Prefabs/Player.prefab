@@ -1281,7 +1281,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3743338691
+  GlobalObjectIdHash: 861962280
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -5243,6 +5243,7 @@ MonoBehaviour:
   rendererData: {fileID: 11400000, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
   featureName: AgentVisionHighlight
   fadeDuration: 0.2
+  _pings: {fileID: 1683479449912429259}
 --- !u!1 &7029029424905418398
 GameObject:
   m_ObjectHideFlags: 0
@@ -5633,6 +5634,7 @@ GameObject:
   - component: {fileID: 6310153771468826591}
   - component: {fileID: 3689818413728833851}
   - component: {fileID: 7202684738256630163}
+  - component: {fileID: 1683479449912429259}
   m_Layer: 7
   m_Name: Interact
   m_TagString: Untagged
@@ -5725,6 +5727,21 @@ MonoBehaviour:
   _playerController: {fileID: 7696705341883764508}
   _animator: {fileID: 4300667047736175999}
   _emoteCamera: {fileID: 6513750371358682001}
+--- !u!114 &1683479449912429259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7432898509608246398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 870d3be7cc574b6bb823913c41f98aac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AgentVisionPings
+  _markerPrefab: {fileID: 867347725820895992, guid: 89c5b3b7aa8d675448c06bafa3f058f3, type: 3}
+  _cam: {fileID: 8333721531469245462}
+  _offset: {x: 0, y: 0, z: 0}
 --- !u!1 &7486926638649640762
 GameObject:
   m_ObjectHideFlags: 0
