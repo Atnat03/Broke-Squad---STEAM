@@ -4,6 +4,8 @@ using Unity.Netcode;
 
 namespace Gameplay.Other
 {
+    public enum TypeMessage{Team, Player}
+    
     public struct EventInGame : INetworkSerializable, IEquatable<EventInGame>
     {
         public int ID;
@@ -34,5 +36,15 @@ namespace Gameplay.Other
     public struct OnAdd_EventInGame_EVENT
     {
         public FixedString128Bytes Message;
+    }
+
+    public struct OnWantToDisplayEIG_EVENT
+    {
+        public FixedString128Bytes Message;
+    }
+
+    public struct DisplayMissionReport_EVENT
+    {
+        public NetworkList<EventInGame> EventInGameList;
     }
 }

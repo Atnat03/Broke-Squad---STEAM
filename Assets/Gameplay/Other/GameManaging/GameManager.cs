@@ -11,6 +11,8 @@ namespace Gameplay.Other
         public int TotalMoney;
     }
     
+    public struct Win_EVENT{}
+    
     public class GameManager : NetworkBusListener
     {
         private readonly NetworkVariable<bool> _win = new();
@@ -85,11 +87,12 @@ namespace Gameplay.Other
 
             _totalMoneyInTruck.Value = data.TotalMoney;
             
-            ABPrint.Print("Number gold : " + _totalMoneyInTruck.Value);
-            
             if (data.HasGoal)
             {
-                ABPrint.Print("WIN !!", ABColor.Green);
+                ABPrint.Print("Invoke Win_EVENT");
+                
+                InvokeEvent(new Win_EVENT());
+                
                 GameEndedClientRpc(true, _totalMoneyInTruck.Value);
             }
             else
