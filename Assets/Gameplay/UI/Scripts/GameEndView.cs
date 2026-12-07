@@ -13,6 +13,7 @@ namespace Gameplay.UI
     {
         [SerializeField] private GameObject _popup;
         [SerializeField] private TextMeshProUGUI _titleText;
+        [SerializeField] private TextMeshProUGUI _moneyText;
         [SerializeField] private Button _leaveButton;
         
         private bool _leaving;
@@ -39,6 +40,8 @@ namespace Gameplay.UI
         private void ShowPopup(OnGameEnded_EVENT data)
         {
             _titleText.text = data.Win ? "You win!" : "You lose";
+            _moneyText.text = "You win " + data.TotalMoney + " $";
+            
             _popup.SetActive(true);
 
             Cursor.lockState = CursorLockMode.None;
@@ -65,6 +68,4 @@ namespace Gameplay.UI
             SceneManager.LoadScene("HUB");
         }
     }
-    
-    
 }

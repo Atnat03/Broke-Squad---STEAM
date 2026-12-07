@@ -49,7 +49,7 @@ namespace Gameplay.LD.Proto1
                 if (Vector3.Distance(to, center) <= hitRadius + 0.5f)
                 {
                     if (player.TryGetComponent<IDamageable>(out var target))
-                        target.ApplyDamage(damage);
+                        target.ApplyDamage(damage, NetworkObject);
  
                     Despawn();
                     return;

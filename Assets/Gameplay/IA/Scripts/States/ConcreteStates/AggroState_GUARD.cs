@@ -123,7 +123,7 @@ namespace Gameplay.IA
                 return;
             
             Brain.ReplicateAttackClientRpc();
-            PlayerHealth.ApplyDamage(Brain.CurrentSetting.Damage);
+            PlayerHealth.ApplyDamage(Brain.CurrentSetting.Damage, Brain.NetworkObject);
         }
 
         private PlayerHealth GetPlayerHealth(Transform target)

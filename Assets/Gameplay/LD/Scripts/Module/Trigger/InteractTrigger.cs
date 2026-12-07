@@ -24,6 +24,10 @@ namespace Gameplay.LD
         Coroutine _seeingRoutine = null;
         PlayerInventory _playerInventoryInstance = null;
         TooltipForTrigger _itemIconInstance;
+
+        [HideInInspector] public ulong PlayerWhoTriggerId; 
+        
+        public SO_Item ItemNeedData => _itemNeedData;
         
         public Tooltip GetTooltip(ItemModule[] playerModules)
         {
@@ -47,7 +51,14 @@ namespace Gameplay.LD
             CancelIcon();   
         }
         
-        public void Interact(ulong clientId) => Context.RequestInteract(this);
+        public void Interact(ulong clientId)
+        {
+            PostPlayerIdWhoTriggerServerRpc(clientId);
+            Context.RequestInteract(this);
+        }
+        
+        [Rpc(SendTo.Server)]
+        private void PostPlayerIdWhoTriggerServerRpc(ulong id) => PlayerWhoTriggerId = id;
 
         public void ServerInteract(NetworkObject player)
         {

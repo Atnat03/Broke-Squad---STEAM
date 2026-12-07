@@ -42,6 +42,7 @@ namespace Gameplay.Items
                 {
                     Context.SendToServer(this, new OnModuleDoAction_EVENT
                     {
+                        ClientId = Context.Inventory.OwnerClientId,
                         Target = n
                     });
                     
@@ -67,15 +68,15 @@ namespace Gameplay.Items
 
             if(d != null && _offsetTriggerCoroutine == null)
             {
-                _offsetTriggerCoroutine = Context.StartCoroutine(PerformAttackOffset(d));
+                _offsetTriggerCoroutine = Context.StartCoroutine(PerformAttackOffset(d, data.ClientId));
             }
         }
 
-        private IEnumerator PerformAttackOffset(IDamageable d)
+        private IEnumerator PerformAttackOffset(IDamageable d, ulong idAttacker)
         {
             yield return new WaitForSeconds(_offsetTimerTrigger);
             
-            d?.ApplyDamage(_damage, Context.Inventory.NetworkObject);
+            d?.ApplyDamage(_damage, NetworkManager.Singleton.ConnectedClients[idAttacker].PlayerObject);
 
             _offsetTriggerCoroutine = null;
         }
