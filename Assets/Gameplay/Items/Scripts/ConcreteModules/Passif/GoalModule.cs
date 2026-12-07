@@ -32,7 +32,7 @@ namespace Gameplay.Items
         {
             if (data.ValueB)
             {
-                LockDownManager.instance.StartLockDown(data.ValueS, true);
+                LockDownManager.instance.StartLockDown(data.ValueS.Value, true);
                 Context.Inventory.InvokeEvent(new OnGrabGoal_EVENT());
             }
         }
