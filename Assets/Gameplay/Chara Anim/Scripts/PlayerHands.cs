@@ -15,21 +15,21 @@ namespace Gameplay.Animation
         private int _rightHides;
         private int _leftHides;
 
-        public void Show(HandSide side)
-        {
-            if (side == HandSide.Right || side == HandSide.Both) _rightHides++;
-            if (side == HandSide.Left || side == HandSide.Both) _leftHides++;
-            Apply();
-        }
-
         public void Hide(HandSide side)
         {
-            if (side == HandSide.Right || side == HandSide.Both) _rightHides = Mathf.Max(0, _rightHides - 1);
-            if (side == HandSide.Left || side == HandSide.Both) _leftHides = Mathf.Max(0, _leftHides - 1);
-            Apply();
+	        if (side == HandSide.Right || side == HandSide.Both) _rightHides++;
+	        if (side == HandSide.Left || side == HandSide.Both) _leftHides++;
+	        Apply();
         }
 
-        private void Apply()
+        public void Show(HandSide side)
+        {
+	        if (side == HandSide.Right || side == HandSide.Both) _rightHides = Mathf.Max(0, _rightHides - 1);
+	        if (side == HandSide.Left || side == HandSide.Both) _leftHides = Mathf.Max(0, _leftHides - 1);
+	        Apply();
+        }
+
+		private void Apply()
         {
             if (_rightHand != null) _rightHand.SetActive(_rightHides == 0);
             if (_leftHand != null) _leftHand.SetActive(_leftHides == 0);
