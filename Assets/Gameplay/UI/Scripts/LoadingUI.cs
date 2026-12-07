@@ -40,7 +40,8 @@ public class LoadingUI : MonoBusListener
             StopCoroutine(_hideRoutine); _hideRoutine = null;
         }
         
-        _canvaAnimator.ResetTrigger("Disappear");
+        if(_canvaAnimator)
+            _canvaAnimator.ResetTrigger("Disappear");
         _loadingScreen.SetActive(true);
         _cameraLoadingScreen.SetActive(true);
     }
@@ -49,7 +50,8 @@ public class LoadingUI : MonoBusListener
     {
         if (!_loadingScreen.activeSelf || _hideRoutine != null) return;
         
-        _canvaAnimator.SetTrigger("Disappear");
+        if(_canvaAnimator)
+            _canvaAnimator.SetTrigger("Disappear");
         _hideRoutine = StartCoroutine(WaitBeforeDisable());
     }
 

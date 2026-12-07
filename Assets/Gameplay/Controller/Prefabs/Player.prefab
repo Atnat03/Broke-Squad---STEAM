@@ -1281,7 +1281,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 861962280
+  GlobalObjectIdHash: 3743338691
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1902,8 +1902,8 @@ MonoBehaviour:
   m_IsGlobal: 1
   priority: 0
   blendDistance: 0
-  weight: 1
-  sharedProfile: {fileID: 11400000, guid: 51a8244299192b545963114f57d7f07d, type: 2}
+  weight: 0
+  sharedProfile: {fileID: 11400000, guid: 146ca0b97cd540548a19c983475475c4, type: 2}
 --- !u!1 &3383414546320100719
 GameObject:
   m_ObjectHideFlags: 0
@@ -5059,6 +5059,7 @@ GameObject:
   - component: {fileID: 1162342278505117994}
   - component: {fileID: 8757740270961154763}
   - component: {fileID: 3686038176522723902}
+  - component: {fileID: 2112198584870080846}
   m_Layer: 7
   m_Name: Camera
   m_TagString: MainCamera
@@ -5165,10 +5166,10 @@ MonoBehaviour:
   m_RendererIndex: -1
   m_VolumeLayerMask:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 4294967295
   m_VolumeTrigger: {fileID: 3827936584167771352}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -5224,6 +5225,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraShake
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &2112198584870080846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6898851361772400344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07198687e511a394f83b34f52b712bc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  ShowTopMostFoldoutHeaderGroup: 1
+  _playerInput: {fileID: 88644022890520242}
+  visionVolume: {fileID: 7970004561885097832}
+  rendererData: {fileID: 11400000, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
+  featureName: AgentVisionHighlight
+  fadeDuration: 0.2
 --- !u!1 &7029029424905418398
 GameObject:
   m_ObjectHideFlags: 0

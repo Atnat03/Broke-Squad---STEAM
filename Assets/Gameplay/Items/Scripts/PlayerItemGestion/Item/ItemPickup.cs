@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Bus;
+using CartoonFX;
 using Gameplay.Controller.Minimap;
 using Gameplay.Items.PickingUp;
 using Gameplay.Other.SuspiciousSound;
@@ -208,6 +209,8 @@ namespace Gameplay.Items
                 SyncByteModulesToClients();
             }
         }
+
+        public void SetKinematic() => _rb.isKinematic = false;
         
         public void OnCollisionEnter(Collision collision)
         {
