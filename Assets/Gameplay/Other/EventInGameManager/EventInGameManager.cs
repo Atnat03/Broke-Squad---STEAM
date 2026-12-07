@@ -23,9 +23,11 @@ namespace Gameplay.Other
 
         private void AddEventInList(OnAdd_EventInGame_EVENT data)
         {
+            ABPrint.Print(GameManager.instance.GameTime.ToString("F1"), ABColor.Pink);
+            
             EventInGame eventInGame = new EventInGame
             {
-                ID = _eventInGameList.Count,
+                Time = GameManager.instance.GameTime,
                 Message = new FixedString128Bytes(data.Message),
             };
             
@@ -47,16 +49,12 @@ namespace Gameplay.Other
         {
             if(!IsServer) return;
             
-            ABPrint.Print("WinSoDisplayMissionReport");
-
             DisplayMissionReportRpc();
         }
 
         [Rpc(SendTo.Everyone)]
         private void DisplayMissionReportRpc()
         {
-            ABPrint.Print("DisplayMissionReportRpc : "  + _eventInGameList.Count);
-            
             InvokeEvent(new DisplayMissionReport_EVENT
             {
                 EventInGameList = _eventInGameList

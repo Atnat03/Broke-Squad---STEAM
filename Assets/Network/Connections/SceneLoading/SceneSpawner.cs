@@ -1,11 +1,14 @@
 using System.Collections.Generic;
+using Bus;
 using Gameplay.Controller;
 using Network.Connections.SceneLoading;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class SceneSpawner : NetworkBehaviour
+public struct OnPlayerSpawn{}
+
+public class SceneSpawner : NetworkBusListener
 {
     [SerializeField] GameObject playerPrefab;
 
@@ -34,6 +37,8 @@ public class SceneSpawner : NetworkBehaviour
             var player = Instantiate(playerPrefab, point.position, point.rotation);
             player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
             player.GetComponent<PlayerController>().TeleportClientRpc(point.position, point.rotation);
+            
+            InvokeEvent(new OnPlayerSpawn());
         }
     }
 }
