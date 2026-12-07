@@ -42,4 +42,9 @@ namespace Gameplay.Other
     {
         public FixedString128Bytes Message;
     }
+
+    public struct DisplayMissionReport_EVENT
+    {
+        public NetworkList<EventInGame> EventInGameList;
+    }
 }

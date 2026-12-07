@@ -22,7 +22,7 @@ namespace Gameplay.Items
         public float ValueF;
         public int ValueI;
         public bool ValueB;
-        public FixedString32Bytes ValueS;
+        public FixedString128Bytes ValueS;
         public Vector3 Position;
         public Vector3 Direction;
         public Quaternion Rotation;

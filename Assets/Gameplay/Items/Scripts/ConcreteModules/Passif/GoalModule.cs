@@ -10,6 +10,7 @@ namespace Gameplay.Items
     {
         public override string Emoji => "🎯";
 
+        [SerializeField] [TextArea] private string _message = " grab the GOAL !!"; 
         
         public void OnCollide(Collision collision, ItemPickup item) { }
 
@@ -20,7 +21,7 @@ namespace Gameplay.Items
             Context.SendToServer(this, new OnModuleDoAction_EVENT
             {
                 ValueB = true,
-                ValueS = Context.Inventory.Controller.PlayerName
+                ValueS = Context.Inventory.Controller.PlayerName + _message
             });
         }
 
