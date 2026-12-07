@@ -37,4 +37,9 @@ namespace Gameplay.Other
     {
         public FixedString128Bytes Message;
     }
+
+    public struct OnWantToDisplayEIG_EVENT
+    {
+        public FixedString128Bytes Message;
+    }
 }

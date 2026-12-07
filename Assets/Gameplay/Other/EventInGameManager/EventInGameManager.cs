@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Bus;
 using MyPrint;
 using Unity.Collections;
@@ -35,6 +36,10 @@ namespace Gameplay.Other
         private void DisplayMessageDebugClientRpc(FixedString128Bytes message)
         {
             ABPrint.Print(message.Value, ABColor.Orange);
+            InvokeEvent(new OnWantToDisplayEIG_EVENT
+            {
+                Message = new FixedString128Bytes(message.Value),
+            });
         }
     }
 }
