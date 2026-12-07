@@ -4,7 +4,7 @@ namespace Gameplay.IA
 {
     public struct OnLockDownStart_EVENT
     {
-        public FixedString32Bytes PlayerTriggerName;
+        public FixedString32Bytes Message;
         public bool isGoal;
     }
     

@@ -1,0 +1,94 @@
+﻿using System.Collections.Generic;
+using Bus;
+using Gameplay.Items;
+using MyPrint;
+using Unity.Netcode;
+using UnityEditor;
+using UnityEngine;
+
+namespace Gameplay.Other
+{
+    public class TruckQG : NetworkBusListener, IInteractable
+    {
+        [SerializeField] private Outline _outline;
+        [SerializeField] TooltipConfig _tooltipConfig;
+        [SerializeField] private BoxCollider _trigger;
+        private readonly Collider[] _colliders = new Collider[100];
+
+        public override void OnNetworkSpawn()
+        {
+            _trigger.isTrigger = true;
+        }
+
+        public Tooltip GetTooltip(ItemModule[] playerModules)
+        {
+            return _tooltipConfig.GetTooltip(playerModules);
+        }
+
+        public Outline outline => _outline;
+        public void SetOutline(StartOutliningData data)
+        {
+            _outline.enabled = data.State;
+        }
+
+        public void Interact(ulong clientId)
+        {
+            TryToWinServerRpc();
+        }
+
+        [Rpc(SendTo.Server)]
+        private void TryToWinServerRpc()
+        {
+            int totalMoney = 0;
+            bool hasTheGoal = false;
+            
+            int count = Physics.OverlapBoxNonAlloc(_trigger.bounds.center, _trigger.bounds.extents, _colliders, _trigger.transform.rotation, ~0, QueryTriggerInteraction.Collide);
+
+            for (int i = 0; i < count; i++)
+            {
+                Collider col = _colliders[i];
+
+                if (col == _trigger) continue;
+                if(col.isTrigger) continue;
+
+                if (col.transform.root.TryGetComponent(out ItemPickup item))
+                {
+                    if (item.Instance.GetModule(typeof(TreasureModule)) is TreasureModule treasure)
+                    {
+                        totalMoney += treasure.MoneyValue;
+                    }
+                    
+                    if (item.Instance.GetModule(typeof(GoalModule)) is GoalModule goal)
+                    {
+                        hasTheGoal = true;
+                    }
+                }
+                
+                PlayerInventory inventory = col.transform.GetComponentInChildren<PlayerInventory>();
+                if (inventory != null)
+                {
+                    foreach (var p in inventory.ItemsInInventory)
+                    {
+                        if(p == null) continue;
+                        
+                        if (p.GetModule(typeof(TreasureModule)) is TreasureModule treasure)
+                        {
+                            totalMoney += treasure.MoneyValue;
+                        }
+
+                        if (p.GetModule(typeof(GoalModule)) is GoalModule goal)
+                        {
+                            hasTheGoal = true;
+                        }
+                    }
+                }
+            }
+            
+            InvokeEvent(new OnTryToWin_EVENT
+            {
+                TotalMoney = totalMoney,
+                HasGoal = hasTheGoal
+            });
+        }
+    }
+}

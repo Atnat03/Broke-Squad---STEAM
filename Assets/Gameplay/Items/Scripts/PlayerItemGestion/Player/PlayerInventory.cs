@@ -1,6 +1,7 @@
 ﻿using System;
 using Bus;
 using Gameplay.Controller;
+using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
 using Quaternion = UnityEngine.Quaternion;
@@ -252,6 +253,12 @@ namespace Gameplay.Items
             if (OwnerClientId != data.ClientId) return;
 
             PickUpRpc(data.ItemPickUpRef, transform.forward * 0.5f + Vector3.up * 0.25f);
+
+            if (IsServer) return;
+            
+            if (!data.ItemPickUpRef.TryGet(out NetworkObject netObj)) return;
+            
+            Destroy(netObj.gameObject);
         }
 
         public void TryAddItem(ItemInstance instance)
@@ -403,7 +410,6 @@ namespace Gameplay.Items
                     }        
                 }
             }
-           
 
             foreach (var r in _previewVisual.GetComponentsInChildren<Renderer>())
                 r.material = _previewMaterial;
@@ -458,6 +464,13 @@ namespace Gameplay.Items
 
             if (HasItemInHand())
                 DropItemRpc(_dropPos, _dropRot);
+            
+            if(IsServer) return;
+            
+            ThrowGhost.Create(GetLocalInstance().Data.PickupPrefab, _dropPos,
+                _dropRot,
+                Vector3.zero, Vector3.zero,
+                null);
         }
         
         [Rpc(SendTo.Server)]

@@ -7,7 +7,6 @@ namespace Gameplay.Items
     public class PlugDamageModule : ActionModule, IFirstAction, IServerAction
     {
         public override string Emoji => "💀";
-
         
         [SerializeField] private float damage;
         public ICondition Condition { get; }
@@ -34,7 +33,7 @@ namespace Gameplay.Items
 
         public void ServerExecute(OnModuleDoAction_EVENT data)
         {
-            Context.Inventory.Controller.PlayerHealth.ApplyDamage(damage);
+            Context.Inventory.Controller.PlayerHealth.ApplyDamage(damage, null);
         }
     }
 }

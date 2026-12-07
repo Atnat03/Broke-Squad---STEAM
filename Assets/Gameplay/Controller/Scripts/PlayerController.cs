@@ -145,6 +145,11 @@ namespace Gameplay.Controller
         public void RequestLadderJump() => _ladderJumpRequested = true;
         public void ClearLadderJump() => _ladderJumpRequested = false;
         
+        private float _peakFallSpeed;
+        private float _groundedTime;
+        
+        public float FallSpeed => _peakFallSpeed;
+        
         public bool NoclipActive { get; set; }
         public bool CrouchHeld => _input != null && _input.CrouchHeld;
         public bool SprintHeld => _input != null && _input.SprintHeld;
@@ -300,6 +305,16 @@ namespace Gameplay.Controller
             
             float dt = Time.fixedDeltaTime;
             ground.Check(body, _rb, transform);
+            if (IsGrounded)
+            {
+                _groundedTime += dt;
+                if (_groundedTime > 0.1f) _peakFallSpeed = 0f;
+            }
+            else
+            {
+                _groundedTime = 0f;
+                _peakFallSpeed = Mathf.Max(_peakFallSpeed, -_rb.linearVelocity.y);
+            }
             Vector3 probeDir = _stateMachine.CurrentState is ClimbState ? -ladderChecker.LadderNormal : _motor.DesiredDirection;
             ladderChecker.Check(body, probeDir);
             _ladderCooldown -= dt;
@@ -420,6 +435,15 @@ namespace Gameplay.Controller
         {
             _stunTimer = Mathf.Max(_stunTimer, duration); 
             _motor?.StopMoving();                  
+        }
+        
+
+        public void Bounce(float upVelocity)
+        {
+            if (!IsOwner || _motor == null) return;
+            _motor.LaunchUp(upVelocity);
+            _peakFallSpeed = 0f;
+            _groundedTime = 0f;
         }
     }
 }

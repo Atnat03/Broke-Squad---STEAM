@@ -21,7 +21,7 @@ namespace Gameplay.LD
                 Debug.LogWarning($"[LD] {instigator.name} n'implemente pas IDamageable", this);
                 return;
             }
-            target.ApplyDamage(_damage);
+            target.ApplyDamage(_damage, NetworkObject);
         }
     }
 }

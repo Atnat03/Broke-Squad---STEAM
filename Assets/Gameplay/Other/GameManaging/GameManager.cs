@@ -1,38 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
-using Bus;
-using Gameplay.Items;
+﻿using Bus;
 using Gameplay.PlayerData;
 using MyPrint;
 using Unity.Netcode;
-using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Gameplay.Other
 {
     public struct OnGameEnded_EVENT
     {
         public bool Win;
+        public int TotalMoney;
     }
+    
+    public struct Win_EVENT{}
     
     public class GameManager : NetworkBusListener
     {
-        private bool _hasGoal = false;
-        
         private readonly NetworkVariable<bool> _win = new();
         private readonly NetworkVariable<bool> _loose = new();
         
+        private readonly NetworkVariable<int> _totalMoneyInTruck = new();
+        
         public override void OnNetworkSpawn()
         {
-            _win.OnValueChanged += OnWin;
             _loose.OnValueChanged += OnLoose;
             
-            ListenToEvent<OnTryToWin_EVENT>(TryToWin);
-
             if (IsServer)
             {
-                ListenToEvent<OnGrabGoal_EVENT>(SetHasGoal);
-                ListenToEvent<OnDropGoal_EVENT>(SetDropGoal);
+                ListenToEvent<OnTryToWin_EVENT>(TryToWin);
                 ListenToEvent<DownedChanged_EVENT>(_ => CheckAllPlayersDown());
                 
                 NetworkManager.OnClientDisconnectCallback += OnClientDisconnected;
@@ -41,7 +35,6 @@ namespace Gameplay.Other
         
         public override void OnNetworkDespawn()
         {
-            _win.OnValueChanged -= OnWin;
             _loose.OnValueChanged -= OnLoose;
             
             if (IsServer)
@@ -69,56 +62,53 @@ namespace Gameplay.Other
                 if (!health.IsDowned) return;         
             }
 
-            if (total == 0) return;  
+            if (total == 0) return;
 
-            ABPrint.Print("All players are down", ABColor.Red);
             _loose.Value = true;
-        }
-
-        
-        private void SetHasGoal(OnGrabGoal_EVENT data)
-        {
-            _hasGoal = true;   
-        }
-        private void SetDropGoal(OnDropGoal_EVENT data) => _hasGoal = false;
-        
-        private void OnWin(bool previous, bool current)
-        {
-            if (current) InvokeEvent(new OnGameEnded_EVENT { Win = true });
         }
 
         private void OnLoose(bool previous, bool current)
         {
-            if (current) InvokeEvent(new OnGameEnded_EVENT { Win = false });
+            if (current) InvokeEvent(new OnGameEnded_EVENT
+            {
+                Win = false
+            });
         }
         
+        //Server only
         void TryToWin(OnTryToWin_EVENT data)
         {
-            TryWin();
+            TryWin(data);
         }
         
-        void TryWin()
+        void TryWin(OnTryToWin_EVENT data)
         {
-            if (!IsServer)
-            {
-                TryWinRpc();
-                return;
-            }
+            if (!IsServer) return;
 
-            if (_win.Value || _loose.Value) return;
+            _totalMoneyInTruck.Value = data.TotalMoney;
             
-            if (_hasGoal)
+            if (data.HasGoal)
             {
-                ABPrint.Print("WIN !!", ABColor.Green);
-                _win.Value = true;
+                ABPrint.Print("Invoke Win_EVENT");
+                
+                InvokeEvent(new Win_EVENT());
+                
+                GameEndedClientRpc(true, _totalMoneyInTruck.Value);
             }
             else
             {
                 ABPrint.Print("U cant win, u dont have the goal !!", ABColor.Red);
             }
         }
-
-        [Rpc(SendTo.Server)]
-        private void TryWinRpc() => TryWin();
+        
+        [ClientRpc]
+        private void GameEndedClientRpc(bool win, int totalMoney)
+        {
+            InvokeEvent(new OnGameEnded_EVENT
+            {
+                Win = win,
+                TotalMoney = totalMoney
+            });
+        }
     }
 }

@@ -120,7 +120,7 @@ namespace Gameplay.Items
             for (int i = 0; i < size; i++)
             {
                 IDamageable d = buffer[i].GetComponentInChildren<IDamageable>();
-                d?.ApplyDamage(_explosionDamage);
+                d?.ApplyDamage(_explosionDamage, null);
                 
                 IBreakable breakable = buffer[i].GetComponent<IBreakable>();
                 breakable?.Break(_explosionBreakForce);
