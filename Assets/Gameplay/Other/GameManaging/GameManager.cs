@@ -2,6 +2,7 @@
 using Gameplay.PlayerData;
 using MyPrint;
 using Unity.Netcode;
+using UnityEngine;
 
 namespace Gameplay.Other
 {
@@ -15,10 +16,16 @@ namespace Gameplay.Other
     
     public class GameManager : NetworkBusListener
     {
+        public static GameManager instance;
+        
+        public float GameTime => _gameTimer.Value;
+        
         private readonly NetworkVariable<bool> _win = new();
         private readonly NetworkVariable<bool> _loose = new();
         
         private readonly NetworkVariable<int> _totalMoneyInTruck = new();
+        
+        private readonly NetworkVariable<float> _gameTimer = new();
         
         public override void OnNetworkSpawn()
         {
@@ -26,6 +33,8 @@ namespace Gameplay.Other
             
             if (IsServer)
             {
+                instance = this;
+                
                 ListenToEvent<OnTryToWin_EVENT>(TryToWin);
                 ListenToEvent<DownedChanged_EVENT>(_ => CheckAllPlayersDown());
                 
@@ -42,6 +51,15 @@ namespace Gameplay.Other
                 if (NetworkManager != null) NetworkManager.OnClientDisconnectCallback -= OnClientDisconnected;
             }
             base.OnNetworkDespawn();
+        }
+
+        void Update()
+        {
+            if (!IsServer) return;
+            if (_win.Value) return;
+            if (_loose.Value) return;
+            
+            _gameTimer.Value += Time.deltaTime;
         }
         
         
@@ -87,9 +105,9 @@ namespace Gameplay.Other
 
             _totalMoneyInTruck.Value = data.TotalMoney;
             
-            if (data.HasGoal)
+            if (data.HasGoal && !_win.Value)
             {
-                ABPrint.Print("Invoke Win_EVENT");
+                _win.Value = true;
                 
                 InvokeEvent(new Win_EVENT());
                 
