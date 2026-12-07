@@ -1,14 +1,10 @@
 using System;
 using Gameplay.Controller;
 using Gameplay.Other;
-using MyPrint;
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace Gameplay.LD
 {
-	public enum TypeMessage{Team, Player}
-	
 	[Serializable]
 	public struct MessageToRecap
 	{
@@ -29,11 +25,7 @@ namespace Gameplay.LD
 		
 		private void SendMessageEventInGame()
 		{
-			Debug.Log("Activate");
-			
-			string message = "Activated From TriggerEventInGameEffect";
-
-			ABPrint.Print("Message : "  + message, ABColor.Pink);
+			string message = string.Empty;
 			
 			switch (_dataMessage.Type)
 			{
