@@ -4,13 +4,14 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using MyPrint;
 using System.Collections.Generic;
+using Bus;
 using Network.Connections;
 using Unity.Services.Lobbies.Models;
 using UnityEngine;
 
 namespace Network.HUB
 {
-    public class LobbyUI : MonoBehaviour
+    public class LobbyUI : MonoBusListener
     {
         [SerializeField] private LobbyManager _lobbyManager;
         [SerializeField] private PlayerLocalPersonalisation _personnalisationManager;
@@ -39,7 +40,6 @@ namespace Network.HUB
         [SerializeField] private TextMeshProUGUI _selectedSceneName;
         
         [SerializeField] private Button _startGameButton;
-        [SerializeField] private GameObject _loadingScreen;
         
         [Header("In Lobby Scene")]
         [SerializeField] private GameObject _inLobbyScene;
@@ -58,13 +58,14 @@ namespace Network.HUB
             _lobbyManager.OnChangePlayerNameLocal += UpdateLocalName;
         }
         
+
         private void OnDisable()
         {
             _lobbyManager.OnJoinLobby -= JoinLobbyUI;
             _lobbyManager.OnUpdateJoinedLobby -= UpdateLobbyList;
             _lobbyManager.OnUpdateLobbyInfo -= UpdateUI;
             _lobbyManager.OnUpdatedMap -= UpdateSelectedMapName;
-            _lobbyManager.OnTryToJoinGame -= ActivateLoadingScreen; 
+            _lobbyManager.OnTryToJoinGame -= ActivateLoadingScreen;
             _lobbyManager.OnLeaveLobby -= LeaveLobbyUI;
             _lobbyManager.OnSetReadyLocal -= UpdateLocalReady;
             _lobbyManager.OnSetColorLocal -= UpdateLocalColor;
@@ -89,8 +90,6 @@ namespace Network.HUB
             
                 item.SetScene(i, _lobbyManager);
             }
-            
-            _loadingScreen.SetActive(false);
         }
 
         private void UpdateLobbyList(List<Lobby> list)
@@ -138,7 +137,6 @@ namespace Network.HUB
             _dataPlayerList.Clear();
 
             _lobbyNameText.text = string.Empty;
-            _loadingScreen.SetActive(false);
 
             _inLobbyCanva.SetActive(false);
             _creationCanva.SetActive(true);
@@ -233,11 +231,6 @@ namespace Network.HUB
             _selectedSceneName.text = newName;
         }
         
-        public void ActivateLoadingScreen()
-        {
-            _loadingScreen.SetActive(true);
-        }
-
         private void Update()
         {
             _startGameButton.interactable = _lobbyManager.CheckAllPlayerReady();
@@ -275,6 +268,11 @@ namespace Network.HUB
                     _elementPlayerList[i].SetLocalName(newName);
                 }
             }
+        }
+        
+        private void ActivateLoadingScreen()
+        {
+            InvokeEvent(new OnLoadingScreenAppear {IsVisible = true});
         }
     }
 }
