@@ -3,6 +3,7 @@ using System.Collections;
 using Bus;
 using Gameplay.Controller.States;
 using Gameplay.LD;
+using Gameplay.Other;
 using Gameplay.Other.SuspiciousSound;
 using Gameplay.PlayerData;
 using MyPrint;
@@ -167,6 +168,18 @@ namespace Gameplay.Controller
 
         public override void OnNetworkSpawn()
         {
+            if (IsOwner)
+            {
+                var gm = GameManager.instance;
+
+                if (gm != null && gm.IsTest) { }
+                else if (gm == null || !gm.HasStarted)
+                {
+                    ListenToEvent<OnStartTheGame>(_ => PopLock());
+                    PushLock();
+                }
+            }
+            
             if (health == null) health = GetComponent<PlayerHealth>();
             if (profile == null || health == null)
             {
@@ -190,6 +203,7 @@ namespace Gameplay.Controller
             SetUpModules();
             SetUpStateMachine();
 
+            GameManager.instance?.ClientReadyRpc();
         }
 
         public override void OnNetworkDespawn()
@@ -398,7 +412,7 @@ namespace Gameplay.Controller
 
         #endregion
 
-        public void  SetInputEnabled(bool value)
+        public void SetInputEnabled(bool value)
         {
             if (!IsOwner || _input == null) return;
             _input.Enabled = value;
