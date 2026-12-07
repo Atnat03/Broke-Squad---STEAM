@@ -25904,79 +25904,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2129655377}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1115364073
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1115364074}
-  - component: {fileID: 1115364075}
-  - component: {fileID: 1115364076}
-  m_Layer: 0
-  m_Name: EventInGame
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1115364074
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1115364073}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.49556, y: 0.0144, z: -5.51595}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1115364075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1115364073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3284531938
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  m_InScenePlacedDisabledByDefault: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  m_InScenePlaced: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 0
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
---- !u!114 &1115364076
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1115364073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca8fdda45f464216bb46e4d9ee29d712, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Other.EventInGameManager
-  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1001 &1116625403
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29692,7 +29619,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _dataMessage:
     Type: 0
-    Message: opened
+    Message: opened the fucking door
     InteractTrigger: {fileID: 1056225427}
     MessageWithoutInteract: 
 --- !u!1 &1311108270
@@ -53567,6 +53494,75 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8074018071337031120, guid: 5e64badb6aaacf04da7cdbb5e50d4c45, type: 3}
   m_PrefabInstance: {fileID: 7515077292216404340}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7585637362223775545
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 851458713276293377, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 851458713276293377, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 1048407047
+      objectReference: {fileID: 0}
+    - target: {fileID: 851458713276293377, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 978513092
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.49556
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0144
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.51595
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4624664116428610057, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7115697785829718434, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
+      propertyPath: m_Name
+      value: P_EventInGame
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dda985e7d787b5142bc9a87cd6963f10, type: 3}
 --- !u!1001 &7591865207573674065
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54070,4 +54066,4 @@ SceneRoots:
   - {fileID: 567441184}
   - {fileID: 2119281820}
   - {fileID: 1015521406}
-  - {fileID: 1115364074}
+  - {fileID: 7585637362223775545}
