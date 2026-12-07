@@ -6,6 +6,7 @@ using Gameplay.Items;
 using Gameplay.Other.Cheat;
 using Gameplay.PlayerData;
 using Network.Connections.SceneLoading;
+using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,67 +16,82 @@ namespace Gameplay.Controller
 {
     public class CheatsManager : NetworkBusListener
     {
-        [Header("References")] 
-        [SerializeField] private PlayerHealth  _playerHealth; 
+        [Header("References")] [SerializeField]
+        private PlayerHealth _playerHealth;
+
         [SerializeField] private PlayerRevive _playerRevive;
         [SerializeField] private PlayerController _playerController;
-        
+
         private Player _playerInputs;
-            
-        [Header("Item Give")]
-        [SerializeField]private PlayerInventory _inventory;
+
+        [Header("Item Give")] [SerializeField] private PlayerInventory _inventory;
         [SerializeField] private CheatGiveItemElement _prefabCheatItemGive;
         [SerializeField] private Transform _parentGiveItemSpawn;
         [SerializeField] private GameObject _itemGiveUI;
         [SerializeField] private SO_ItemDataBase _database;
         private bool _isOpen = false;
 
-        [Header("Lock Down")]
-        [SerializeField] private Button _stopAggroButton;
-        
-        [Header("Teleport")]
-        [SerializeField] private List<Button> _playerTeleportsButton;
+        [Header("Lock Down")] [SerializeField] private Button _stopAggroButton;
+
+        [Header("Teleport")] [SerializeField] private List<Button> _playerTeleportsButton;
         [SerializeField] private Button _spawnTeleportButton;
-        
+
+        [Header("Noclip")] [SerializeField] private float _noclipSpeed = 8f;
+        [SerializeField] private float _noclipSprintMultiplier = 3f;
+        [SerializeField] private TextMeshProUGUI _noclipText;
+
+        private Rigidbody _rb;
+        private CapsuleCollider _capsule;
+        private Camera _noclipCam;
+        private bool _noclip;
+
         public Action OnInvincibility;
         public Action OnRevive;
         public Action OnDamage;
         public Action OnHeal;
-        
+
         void Awake()
         {
             _itemGiveUI.SetActive(false);
-            
+            _noclipText.gameObject.SetActive(false);
             foreach (SO_Item item in _database.Data)
             {
                 CheatGiveItemElement elem = Instantiate(_prefabCheatItemGive, _parentGiveItemSpawn);
-                elem.Initialise(item, () => _inventory.TryAddItem(new ItemInstance(item)));
+                elem.Initialise(item, () => TryGiveItem(item.ID));
             }
         }
-        
+
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();
-            if (!IsOwner) 
+            if (!IsOwner)
                 return;
 
             _spawnTeleportButton.onClick.AddListener(() =>
             {
-                _playerController.TeleportClientRpc(SpawnPointManager.instance.GetPlayerSpawnPoint(0).position, SpawnPointManager.instance.GetPlayerSpawnPoint(0).transform.rotation);
+                _playerController.TeleportClientRpc(SpawnPointManager.instance.GetPlayerSpawnPoint(0).position,
+                    SpawnPointManager.instance.GetPlayerSpawnPoint(0).transform.rotation);
             });
-            
+
             _playerInputs = new Player();
-            
+
             _playerInputs.Enable();
             _playerInputs.Cheats.Invicibility.performed += Invicibility;
             _playerInputs.Cheats.Heal.performed += Heal;
             _playerInputs.Cheats.Revive.performed += Revive;
             _playerInputs.Cheats.TakeDamage.performed += Damage;
             _playerInputs.Gameplay.Pause.performed += LeavePanel;
-            
+            _playerInputs.Cheats.NoClip.performed += _ => ToggleNoclip();
+
             _playerInputs.Cheats.CheatPannel.performed += UpdatePannelItemGive;
-            
-            if(!IsServer)
+
+
+            _rb = _playerController.GetComponent<Rigidbody>();
+            _capsule = _playerController.GetComponent<CapsuleCollider>();
+            _noclipText.gameObject.SetActive(false);
+
+
+            if (!IsServer)
                 _stopAggroButton.gameObject.SetActive(false);
         }
 
@@ -89,8 +105,12 @@ namespace Gameplay.Controller
                 _playerInputs.Cheats.TakeDamage.performed -= Damage;
                 _playerInputs.Gameplay.Pause.performed -= LeavePanel;
                 _playerInputs.Cheats.CheatPannel.performed -= UpdatePannelItemGive;
+                _playerInputs.Cheats.NoClip.performed += _ => ToggleNoclip();
                 _playerInputs.Disable();
+
+                if (_noclip) SetNoclip(false);
             }
+
             base.OnNetworkDespawn();
         }
 
@@ -101,13 +121,19 @@ namespace Gameplay.Controller
                 //Loop just in case they are many lock active
                 _playerController.PopLock();
             }
-            
+
         }
+
+        public void ToggleInfiniteStamina()
+        {
+            _playerController.Stamina.ToggleInfiniteStamina();
+        }
+
         private void Invicibility(InputAction.CallbackContext context)
         {
             InvincibilityServerRpc();
         }
-        
+
         [Rpc(SendTo.Server)]
         private void InvincibilityServerRpc()
         {
@@ -118,16 +144,19 @@ namespace Gameplay.Controller
         {
             DamageServerRpc();
         }
+
         [Rpc(SendTo.Server)]
         private void DamageServerRpc()
         {
-            _playerHealth.ApplyDamage(50);
+            _playerHealth.ApplyDamage(50, null);
         }
 
         private void Heal(InputAction.CallbackContext context)
         {
             HealServerRpc();
+
         }
+
         [Rpc(SendTo.Server)]
         private void HealServerRpc()
         {
@@ -138,7 +167,7 @@ namespace Gameplay.Controller
 
         [Rpc(SendTo.Server)]
         private void ReviveServerRpc() => _playerHealth.ServerRevive();
-        
+
         #region Give Item
 
         private void UpdatePannelItemGive(InputAction.CallbackContext context)
@@ -152,8 +181,23 @@ namespace Gameplay.Controller
             Cursor.lockState = _isOpen ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = _isOpen;
         }
-        
-        #endregion
+
+
+        private void TryGiveItem(int id)
+        {
+            if (!IsServer)
+            {
+                TryGiveItemServerRpc(id);
+                return;
+            }
+
+            _inventory.TryAddItem(new ItemInstance(_database.GetItemData(id)));
+        }
+
+        [Rpc(SendTo.Server)]
+        private void TryGiveItemServerRpc(int id) => TryGiveItem(id);
+
+    #endregion
 
         private void LeavePanel(InputAction.CallbackContext context)
         {
@@ -219,5 +263,52 @@ namespace Gameplay.Controller
         {
             InvokeEvent(new OnLockDownEnd_EVENT());
         }
+        
+        #region Noclip
+
+        public void ToggleNoclip() => SetNoclip(!_noclip);
+        
+        private void SetNoclip(bool value)
+        {
+            if (_noclip == value) return;
+            _noclipText.gameObject.SetActive(value);
+            _playerController.PlayerAnimator.SetAnimBool(value, "NoClip");
+            if (value)
+            {
+                _noclip = true;
+                _playerController.NoclipActive = true;
+                _capsule.isTrigger = true;          
+                _playerController.Motor.StopMoving();
+            }
+            else
+            {
+                _capsule.isTrigger = false;
+                _playerController.NoclipActive = false;
+                _noclip = false;
+                _playerController.Motor.StopMoving();
+            }
+        }
+        
+        private void FixedUpdate()
+        {
+            if (!IsSpawned || !IsOwner || !_noclip) return;
+
+            if (_noclipCam == null) _noclipCam = _playerController.PlayerCamera.GetComponent<Camera>();
+            Transform view = _noclipCam != null ? _noclipCam.transform : _playerController.transform;
+
+            Vector2 move = _playerController.MoveInput;
+            Vector3 dir = view.forward * move.y + view.right * move.x;
+            
+            bool canAct = _playerController.InputEnabled;
+            if (canAct && _playerInputs.Gameplay.Jump.IsPressed()) dir += Vector3.up;
+            if (canAct && _playerController.CrouchHeld) dir += Vector3.down;
+
+            dir = Vector3.ClampMagnitude(dir, 1f);
+
+            float speed = _noclipSpeed * (_playerController.SprintHeld ? _noclipSprintMultiplier : 1f);
+            _rb.linearVelocity = dir * speed;
+        }
+        
+        #endregion
     }
 }

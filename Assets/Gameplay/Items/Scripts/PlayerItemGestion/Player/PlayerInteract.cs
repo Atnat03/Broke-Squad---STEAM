@@ -17,12 +17,15 @@
             [Header("World Settings")]
             [SerializeField] private Camera _camera;
             [SerializeField] private float _maxDistanceToInteract = 2f;
+            [SerializeField] private float _maxDistanceToKeepHolding = 2.5f;
             [SerializeField] private LayerMask _interactableMask;
             [SerializeField] private LayerMask _obstacleMask;
             private IInteractable _currentHoverInteractable = null;
             private IHoldInteractable _heldInteractable;
+            private Component _heldComponent;
 
-            public Action<bool, string> OnTooltipChange;
+            public Action<bool, Tooltip> OnTooltipChange;
+            private string _lastHeldTooltip;
             
             #region Network Start
             
@@ -32,6 +35,7 @@
                 {
                     _playerInput.OnInteractInput += TryToInteract;
                     _playerInput.OnInteractInputCanceled += ReleaseHold;
+                    _playerInput.OnStartLeftInput += TryToInteractWithLeftCLick;
                 }
             }
             
@@ -41,6 +45,7 @@
                 {
                     _playerInput.OnInteractInput -= TryToInteract;
                     _playerInput.OnInteractInputCanceled -= ReleaseHold;
+                    _playerInput.OnStartLeftInput -= TryToInteractWithLeftCLick;
                     ReleaseHold();
                 }
             }
@@ -48,47 +53,85 @@
             #endregion
             
             // Activate / Desactivate the outline of the IInteractable that we're aiming to
-            void Update()
+            private void Update()
             {
                 if (!IsOwner || _camera == null) return;
-
-                if (_heldInteractable != null) return;
-
-                IInteractable target = (_playerCamera != null && _playerCamera.HasOverride) ? null : GetAimingInteractable();
-                
-                if (target == _currentHoverInteractable) return;
-                
-                if (target == null && _currentHoverInteractable != null)
+                if (_heldInteractable != null)
                 {
-                    _currentHoverInteractable?.SetOutline(false);
-                    OnTooltipChange?.Invoke(false, null);
+                    if (_heldInteractable is IInteractable held)
+                    {
+                        Tooltip t = held.GetTooltip(null);
+                        if (t.Message != _lastHeldTooltip)
+                        {
+                            _lastHeldTooltip = t.Message;
+                            OnTooltipChange?.Invoke(!string.IsNullOrEmpty(t.Message), t);
+                        }
+                    }
+                    return;
                 }
+                _lastHeldTooltip = null;
+                IInteractable target = (_playerCamera != null && _playerCamera.HasOverride) ? null : GetAimingInteractable();
 
-                _currentHoverInteractable?.SetOutline(false);
-                
-                _currentHoverInteractable = target;
-
+                if (target == _currentHoverInteractable)
+                    return;
 
                 if (_currentHoverInteractable != null)
                 {
-                    _currentHoverInteractable?.SetOutline(true);
-
-                    ItemModule[] modules = null;
-
-                    ItemInstance currentItem = _playerInventory.GetCurrentItemInHand();
-
-                    if (currentItem != null)
+                    _currentHoverInteractable.SetOutline(new StartOutliningData
                     {
-                        modules = currentItem.GetAllModules();
-                    }
+                        State = false,
+                        Inventory = null
+                    });
 
-                    string message = _currentHoverInteractable.GetTooltip(modules);
-
-                    OnTooltipChange?.Invoke(!string.IsNullOrEmpty(message), message);
+                    OnTooltipChange?.Invoke(false, new Tooltip
+                    {
+                        Message = string.Empty,
+                        Icon = null
+                    });
                 }
 
+                _currentHoverInteractable = target;
+
+                if (_currentHoverInteractable == null)
+                    return;
+
+                _currentHoverInteractable.SetOutline(new StartOutliningData
+                {
+                    State = true,
+                    Inventory = _playerInventory
+                });
+
+                ItemModule[] modules = null;
+
+                ItemInstance currentItem = _playerInventory.GetCurrentItemInHand();
+
+                if (currentItem != null)
+                    modules = currentItem.GetAllModules();
+
+                Tooltip data = _currentHoverInteractable.GetTooltip(modules);
+
+                OnTooltipChange?.Invoke(!string.IsNullOrEmpty(data.Message), data);
             }
-            
+
+            private bool IsHeldTooFar()
+            {
+                if (_heldComponent == null)
+                    return true;
+
+                Vector3 origin = _camera.transform.position;
+                Vector3 closest;
+                
+                if (_heldComponent.TryGetComponent(out Collider col))
+                {
+                    closest = col.ClosestPoint(origin);
+                }
+                else
+                {
+                    closest = _heldComponent.transform.position;
+                }
+                return (closest - origin).sqrMagnitude > _maxDistanceToKeepHolding * _maxDistanceToKeepHolding;
+            }
+
             private IInteractable GetAimingInteractable()
             {
                 int rayMask = _interactableMask | _obstacleMask;
@@ -103,6 +146,12 @@
                 }
 
                 return null;
+            }
+
+            private void TryToInteractWithLeftCLick()
+            {
+                if (_playerInventory.GetCurrentItemInHand() == null || _playerInventory.GetCurrentItemInHand().FirstActionList.Count == 0) TryToInteract();
+                
             }
             
             // When press E => check if they're an IInteractable in front of us then Interact with it is there is
@@ -121,6 +170,7 @@
                 if (target is IHoldInteractable hold)
                 {
                     _heldInteractable = hold;
+                    _heldComponent = hold as Component;
                     hold.HoldStart(OwnerClientId);
                 }
                 else
@@ -134,6 +184,7 @@
                 if (_heldInteractable == null) return;
                 _heldInteractable.HoldEnd(OwnerClientId);
                 _heldInteractable = null;
+                _heldComponent = null;
             }
         }
     }

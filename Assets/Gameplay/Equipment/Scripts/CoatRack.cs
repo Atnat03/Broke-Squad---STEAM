@@ -58,9 +58,7 @@ namespace Gameplay.Equipment
 
             if (!pickupNO.TrySetParent(NetworkObject, worldPositionStays: true))
                 Debug.LogWarning("Reparent failed");
-
-            pickup.SetOnRack();
-
+            
             playerSender.ClearCurrentSlot();
         }
 
@@ -70,13 +68,13 @@ namespace Gameplay.Equipment
 
         public Outline outline => _outline;
 
-        public void SetOutline(bool state)
+        public void SetOutline(StartOutliningData data)
         {
-            outline.enabled = state;
+            outline.enabled = data.State;
         }
         
         
-        public string GetTooltip(ItemModule[] playerModules)
+        public Tooltip GetTooltip(ItemModule[] playerModules)
         {
             return _tooltipConfig.GetTooltip(playerModules);
         }

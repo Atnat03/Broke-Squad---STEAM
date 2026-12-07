@@ -2,7 +2,11 @@
     using System.Collections;
     using Bus;
     using Gameplay.Controller;
+    using Gameplay.IA;
+    using Gameplay.Items;
+    using Gameplay.LD.Proto1;
     using Gameplay.LD.Scripts;
+    using Gameplay.Other;
     using MyPrint;
     using Unity.Netcode;
     using UnityEngine;
@@ -18,6 +22,7 @@
             
             [Header("References")]
             [SerializeField] private PlayerRevive _playerRevive;
+            [SerializeField] private PlayerAnimator _playerAnimator;
             
             [Header("SFX")]
             [SerializeField, SoundName] private string[] _takeDamageSound;
@@ -72,7 +77,7 @@
 
             #region Servers Functions
 
-            public void ApplyDamage(float damage, NetworkObject source = null)
+            public void ApplyDamage(float damage, NetworkObject source) 
             {
                 if (!IsServer || damage <= 0 || _playerDown.Value || _playerInvincible.Value) return;
                 if (!_canTakeDamage) return;
@@ -85,9 +90,48 @@
                 
                 if (_playerHp.Value <= 0)
                 {
+                    BuildEventMessage(source);
+                        
                     _playerDown.Value = true;
                     PlayDeathRpc();
                 }
+                else
+                {
+                    _playerAnimator?.ServerSetTrigger("Damaged");
+                }
+            }
+
+            private void BuildEventMessage(NetworkObject source)
+            {
+                string ownerName = transform.root.GetComponent<PlayerController>().PlayerName;
+                string message = $"{ownerName} was killed";
+
+                if (source)
+                {
+                    if (source.transform.root.TryGetComponent(out PlayerController player))
+                    {
+                        message = $"{player.PlayerName} killed {ownerName}";
+                    }
+                    else if (source.TryGetComponent(out ItemPickup itemPickup))
+                    {
+                        string sourceName = NetworkManager.ConnectedClients[itemPickup.ThrownBy.Value].PlayerObject
+                            .GetComponent<PlayerController>().PlayerName;
+                        message = $"{sourceName} killed {ownerName}";
+                    }
+                    else if (source.TryGetComponent(out GuardBrain guard))
+                    {
+                        message = $"A guard killed {ownerName}";
+                    }
+                    else if (source.TryGetComponent(out TurretProjectile turret))
+                    {
+                        message = $"A turret killed {ownerName}";
+                    }
+                }
+
+                InvokeEvent(new OnAdd_EventInGame_EVENT
+                {
+                    Message = message
+                });
             }
 
             private IEnumerator BuggerTakeDamage()
@@ -181,9 +225,9 @@
 
                 InvokeEvent(new PlaySoundEvent
                 {
-                    soundName = sound,
-                    position = transform.position,
-                    volume = volume
+                    SoundName = sound,
+                    Position = transform.position,
+                    Volume = volume
                 });
             }
 

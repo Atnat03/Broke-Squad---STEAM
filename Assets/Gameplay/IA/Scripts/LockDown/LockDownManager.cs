@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Bus;
 using Gameplay.Items;
+using Gameplay.Other;
 using MyPrint;
 using Unity.Collections;
 using Unity.Netcode;
@@ -19,7 +20,6 @@ namespace Gameplay.IA
         public bool IsLockDown => _isLockDown.Value;
         public float RatioDuration => _currentDuration.Value / _lockDownDuration;
         
-        private readonly NetworkVariable<FixedString32Bytes> _triggerPlayerName = new NetworkVariable<FixedString32Bytes>();
         private readonly NetworkVariable<bool> _isGoal = new NetworkVariable<bool>();
         private readonly NetworkVariable<float> _currentDuration = new NetworkVariable<float>();
         private readonly NetworkVariable<bool> _isLockDown = new NetworkVariable<bool>();
@@ -51,9 +51,9 @@ namespace Gameplay.IA
 
         #region Start Lock Down
 
-        private void TryStartLockDown(OnLockDownStart_EVENT ev) => StartLockDown(ev.PlayerTriggerName, ev.isGoal);
+        private void TryStartLockDown(OnLockDownStart_EVENT ev) => StartLockDown(ev.Message, ev.isGoal);
 
-        public void StartLockDown(FixedString32Bytes triggerPlayerName, bool isGoal = false)
+        public void StartLockDown(FixedString32Bytes message, bool isGoal = false)
         {
             if (_isLockDown.Value)
                 return;
@@ -63,14 +63,18 @@ namespace Gameplay.IA
 
             if (!IsServer)
             {
-                StartLockDownServerRpc(triggerPlayerName, isGoal);
+                StartLockDownServerRpc(message, isGoal);
                 return;
             }
 
-            _triggerPlayerName.Value = triggerPlayerName;
             _isGoal.Value = isGoal;
             _isLockDown.Value = true;
             _currentDuration.Value = _lockDownDuration;
+            
+            InvokeEvent(new OnAdd_EventInGame_EVENT
+            {
+                Message = message
+            });
         }
 
         [Rpc(SendTo.Server)]
@@ -110,7 +114,6 @@ namespace Gameplay.IA
             if (newValue)
                 InvokeEvent(new OnLockDownStart_EVENT
                 {
-                    PlayerTriggerName = _triggerPlayerName.Value,
                     isGoal = _isGoal.Value
                 });
             else
@@ -130,13 +133,14 @@ namespace Gameplay.IA
                 {
                     if(!Mathf.Approximately(_currentDuration.Value, _lockDownDuration))
                         _currentDuration.Value = _lockDownDuration;
-                    return;
                 }
-                
-                _currentDuration.Value -= Time.deltaTime;
-                if (_currentDuration.Value <= 0)
+                else
                 {
-                    EndLockDown();
+                    _currentDuration.Value -= Time.deltaTime;
+                    if (_currentDuration.Value <= 0)
+                    {
+                        EndLockDown();
+                    }
                 }
             }
 

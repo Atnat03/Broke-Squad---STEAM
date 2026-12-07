@@ -37,24 +37,24 @@ namespace Gameplay.Items.Scripts.Scotch
 
         private float _elapsed;
         
+        private ItemPickup _itemPickup;
+        
         private void Start()
         {
-            ABPrint.Print("Start");
+            _itemPickup = GetComponent<ItemPickup>();
+            
             StartExplosion();
         }
 
         void StartExplosion()
         {
-            ABPrint.Print("Start explosion");
-            
+           
             _elapsed = 0;
             StartCoroutine(ExplosionRoutine());
         }
 
         IEnumerator ExplosionRoutine()
         {
-            ABPrint.Print("ExplosionRoutine");
-            
             SendData(true);
 
             while (_elapsed < _timerToExplose)
@@ -77,7 +77,7 @@ namespace Gameplay.Items.Scripts.Scotch
             for (int i = 0; i < size; i++)
             {
                 IDamageable d = buffer[i].GetComponentInChildren<IDamageable>();
-                d?.ApplyDamage(_explosionDamage);
+                d?.ApplyDamage(_explosionDamage, null);
 
                 if (buffer[i].TryGetComponent(out IBreakable breakable))
                 {
@@ -106,6 +106,7 @@ namespace Gameplay.Items.Scripts.Scotch
                 ValueB = state,
                 ValueF = _elapsed / _timerToExplose,
                 HostId = ulong.MinValue,
+                InstanceId = _itemPickup ? _itemPickup.Instance.InstanceId : ulong.MinValue
             });
 
         }

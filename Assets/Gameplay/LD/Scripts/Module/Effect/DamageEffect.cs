@@ -15,13 +15,13 @@ namespace Gameplay.LD
                 return;
             }
 
-            IDamageable target = instigator.GetComponentInParent<IDamageable>();
+            IDamageable target = instigator.GetComponentInChildren<IDamageable>();
             if (target == null)
             {
                 Debug.LogWarning($"[LD] {instigator.name} n'implemente pas IDamageable", this);
                 return;
             }
-            target.ApplyDamage(_damage);
+            target.ApplyDamage(_damage, NetworkObject);
         }
     }
 }

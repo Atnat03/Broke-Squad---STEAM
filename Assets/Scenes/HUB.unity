@@ -2161,139 +2161,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 135855321}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &139662585
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 139662586}
-  - component: {fileID: 139662589}
-  - component: {fileID: 139662588}
-  - component: {fileID: 139662587}
-  m_Layer: 5
-  m_Name: ConfirmPseudo
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &139662586
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139662585}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1171765491}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -141.4, y: -30.967}
-  m_SizeDelta: {x: 44.8237, y: 44.24}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &139662587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139662585}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 139662588}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 759806948}
-        m_TargetAssemblyTypeName: Network.Connections.PlayerLocalPersonalisation,
-          Assembly-CSharp
-        m_MethodName: ChangeName
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &139662588
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139662585}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9a4a1b0c74407a54a852b4dd28b195d6, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &139662589
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139662585}
-  m_CullTransparentMesh: 1
 --- !u!1 &140600253
 GameObject:
   m_ObjectHideFlags: 0
@@ -2966,6 +2833,143 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 193197747}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &197144414
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 197144418}
+  - component: {fileID: 197144417}
+  - component: {fileID: 197144416}
+  - component: {fileID: 197144415}
+  m_Layer: 0
+  m_Name: Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &197144415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197144414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!81 &197144416
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197144414}
+  m_Enabled: 1
+--- !u!20 &197144417
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197144414}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &197144418
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 197144414}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.29201174, y: -0.021517312, z: 0.0065788263, w: -0.95615005}
+  m_LocalPosition: {x: -1.7304053, y: 3.327468, z: -10.161148}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &202536432
 GameObject:
   m_ObjectHideFlags: 0
@@ -10968,6 +10972,7 @@ Transform:
   - {fileID: 1667965010}
   - {fileID: 1615737423}
   - {fileID: 509118701}
+  - {fileID: 757851890}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &679459624
@@ -11295,10 +11300,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 759806948}
-        m_TargetAssemblyTypeName: Network.Connections.PlayerLocalPersonalisation,
-          Assembly-CSharp
-        m_MethodName: SetReadyButton
+      - m_Target: {fileID: 1354779340}
+        m_TargetAssemblyTypeName: Network.HUB.LobbyManager, Assembly-CSharp
+        m_MethodName: SetReady
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11308,9 +11312,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1354779340}
-        m_TargetAssemblyTypeName: Network.HUB.LobbyManager, Assembly-CSharp
-        m_MethodName: SetReady
+      - m_Target: {fileID: 759806948}
+        m_TargetAssemblyTypeName: Network.Connections.PlayerLocalPersonalisation,
+          Assembly-CSharp
+        m_MethodName: SetReadyButton
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11481,7 +11486,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0009819194}
+  m_AnchoredPosition: {x: 0, y: -0.00000251534}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &709989895
@@ -12369,12 +12374,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 757851886}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.100940414, y: -0.18797436, z: 0.019425264, w: 0.97678006}
+  m_LocalRotation: {x: 0.100940414, y: -0.18797438, z: 0.019425264, w: 0.9767801}
   m_LocalPosition: {x: 1.45, y: 1.59, z: -0.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 676380138}
   m_LocalEulerAnglesHint: {x: 11.8, y: -21.786, z: 0}
 --- !u!1 &758721256
 GameObject:
@@ -12531,10 +12536,9 @@ MonoBehaviour:
   _lobbyManager: {fileID: 1354779340}
   _playerName: {fileID: 1740112558}
   _playerInputField: {fileID: 1590845478}
-  _confirmNameButtonImage: {fileID: 139662588}
   _confirmColor:
-  - {r: 0.5332227, g: 1, b: 0.48584908, a: 1}
   - {r: 0.9811321, g: 0.46742615, b: 0.46742615, a: 1}
+  - {r: 0.5332227, g: 1, b: 0.48584908, a: 1}
   _parentSpawn: {fileID: 1661081788}
   _selectColorPrefab: {fileID: 1706844690842157971, guid: 07664beaaa68c37419674cf0054a219f, type: 3}
   _readyButton: {fileID: 709022698}
@@ -12743,7 +12747,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 2018433652}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.99999803
+  m_Size: 0.99995327
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -20761,7 +20765,6 @@ RectTransform:
   m_Children:
   - {fileID: 1740112557}
   - {fileID: 1590845477}
-  - {fileID: 139662586}
   m_Father: {fileID: 936332229}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -21197,6 +21200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyUI
   _lobbyManager: {fileID: 1354779340}
+  _personnalisationManager: {fileID: 759806948}
   _creationCanva: {fileID: 2011266604}
   _inLobbyCanva: {fileID: 999174377}
   _lobbyListElementPrefab: {fileID: 2446531678303073518, guid: 35975953cc3697c40a3fe7b07ea1362d, type: 3}
@@ -21214,7 +21218,7 @@ MonoBehaviour:
   _startGameButton: {fileID: 1880321351}
   _loadingScreen: {fileID: 665025981}
   _inLobbyScene: {fileID: 676380137}
-  _firstCamera: {fileID: 757851889}
+  _firstCamera: {fileID: 197144417}
 --- !u!114 &1187572932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22753,7 +22757,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0010042018}
+  m_AnchoredPosition: {x: 0, y: 0.00003880217}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1292845508
@@ -29615,7 +29619,7 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 759806948}
         m_TargetAssemblyTypeName: Network.Connections.PlayerLocalPersonalisation,
           Assembly-CSharp
         m_MethodName: ChangeName
@@ -34657,7 +34661,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 992166229}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.999998
+  m_Size: 0.999954
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -42410,6 +42414,60 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1 &2158308782997525959
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7319545751496220418}
+  - component: {fileID: 6034013115002747020}
+  - component: {fileID: 7323435010330697610}
+  - component: {fileID: 5630190105138818022}
+  - component: {fileID: 2270762878586728983}
+  m_Layer: 0
+  m_Name: NetworkManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2270762878586728983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2158308782997525959}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98d9db9626104da59357651088226725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Multiplayer.Tools.NetworkSimulator.Runtime::Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulator
+  m_PresetAsset: {fileID: 0}
+  m_PresetReference:
+    rid: 3391097436806840539
+  m_Scenario:
+    rid: -2
+  m_IsScenarioSettingsFolded: 0
+  AutoRunScenario: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3391097436806840539
+      type: {class: NetworkSimulatorPreset, ns: Unity.Multiplayer.Tools.NetworkSimulator.Runtime, asm: Unity.Multiplayer.Tools.NetworkSimulator.Runtime}
+      data:
+        <Name>k__BackingField: 'Home Broadband [WIFI, Cable, Console, PC]'
+        <Description>k__BackingField: Typical of desktop and console platforms (and
+          generally speaking most mobile players too).
+        <PacketDelayMs>k__BackingField: 32
+        <PacketJitterMs>k__BackingField: 12
+        <PacketLossInterval>k__BackingField: 0
+        <PacketLossPercent>k__BackingField: 2
 --- !u!1001 &3284591587344986440
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42467,129 +42525,107 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 03cd024106f10f84f89a68254a0b4f1c, type: 3}
---- !u!1001 &8968095907185771739
-PrefabInstance:
+--- !u!114 &5630190105138818022
+MonoBehaviour:
   m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2158308782997525959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 168dd6ee95ec41c8ba01383c7823f84e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Network.Connections.RelayManager
+--- !u!114 &6034013115002747020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2158308782997525959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 593a2fe42fa9d37498c96f9a383b6521, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkManager
+  NetworkManagerExpanded: 0
+  NetworkConfig:
+    ProtocolVersion: 0
+    NetworkTransport: {fileID: 7323435010330697610}
+    PlayerPrefab: {fileID: 0}
+    Prefabs:
+      NetworkPrefabsLists:
+      - {fileID: 11400000, guid: 63f5f032614535f46bc2c7807e0e8952, type: 2}
+    TickRate: 50
+    ClientConnectionBufferTimeout: 10
+    ConnectionApproval: 0
+    ConnectionData: 
+    EnableTimeResync: 0
+    TimeResyncInterval: 30
+    EnsureNetworkVariableLengthSafety: 0
+    EnableSceneManagement: 1
+    ForceSamePrefabs: 1
+    RecycleNetworkIds: 1
+    NetworkIdRecycleDelay: 120
+    RpcHashSize: 0
+    LoadSceneTimeOut: 120
+    SpawnTimeout: 798
+    EnableNetworkLogs: 1
+    NetworkTopology: 0
+    UseCMBService: 0
+    AutoSpawnPlayerPrefabClientSide: 1
+    NetworkMessageMetrics: 1
+    NetworkProfilingMetrics: 1
+    OldPrefabList: []
+  RunInBackground: 1
+  LogLevel: 1
+--- !u!4 &7319545751496220418
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2158308782997525959}
   serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 917.2791
-      objectReference: {fileID: 0}
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 434.11673
-      objectReference: {fileID: 0}
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1864863680124394457, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7027526169341530396, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_Name
-      value: NetworkManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: m_PresetReference
-      value: 7693030297788219757
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: 'managedReferences[7693030297788219754]'
-      value: Unity.Multiplayer.Tools.NetworkSimulator.Runtime Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulatorPreset
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: 'managedReferences[7693030297788219757]'
-      value: Unity.Multiplayer.Tools.NetworkSimulator.Runtime Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulatorPreset
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219754].<Name>k__BackingField
-      value: 'Home Broadband [WIFI, Cable, Console, PC]'
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219757].<Name>k__BackingField
-      value: 'Home Broadband [WIFI, Cable, Console, PC]'
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219754].<Description>k__BackingField
-      value: Typical of desktop and console platforms (and generally speaking most
-        mobile players too).
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219757].<Description>k__BackingField
-      value: Typical of desktop and console platforms (and generally speaking most
-        mobile players too).
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219754].<PacketDelayMs>k__BackingField
-      value: 32
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219757].<PacketDelayMs>k__BackingField
-      value: 32
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219754].<PacketJitterMs>k__BackingField
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219757].<PacketJitterMs>k__BackingField
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219754].<PacketLossPercent>k__BackingField
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219757].<PacketLossPercent>k__BackingField
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219754].<PacketLossInterval>k__BackingField
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7203029835847792332, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
-      propertyPath: managedReferences[7693030297788219757].<PacketLossInterval>k__BackingField
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6f83dd97a5151e64986b3f4b7ee89242, type: 3}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7323435010330697610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2158308782997525959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6960e84d07fb87f47956e7a81d71c4e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Transports.UTP.UnityTransport
+  m_ProtocolType: 1
+  m_UseWebSockets: 0
+  m_UseEncryption: 0
+  m_MaxPacketQueueSize: 512
+  m_MaxPayloadSize: 6144
+  m_HeartbeatTimeoutMS: 500
+  m_ConnectTimeoutMS: 1000
+  m_MaxConnectAttempts: 60
+  m_DisconnectTimeoutMS: 30000
+  ConnectionData:
+    Address: 127.0.0.1
+    Port: 7777
+    WebSocketPath: /
+    ServerListenAddress: 127.0.0.1
+    ClientBindPort: 0
+  DebugSimulator:
+    PacketDelayMS: 0
+    PacketJitterMS: 0
+    PacketDropRate: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -42602,9 +42638,9 @@ SceneRoots:
   - {fileID: 2011266608}
   - {fileID: 999174381}
   - {fileID: 1998573713}
-  - {fileID: 8968095907185771739}
   - {fileID: 1614538910}
   - {fileID: 3284591587344986440}
   - {fileID: 1384712811}
-  - {fileID: 757851890}
+  - {fileID: 7319545751496220418}
   - {fileID: 676380138}
+  - {fileID: 197144418}

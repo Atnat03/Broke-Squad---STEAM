@@ -88,7 +88,8 @@ namespace Gameplay.Controller
         public float TiedUpSpeed => tiedUpSpeed;
 
         private bool WantsCrouch() => _input.CrouchHeld || (IsCrouching && !body.CanStandUp());
-        private bool WantsSprint() => _input.SprintHeld && MoveInput.y > 0.1f && _stamina.CanSprint;
+        private bool WantsSprint() => (_input.SprintHeld || ForcedSprint) && MoveInput.y > 0.1f && _stamina.CanSprint;
+        private bool CanWantSprint() => WantsSprint() && IsGrounded;
 
         public void PlayCrouchSound() => PlaySound(_crouchSound, 0.5f);
 
@@ -98,8 +99,19 @@ namespace Gameplay.Controller
         public void PopLock() => _lockCount = Mathf.Max(0, _lockCount - 1);
 
         private bool CanAct => !PlayerCamera.LocksController && !IsStunned && !IsLocked;
-        public Vector2 MoveInput => _input != null && CanAct ? _input.Move : Vector2.zero;
+        public Vector2 MoveInput => _input != null && CanAct ? (ForcedMove ?? _input.Move) : Vector2.zero;
+
         
+        
+        public Vector2? ForcedMove { get; private set; }
+        public bool ForcedSprint { get; private set; }
+
+        public void SetForcedInput(Vector2? move, bool sprint)
+        {
+            ForcedMove = move;
+            ForcedSprint = sprint;
+            if (_motor != null) _motor.ForcedMove = move;
+        }
 
         public Vector3 RawDesiredDirection
         {
@@ -133,6 +145,14 @@ namespace Gameplay.Controller
         public void RequestLadderJump() => _ladderJumpRequested = true;
         public void ClearLadderJump() => _ladderJumpRequested = false;
         
+        private float _peakFallSpeed;
+        private float _groundedTime;
+        
+        public float FallSpeed => _peakFallSpeed;
+        
+        public bool NoclipActive { get; set; }
+        public bool CrouchHeld => _input != null && _input.CrouchHeld;
+        public bool SprintHeld => _input != null && _input.SprintHeld;
 
         public string PlayerName { get; private set; }
         public int PlayerColorId { get; private set; }
@@ -238,7 +258,7 @@ namespace Gameplay.Controller
             At(movementState, crouchState, new FuncPredicate(WantsCrouch));
             At(sprintState, crouchState, new FuncPredicate(WantsCrouch));
             At(crouchState, movementState, new FuncPredicate(() => !WantsCrouch()));
-            At(movementState, sprintState, new FuncPredicate(WantsSprint));
+            At(movementState, sprintState, new FuncPredicate(CanWantSprint));
             At(sprintState, movementState, new FuncPredicate(() => !WantsSprint()));
             At(movementState, climbState, new FuncPredicate(WantsClimb));
             At(sprintState, climbState, new FuncPredicate(WantsClimb));
@@ -263,6 +283,8 @@ namespace Gameplay.Controller
                 body.ApplyRemote(Time.deltaTime, _netCrouching.Value, IsDown);
                 return;
             }
+            
+            if (NoclipActive) return;
 
             _stunTimer -= Time.deltaTime;
             _motor.CanMove = !PlayerCamera.LocksController && !IsStunned && CanAct;
@@ -270,7 +292,7 @@ namespace Gameplay.Controller
             body.UpdateEye(Time.deltaTime);
             playerAnimator.UpdateState(
                 crouched: IsCrouching,
-                moving: HorizontalVelocity.sqrMagnitude > 0.1f,
+                moving: HorizontalVelocity.sqrMagnitude > 0.1f && _input.Move.magnitude > 0.1f,
                 sprinting: IsSprinting,
                 downed: IsDown,
                 grounded: IsGrounded);
@@ -279,9 +301,20 @@ namespace Gameplay.Controller
         private void FixedUpdate()
         {
             if (!IsSpawned || !IsOwner) return;
-
+            if (NoclipActive) return;
+            
             float dt = Time.fixedDeltaTime;
             ground.Check(body, _rb, transform);
+            if (IsGrounded)
+            {
+                _groundedTime += dt;
+                if (_groundedTime > 0.1f) _peakFallSpeed = 0f;
+            }
+            else
+            {
+                _groundedTime = 0f;
+                _peakFallSpeed = Mathf.Max(_peakFallSpeed, -_rb.linearVelocity.y);
+            }
             Vector3 probeDir = _stateMachine.CurrentState is ClimbState ? -ladderChecker.LadderNormal : _motor.DesiredDirection;
             ladderChecker.Check(body, probeDir);
             _ladderCooldown -= dt;
@@ -305,10 +338,10 @@ namespace Gameplay.Controller
         {
             InvokeEvent(new PlaySoundEvent
             {
-                soundName = clip,
-                position = transform.position,
-                volume = volumeToPlay,
-                pitch = Random.Range(0.95f, 1.05f)
+                SoundName = clip,
+                Position = transform.position,
+                Volume = volumeToPlay,
+                Pitch = Random.Range(0.95f, 1.05f)
             });
         }
 
@@ -365,7 +398,7 @@ namespace Gameplay.Controller
 
         #endregion
 
-        public void SetInputEnabled(bool value)
+        public void  SetInputEnabled(bool value)
         {
             if (!IsOwner || _input == null) return;
             _input.Enabled = value;
@@ -402,6 +435,15 @@ namespace Gameplay.Controller
         {
             _stunTimer = Mathf.Max(_stunTimer, duration); 
             _motor?.StopMoving();                  
+        }
+        
+
+        public void Bounce(float upVelocity)
+        {
+            if (!IsOwner || _motor == null) return;
+            _motor.LaunchUp(upVelocity);
+            _peakFallSpeed = 0f;
+            _groundedTime = 0f;
         }
     }
 }

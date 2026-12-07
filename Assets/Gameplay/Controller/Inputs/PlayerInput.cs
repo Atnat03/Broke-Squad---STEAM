@@ -50,6 +50,10 @@ namespace Gameplay.Controller
 
         public Action OnStartShowEmoteWheel;
         public Action OnEndShowEmoteWheel;
+
+        public Action OnActionInInventory;
+        
+        public Action<int> OnSelectedItemInInventory;
         
         public Action OnPause;
         
@@ -109,6 +113,11 @@ namespace Gameplay.Controller
 
             _playerInputs.Gameplay.EmoteWheel.performed += PerformShowEmoteWheel;
             _playerInputs.Gameplay.EmoteWheel.canceled += CancelShowEmoteWheel;
+            
+            _playerInputs.Inventory.FirstItem.performed += PerformSelectFirstItem;
+            _playerInputs.Inventory.SecondItem.performed += PerformSelectSecondItem;
+            
+            _playerInputs.Gameplay.ActionInInventory.performed += PerformActionInInventory;
         }
 
         private void OnDisable()
@@ -143,6 +152,8 @@ namespace Gameplay.Controller
 
             _playerInputs.Gameplay.ShowOtherPlayer.performed -= PerformShowOtherPlayer;
             _playerInputs.Gameplay.ShowOtherPlayer.canceled -= CancelShowOtherPlayer;
+            
+            _playerInputs.Gameplay.ActionInInventory.performed -= PerformActionInInventory;
             
             _playerInputs.Gameplay.Pause.performed -= PerformPause;
             
@@ -298,6 +309,21 @@ namespace Gameplay.Controller
         private void CancelShowEmoteWheel(InputAction.CallbackContext obj)
         {
             OnEndShowEmoteWheel?.Invoke();
+        }
+        
+        private void PerformActionInInventory(InputAction.CallbackContext obj)
+        {
+            OnActionInInventory?.Invoke();
+        }
+        
+        private void PerformSelectSecondItem(InputAction.CallbackContext obj)
+        {
+            OnSelectedItemInInventory?.Invoke(1);
+        }
+
+        private void PerformSelectFirstItem(InputAction.CallbackContext obj)
+        {
+            OnSelectedItemInInventory?.Invoke(0);
         }
         
         private void OnDestroy() => _playerInputs.Dispose();

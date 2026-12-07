@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Bus;
 using Gameplay.Controller;
 using Gameplay.IA;
+using Gameplay.Other;
 using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
@@ -36,6 +37,9 @@ namespace Gameplay.IA
         [SerializeField] private float _strengthToBeingAwake = 5;
         [SerializeField] private float _alertedStateDuration = 10f;
         private Coroutine _alertedStateCoroutine;
+        
+        [Header("Message")]
+        [SerializeField][TextArea] private string _messageWhenDetectedPlayer = " was detected !";
 
         private bool _isLockDownActive;
 
@@ -79,6 +83,8 @@ namespace Gameplay.IA
                 ChangeState<PatrolState_GUARD, PatrolParam>(new PatrolParam { IsAlerted = false });
 
                 OnAggroStateChangeServerRpc(false);
+
+                _lockDownManager.SubscribeGuard(this);
             }
         }
 
@@ -149,6 +155,8 @@ namespace Gameplay.IA
 
         public void ChangeSettingToAlerted()
         {
+            if (Health.IsDead) return;
+            
             StopAlertedTimer();
 
             _isAlerted.Value = true;
@@ -180,6 +188,8 @@ namespace Gameplay.IA
 
         private void EnterAlertedState(OnLockDownStart_EVENT data)
         {
+            if (Health.IsDead) return;
+            
             _isLockDownActive = true;
             ChangeSettingToAlerted();
         }
@@ -229,13 +239,25 @@ namespace Gameplay.IA
 
                 if (_currentTimerLockDown.Value <= 0)
                 {
-                    InvokeEvent(new OnLockDownStart_EVENT
-                    {
-                        isGoal = false,
-                        PlayerTriggerName = _aggroState.PlayerHealth != null ? _aggroState.PlayerHealth.GetComponentInParent<PlayerController>().PlayerName : ""
-                    });
+                    CreateDisplayMessageLD();
                 }
             }
+        }
+
+        private void CreateDisplayMessageLD()
+        {
+            string playerName = _aggroState.PlayerHealth != null
+                ? _aggroState.PlayerHealth.GetComponentInParent<PlayerController>().PlayerName
+                : "";
+            
+            
+            string message = playerName + " " + _messageWhenDetectedPlayer;
+            
+            InvokeEvent(new OnLockDownStart_EVENT
+            {
+                isGoal = false,
+                Message = message
+            });
         }
 
         private void OnLockDownTimerUpdate(float previousValue, float newValue)
@@ -271,14 +293,35 @@ namespace Gameplay.IA
 
         #endregion
 
+        #region Die Actions
+        
         public void DesactivateWhenDie()
         {
+            if (!IsServer)
+            {
+                DesactivateWhenDieServerRpc();
+                return;
+            }
+
+            _lockDownManager.UnSubscribeGuard(this);
+            
+            DesactivateWhenDieClientRpc();
+        }
+
+        [Rpc(SendTo.Server)]
+        private void DesactivateWhenDieServerRpc() => DesactivateWhenDie();
+        
+        [Rpc(SendTo.Everyone)]
+        private void DesactivateWhenDieClientRpc()
+        { 
             foreach (Collider c in _componentToDisableWhenDie)
                 c.enabled = false;
 
             foreach (GameObject g in _gameObjectToDisableWhenDie)
                 g.SetActive(false);
         }
+        
+        #endregion
 
         //Suspicious Sound
         public void TriggerBySound(float f, Transform newTarget)

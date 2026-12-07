@@ -2,7 +2,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using MyPrint;
-using ScriptableObjectsDefinitions;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -33,14 +32,20 @@ namespace Gameplay.Items
         [Header("SFX")] 
         [SerializeField, SoundName] private string _stringName;
         [SerializeField, Range(0, 1)] private float _volume = 0.5f;
+
+        private bool _isInputPressed = false;
+        
+        private readonly List<MeshRenderer> _hiddenMeshes = new();
         
         #region Action Gestion
 
         public ICondition Condition => ConditionParent;
-
+        
         public void StartSecondAction()
         {
             if (!CanUse()) return;
+            
+            _isInputPressed = true;
             
             _chargeCoroutine = Context.StartCoroutine(FillTheThrowForce());
         }
@@ -48,25 +53,36 @@ namespace Gameplay.Items
         public void StopSecondAction()
         {
             if (_chargeCoroutine == null) return;
+            
+            if (!_isInputPressed)
+                return;
 
             Context.StopCoroutine(_chargeCoroutine);
             _chargeCoroutine = null;
 
-            Context.SendEventTo(Context.Inventory.OwnerClientId, new OnModuleDoAction_EVENT
-            {
-                ClientId = Context.Inventory.OwnerClientId,
-                KeyEvent = "UI_THROW_BAR",
-                ValueF = 0,
-                ValueB = false,
-            });
+            SendToUI(false);
 
             ItemInstance held = Context.Inventory.GetHeldInstance();
             if (held == null || held.Data == null || held.Data.PickupPrefab == null) return;
 
             Vector3 pos = Context.Camera.transform.position;
             Vector3 forward = Context.Camera.transform.forward;
+            Quaternion camRot = Context.Camera.transform.rotation;
 
             Vector3 finalPos = GetThrowStartPos(pos, forward);
+            
+            if (!Context.Inventory.IsServer)
+            {
+                ComputeThrow(_charge, camRot, finalPos, out var spawnPos, out var lin, out var ang);
+                
+                ThrowGhost.Create(held.Data.PickupPrefab, spawnPos,
+                    camRot * held.Data.PickupPrefab.transform.rotation,
+                    lin, ang,
+                    Context.Inventory.GetComponentsInChildren<Collider>(),
+                    onUnclaimed: () => SetHandVisible(true));
+                
+                SetHandVisible(false);
+            }
             
             foreach (IFirstAction firstAction in held.FirstActionList)
             {
@@ -76,9 +92,13 @@ namespace Gameplay.Items
             Context.SendToServer(this, new OnModuleDoAction_EVENT
             {
                 ValueF = _charge,
-                Rotation = Context.Camera.transform.rotation,
+                Rotation = camRot,
                 Position = finalPos,
+                Target = Context.Inventory.NetworkObject
             });
+            
+            _isInputPressed = false;
+            
             ConsumeCondition(new OnModuleDoAction_EVENT());
         }
 
@@ -100,35 +120,31 @@ namespace Gameplay.Items
         //Server
         public void ServerExecute(OnModuleDoAction_EVENT data)
         {
-            Quaternion camRot = data.Rotation;
-            Vector3 camPos = data.Position;
-            Vector3 spawnPos = camPos + camRot * _spawnDistance;
-            
-            ItemPickup thrown = ServerSpawnPickup(spawnPos, camRot);
-            
-           if (thrown == null || !thrown.TryGetComponent(out Rigidbody rb))
+            ComputeThrow(data.ValueF, data.Rotation, data.Position, out Vector3 spawnPos, out Vector3 linear, out Vector3 angular);
+
+            ItemPickup thrown = ServerSpawnPickup(spawnPos, data.Rotation);
+            if (thrown == null || !thrown.TryGetComponent(out Rigidbody rb))
                 return;
             
-            Vector3 force = Vector3.Lerp(_minThrowForce, _maxThrowForce, Mathf.Clamp01(data.ValueF));
-
-            Vector3 right = camRot * Vector3.right;
-            Vector3 up = camRot * Vector3.up;
-            Vector3 forward = camRot * Vector3.forward;
+            rb.linearVelocity = linear;
+            rb.angularVelocity = angular;
             
-            //Force
-            Vector3 finalForce = right * force.x + up * force.y + forward * force.z;
-            rb.AddForce(finalForce, ForceMode.VelocityChange);
-            
-            //Torque
-            Vector3 currentTorqueForce = Vector3.Lerp(_minTorqueForce, _maxTorqueForce, Mathf.Clamp01(data.ValueF));
-            rb.AddTorque(camRot * currentTorqueForce, ForceMode.VelocityChange);
+            Collider[] ghostCols = thrown.GetComponentsInChildren<Collider>();
+            foreach (var gc in ghostCols)
+            {
+                foreach (var ic in data.GetTarget().GetComponentsInChildren<Collider>())
+                {
+                    if (ic != null)
+                        Physics.IgnoreCollision(gc, ic, true);
+                }
+            }
             
             //SFX
             Context.Inventory.InvokeEvent(new PlaySoundEvent
             {
-                position = thrown.transform.position,
-                volume = _volume,
-                soundName = _stringName
+                Position = thrown.transform.position,
+                Volume = _volume,
+                SoundName = _stringName
             });
             
             foreach (IPassif passif in thrown.Instance.Passifs)
@@ -137,17 +153,36 @@ namespace Gameplay.Items
             }
         }
 
+        private void SetHandVisible(bool visible)
+        {
+            if (!visible)
+            {
+                if (Context?.Core == null) return;
+                foreach (var m in Context.Core.GetComponentsInChildren<MeshRenderer>())
+                    if (m.enabled) { m.enabled = false; _hiddenMeshes.Add(m); }
+                return;
+            }
+
+            foreach (var m in _hiddenMeshes) if (m) m.enabled = true;
+            _hiddenMeshes.Clear();
+        }
+        
+        private void ComputeThrow(float charge, Quaternion camRot, Vector3 camPos, out Vector3 spawnPos, out Vector3 linearVelocity, out Vector3 angularVelocity)
+        {
+            float t = Mathf.Clamp01(charge);
+
+            spawnPos = camPos + camRot * _spawnDistance;
+            linearVelocity = camRot * Vector3.Lerp(_minThrowForce, _maxThrowForce, t);
+            angularVelocity = camRot * Vector3.Lerp(_minTorqueForce, _maxTorqueForce, t);
+        }
+
         public void OnNotInHand()
         {
             Context.StopCoroutine(_chargeCoroutine);
+
+            _isInputPressed = false;
             
-            Context.SendEventTo(Context.Inventory.OwnerClientId, new OnModuleDoAction_EVENT
-            {
-                ClientId = Context.Inventory.OwnerClientId,
-                KeyEvent = "UI_THROW_BAR",
-                ValueF = 0,
-                ValueB = false,
-            });
+            SendToUI(false);
         }
 
         // Faire spawn le nouvel item via la fonction de Context
@@ -165,6 +200,7 @@ namespace Gameplay.Items
             if (newObj == null) return null;
             if (!newObj.TryGetComponent(out ItemPickup pickup)) return null;
             
+            pickup.ThrownBy.Value = Context.Inventory.OwnerClientId;
             pickup.GetComponent<NetworkObject>().Spawn();
             pickup.Setup(item);
 
@@ -184,17 +220,23 @@ namespace Gameplay.Items
                 _charge = Mathf.Clamp01(elapsed / _durationToFullFill);
                 
                 // Envoie un event à destination de l'ui avec la key : UI_THROW_BAR
-                Context.SendEventTo(Context.Inventory.OwnerClientId, new OnModuleDoAction_EVENT
-                {
-                    ClientId = Context.Inventory.OwnerClientId,
-                    KeyEvent = "UI_THROW_BAR",
-                    ValueF = _charge,
-                    ValueB = true
-                });
+
+                SendToUI(true);
                 
                 yield return null;
             }
             _charge = 1f;
+        }
+
+        private void SendToUI(bool state)
+        {
+            Context.SendEventTo(Context.Inventory.OwnerClientId, new OnModuleDoAction_EVENT
+            {
+                ClientId = Context.Inventory.OwnerClientId,
+                KeyEvent = "UI_THROW_BAR",
+                ValueF = _charge,
+                ValueB = state
+            });
         }
     }
 }
