@@ -19,27 +19,27 @@ namespace Gameplay.Animation
 			_usingHash = Animator.StringToHash(_usingParam);
 		}
 
-		public void BeginUse(float duration)
+		public void BeginUse(float duration, HandSide handSide)
 		{
 			if (_routine != null) return;
-			_routine = StartCoroutine(UseAnimation(duration));
+
+			_routine = StartCoroutine(UseAnimation(duration, handSide));
 		}
 
-		private IEnumerator UseAnimation(float duration)
+		private IEnumerator UseAnimation(float duration, HandSide handSide)
 		{
-			_hands.Hide(HandSide.Right);
+			_hands.Hide(handSide);
 			_animator.SetBool(_usingHash, true);
-			
-			_controller.Stun(duration);
 
 			yield return new WaitForSeconds(duration);
 
 			_animator.SetBool(_usingHash, false);
-			_hands.Show(HandSide.Right);
+			_hands.Show(handSide);
+
 			_routine = null;
 		}
 
 		[ContextMenu("Test Use Animation")]
-		private void Test() => BeginUse(1f);
+		private void Test() => BeginUse(1f, HandSide.Left);
 	}
 }
