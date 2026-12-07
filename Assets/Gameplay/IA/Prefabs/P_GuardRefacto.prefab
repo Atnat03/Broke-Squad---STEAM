@@ -710,6 +710,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72872a26d26d0fd4ca579ab3f5058f7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlwaysInFrontOfCam
+  _freeze_X_rotation: 0
+  _freeze_Y_rotation: 0
+  _freeze_Z_rotation: 0
   _distanceMax: 100
   _scaleModifier: 1
   _scaleMap: {x: 0.01, y: 0.03}
@@ -887,7 +890,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1064852431
+  GlobalObjectIdHash: 3007203923
   InScenePlacedSourceGlobalObjectIdHash: 3007203923
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -975,7 +978,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.IA.Refacto.GuardHealth
   ShowTopMostFoldoutHeaderGroup: 1
-  _baseHP: 100
+  _baseHP: 40
 --- !u!114 &4441043788119090118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1043,6 +1046,7 @@ MonoBehaviour:
   _lineSight: {fileID: 4441043788119090118}
   _health: {fileID: 7436390564940824296}
   _animator: {fileID: 4733522275341466260}
+  _hitMaterial: {fileID: 0}
   _playerDetectionImage: {fileID: 1968753012567195733}
   _playerDetectionColor: {r: 0.6792453, g: 0.6792453, b: 0.6792453, a: 1}
   _playerHasBeenSeenColor: {r: 1, g: 0, b: 0, a: 1}
