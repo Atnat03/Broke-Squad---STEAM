@@ -4,6 +4,7 @@ using Bus;
 using Gameplay.Controller;
 using Gameplay.PlayerData;
 using MyPrint;
+using Network.HUB;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -26,8 +27,6 @@ namespace Gameplay.Other
         public float GameTime => _gameTimer.Value;
 
         [Header("Testing")]
-        public bool IsTest = false;
-        public int ExpectedPlayer = 2;
         public float AnimationTime = 2;
         
         public bool HasStarted => _isGameStated.Value;
@@ -150,15 +149,15 @@ namespace Gameplay.Other
         private void CheckIfTotalPlayerAreHere()
         {
             if (!IsServer) return;
-
-            if (IsTest)
+            
+            if (LocalTestOrNot.IsDevTest)
             {
                 StartTheRealGame();
                 return;
             }
             
             if(_startSequenceStarted) return;
-            if (_readyClients.Count < ExpectedPlayer) return;
+            if (_readyClients.Count < LocalTestOrNot.NumberPlayer) return;
 
             _startSequenceStarted = true;
             StartCoroutine(WaitForStartingGame());
@@ -167,9 +166,13 @@ namespace Gameplay.Other
 
         private IEnumerator WaitForStartingGame()
         {
+            ABPrint.Print("WaitForStartingGame");
+            
             OnStartAnimationClientRpc();
             yield return new WaitForSeconds(AnimationTime + 1);
             StartTheRealGame();
+            
+            ABPrint.Print("StartTheRealGame");
         }
 
         private void StartTheRealGame()

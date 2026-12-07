@@ -2,7 +2,6 @@
 using System.Collections;
 using System.IO;
 using System.Linq;
-using System.Transactions;
 using Bus;
 using Network.Connections;
 using Unity.Multiplayer.PlayMode;
@@ -12,6 +11,12 @@ using UnityEngine.SceneManagement;
 
 namespace Network.HUB
 {
+    public static class LocalTestOrNot
+    {
+        public static bool IsDevTest = false;
+        public static int NumberPlayer = 4;
+    }
+    
     public class SceneAutoConnection : MonoBusListener
     {
         private int _selectedSceneId = -1;
@@ -24,6 +29,8 @@ namespace Network.HUB
         {
             // Set the data file to empty to avoid some potential error
             File.WriteAllText(Path.Combine(Application.persistentDataPath, "relay_code.txt"), string.Empty);
+
+            LocalTestOrNot.IsDevTest = false;
         }
 
         void Start()
@@ -91,7 +98,9 @@ namespace Network.HUB
         {
             if (_selectedSceneId == -1)
                 return;
-        
+
+            LocalTestOrNot.IsDevTest = true;
+            
             bool isServer = CurrentPlayer.Tags.Contains("Server_2") || 
                             CurrentPlayer.Tags.Contains("Server_3") ||
                             CurrentPlayer.Tags.Contains("Server_4") ||
@@ -110,6 +119,8 @@ namespace Network.HUB
         IEnumerator WaitForAllPlayerConnected()
         {
             int numberPlayer = GetNumberPlayer();
+            
+            LocalTestOrNot.NumberPlayer = numberPlayer;
         
             while (true)
             {

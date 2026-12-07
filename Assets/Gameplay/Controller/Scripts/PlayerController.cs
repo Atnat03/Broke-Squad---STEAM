@@ -8,6 +8,7 @@ using Gameplay.Other.SuspiciousSound;
 using Gameplay.PlayerData;
 using MyPrint;
 using Network.Connections;
+using Network.HUB;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
@@ -172,7 +173,7 @@ namespace Gameplay.Controller
             {
                 var gm = GameManager.instance;
 
-                if (gm != null && gm.IsTest) { }
+                if (gm != null && LocalTestOrNot.IsDevTest) { }
                 else if (gm == null || !gm.HasStarted)
                 {
                     ListenToEvent<OnStartTheGame>(_ => PopLock());
@@ -216,7 +217,6 @@ namespace Gameplay.Controller
 
         private void SetUpComponents()
         {
-            
             _rb = GetComponent<Rigidbody>();
             _capsule = GetComponent<CapsuleCollider>();
             if(!IsOwner)_rb.isKinematic = true;

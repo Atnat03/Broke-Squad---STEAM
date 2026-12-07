@@ -257,6 +257,8 @@ namespace Network.HUB
                 {
                     return;
                 }
+                
+                LocalTestOrNot.NumberPlayer = expected;
 
                 string map = _joinedLobby.Data[KEY_MAP].Value;
 
