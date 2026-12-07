@@ -77,7 +77,7 @@ namespace Gameplay.Items.Scripts.Scotch
             for (int i = 0; i < size; i++)
             {
                 IDamageable d = buffer[i].GetComponentInChildren<IDamageable>();
-                d?.ApplyDamage(_explosionDamage);
+                d?.ApplyDamage(_explosionDamage, null);
 
                 if (buffer[i].TryGetComponent(out IBreakable breakable))
                 {

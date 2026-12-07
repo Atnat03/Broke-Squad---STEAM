@@ -24,7 +24,6 @@ namespace Gameplay.Controller
         public Vector2? ForcedMove { get; set; }
         public Vector3 PlatformVelocity { get; set; }
         private Vector2 MoveInput => CanMove ? (ForcedMove ?? _input.Move) : Vector2.zero;
-
         public Vector3 HorizontalVelocity => new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z);
 
         public float ForwardDot
@@ -185,6 +184,16 @@ namespace Gameplay.Controller
             Vector3 push = awayFromLadder * _profile.ladderJumpOffSpeed;
 
             _rb.linearVelocity = new Vector3(push.x, liftVel, push.z);
+            _ground.ForceAirborne();
+        }
+        
+        public void LaunchUp(float upVelocity)
+        {
+            Vector3 v = _rb.linearVelocity;
+            _rb.linearVelocity = new Vector3(v.x, upVelocity + PlatformVelocity.y, v.z);
+
+            _jumpBufferTimer = 0f;
+            _coyoteTimer = 0f;
             _ground.ForceAirborne();
         }
         

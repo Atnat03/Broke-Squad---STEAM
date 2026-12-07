@@ -38,7 +38,7 @@ namespace Gameplay.Items
                         return;
                 }
                 
-                damageable.ApplyDamage(_damage);
+                damageable.ApplyDamage(_damage, item.NetworkObject);
             }
             
             if (_destroyOnApplyDamage)

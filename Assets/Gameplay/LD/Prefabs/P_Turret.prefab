@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 1812706393790838034}
   - component: {fileID: 8923062025343941201}
   - component: {fileID: 6962799528328261540}
+  - component: {fileID: 6115249835430927739}
   m_Layer: 0
   m_Name: P_Turret
   m_TagString: Untagged
@@ -119,7 +120,7 @@ Transform:
   m_GameObject: {fileID: 3240464393916125610}
   serializedVersion: 2
   m_LocalRotation: {x: 0.058257874, y: 0.036044788, z: 0.002429345, w: 0.9976477}
-  m_LocalPosition: {x: -7.701229, y: 3.03, z: 5.15}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -167,6 +168,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.Proto1.Turret
   ShowTopMostFoldoutHeaderGroup: 1
+  maxHealth: 100
+  canBeKilled: 1
+  destroyedVfx: {fileID: 0}
+  tintRenderers: []
+  damageColor: {r: 1, g: 0, b: 0, a: 1}
+  deadColor: {r: 0.03773582, g: 0.03773582, b: 0.03773582, a: 1}
+  flashDuration: 0.5
   detectionRange: 10
   requireLineOfSight: 1
   obstacleMask:
@@ -183,6 +191,7 @@ MonoBehaviour:
   lockedLaserColor: {r: 1, g: 0.1, b: 0.1, a: 0.46666667}
   inactivePitch: 60
   inactiveRotationSpeed: 3
+  destroyedPitch: 85
 --- !u!120 &6962799528328261540
 LineRenderer:
   serializedVersion: 3
@@ -293,6 +302,27 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!65 &6115249835430927739
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3240464393916125610}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.2741958, y: 1.3430977, z: 2.2001362}
+  m_Center: {x: -0.059317384, y: 0.000000003576327, z: 0.47999677}
 --- !u!1 &3421892536543123208
 GameObject:
   m_ObjectHideFlags: 0
