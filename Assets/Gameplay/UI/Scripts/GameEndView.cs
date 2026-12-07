@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using Bus;
 using Gameplay.Other;
+using MyPrint;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
@@ -11,10 +13,17 @@ namespace Gameplay.UI
 {
     public class GameEndView : MonoBusListener
     {
+        [Header("UI")]
         [SerializeField] private GameObject _popup;
         [SerializeField] private TextMeshProUGUI _titleText;
         [SerializeField] private TextMeshProUGUI _moneyText;
         [SerializeField] private Button _leaveButton;
+
+        [Header("Money")] 
+        [SerializeField] private float _filingTextSpeed = 5f;
+        private bool _canUpdateMoney;
+        private int _targetMoneyValue;
+        private int _currentDisplayMoney;
         
         private bool _leaving;
 
@@ -30,7 +39,10 @@ namespace Gameplay.UI
             var networkManager = NetworkManager.Singleton;
             
             if (networkManager != null && networkManager.IsClient && !networkManager.IsServer) networkManager.OnClientDisconnectCallback += OnDisconnected;
+
+            MissionReport.OnFinishPrintingReport += UpdateMoneyText;
         }
+        
 
         private void OnDisable()
         {
@@ -40,7 +52,9 @@ namespace Gameplay.UI
         private void ShowPopup(OnGameEnded_EVENT data)
         {
             _titleText.text = data.Win ? "You win!" : "You lose";
-            _moneyText.text = "You win " + data.TotalMoney + " $";
+            
+            _moneyText.text = "";
+            _targetMoneyValue = data.TotalMoney;
             
             _popup.SetActive(true);
 
@@ -66,6 +80,27 @@ namespace Gameplay.UI
             }
 
             SceneManager.LoadScene("HUB");
+        }
+        
+        private void UpdateMoneyText()
+        {
+            _currentDisplayMoney = 0;
+            _canUpdateMoney = true;
+        }
+
+        private void Update()
+        {
+            if (_canUpdateMoney)
+            {
+                _currentDisplayMoney = (int)Mathf.MoveTowards(_currentDisplayMoney, _targetMoneyValue, _filingTextSpeed * Time.deltaTime);
+                
+                _moneyText.text = "You win " + _currentDisplayMoney + " $";
+                
+                if (Mathf.Approximately(_currentDisplayMoney, _targetMoneyValue))
+                {
+                    _canUpdateMoney = false;
+                }
+            }
         }
     }
 }
