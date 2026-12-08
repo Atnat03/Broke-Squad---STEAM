@@ -103,7 +103,10 @@ namespace Gameplay.Controller
         private bool CanAct => !PlayerCamera.LocksController && !IsStunned && !IsLocked;
         public Vector2 MoveInput => _input != null && CanAct ? (ForcedMove ?? _input.Move) : Vector2.zero;
 
-        
+        private Seat _seat;
+        public bool IsSitting => _seat != null;
+
+        private readonly NetworkVariable<bool> _netSitting = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
         
         public Vector2? ForcedMove { get; private set; }
         public bool ForcedSprint { get; private set; }
@@ -212,6 +215,7 @@ namespace Gameplay.Controller
             _stunTimer = 0f;
             _input?.Dispose();
             _input = null;
+            if (IsSitting) StandUp();
             base.OnNetworkDespawn();
         }
 
@@ -250,6 +254,8 @@ namespace Gameplay.Controller
             _motor.OnJump += () => PlayerAnimator.SetAnimTrigger("Jump");
             _input.OnJumpPressed += () => JumpPressed?.Invoke();
             _input.OnJumpPressed += _motor.BufferJump;
+            _input.OnJumpPressed += () => { if (IsSitting) StandUp(); };
+            _playerInput.OnInteractInput += () => {if (IsSitting) StandUp();};
 
             footsteps.Init(PlaySound, this);
         }
@@ -299,7 +305,13 @@ namespace Gameplay.Controller
             }
             
             if (NoclipActive) return;
-
+            if (IsSitting)
+            {
+                if (IsDown)
+                {
+                    StandUp(); 
+                }
+            }
             _stunTimer -= Time.deltaTime;
             _motor.CanMove = !PlayerCamera.LocksController && !IsStunned && CanAct;
             _stateMachine.Update();
@@ -309,14 +321,19 @@ namespace Gameplay.Controller
                 moving: HorizontalVelocity.sqrMagnitude > 0.1f && _input.Move.magnitude > 0.1f,
                 sprinting: IsSprinting,
                 downed: IsDown,
-                grounded: IsGrounded);
+                grounded: IsGrounded,
+                sited: IsSitting);
         }
 
         private void FixedUpdate()
         {
             if (!IsSpawned || !IsOwner) return;
             if (NoclipActive) return;
-            
+            if (IsSitting)
+            {
+                _rb.position = _seat.SitPoint.position; 
+                return;
+            }
             float dt = Time.fixedDeltaTime;
             ground.Check(body, _rb, transform);
             if (IsGrounded)
@@ -458,6 +475,35 @@ namespace Gameplay.Controller
             _motor.LaunchUp(upVelocity);
             _peakFallSpeed = 0f;
             _groundedTime = 0f;
+        }
+        
+        public void SitDown(Seat seat)
+        {
+            if (!IsOwner || IsSitting || IsDown) return;
+
+            _seat = seat;
+            _motor.StopMoving();
+            _rb.isKinematic = true;
+            _rb.position = seat.SitPoint.position;
+            SetYaw(seat.SitPoint.eulerAngles.y);
+            PushLock();                   
+            _netSitting.Value = true;
+        }
+
+        public void StandUp()
+        {
+            if (!IsOwner || !IsSitting) return;
+
+            var seat = _seat;
+            _seat = null;
+
+            _rb.isKinematic = false;
+            _rb.position = seat.ExitPoint.position;
+            _rb.linearVelocity = Vector3.zero;
+            _motor.StopMoving();          
+            PopLock();
+            _netSitting.Value = false;
+            seat.LeaveRpc();
         }
     }
 }
