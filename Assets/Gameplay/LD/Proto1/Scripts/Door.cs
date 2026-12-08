@@ -102,7 +102,7 @@ public class Door : OnlineInteractable
             if(previous == 1) onCloseFront?.Invoke();
             if(previous == -1) onCloseBack?.Invoke();
             onInteractableClose?.Invoke();
-            InvokeEvent(new PlaySoundEvent
+            InvokeEvent(new OnPlaySoundEvent
             {
                 SoundName = closeSound,
                 Position = transform.position,
@@ -114,7 +114,7 @@ public class Door : OnlineInteractable
             return;
         }
 
-        InvokeEvent(new PlaySoundEvent
+        InvokeEvent(new OnPlaySoundEvent
         {
             SoundName = openSound,
             Position = transform.position,

@@ -28,11 +28,6 @@ namespace Gameplay.Items
         
         [Header("Suspicious Sound Settings")]
         [SerializeField] private SO_SuspiciousSoundSettings _suspiciousSoundSettings;
-
-        [Header("SFX")] 
-        [SerializeField, SoundName] private string _sfxTrigger;
-        [SerializeField, SoundName] private string _sfxExplosion;
-        [SerializeField, Range(0, 1)] private float _volume = 0.5f;
         
         private float _elapsed;
         private bool _active;
@@ -79,14 +74,6 @@ namespace Gameplay.Items
         private void TryTriggerExplosion()
         {
             Context.SendToServer(this, new OnModuleDoAction_EVENT());
-            
-            //SFX
-            Context.Inventory.InvokeEvent(new PlaySoundEvent
-            {
-                Position = Context.Core.transform.position,
-                Volume = _volume,
-                SoundName = _sfxTrigger
-            });
         }
 
         private void StartExplosion()
@@ -156,7 +143,19 @@ namespace Gameplay.Items
             KeyEvent = _keyEvent,
             ValueB = state,
             ValueF = _elapsed / _timerToExplose,
-            HostId = _hostId
+            HostId = _hostId,
+            InstanceId = GetInstance().InstanceId
         });
+        
+        protected ItemInstance GetInstance()
+        {
+            ItemPickup pickup = _anchor.GetComponent<ItemPickup>();
+            
+            if (pickup != null) 
+                return pickup.Instance;
+
+            ItemCore core = _anchor.GetComponent<ItemCore>();
+            return core != null ? core.Instance : null;
+        }
     }
 }

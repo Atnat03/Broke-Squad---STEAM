@@ -31,7 +31,6 @@ namespace Gameplay.Items
 
         [Header("SFX")] 
         [SerializeField, SoundName] private string _stringName;
-        [SerializeField, Range(0, 1)] private float _volume = 0.5f;
 
         private bool _isInputPressed = false;
         
@@ -140,10 +139,9 @@ namespace Gameplay.Items
             }
             
             //SFX
-            Context.Inventory.InvokeEvent(new PlaySoundEvent
+            Context.Inventory.InvokeEvent(new OnPlaySoundEvent
             {
                 Position = thrown.transform.position,
-                Volume = _volume,
                 SoundName = _stringName
             });
             

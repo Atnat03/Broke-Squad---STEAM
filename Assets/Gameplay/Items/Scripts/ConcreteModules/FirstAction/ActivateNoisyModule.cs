@@ -26,6 +26,7 @@ namespace Gameplay.Items
         private bool _active;
         private int _runId;
         private Transform _anchor;
+        private ItemInstance _instance;
         private Vector3 _lastPosition;
 
         private ulong _hostId;
@@ -37,7 +38,7 @@ namespace Gameplay.Items
             Context.SendToServer(this, new OnModuleDoAction_EVENT());
             
             //SFX
-            Context.Inventory.InvokeEvent(new PlaySoundEvent
+            Context.Inventory.InvokeEvent(new OnPlaySoundEvent
             {
                 Position = Context.Core.transform.position,
                 Volume = _volume,
@@ -113,14 +114,27 @@ namespace Gameplay.Items
             KeyEvent = _keyEvent,
             ValueB = state,
             ValueF = _elapsed,
-            HostId = _hostId
+            HostId = _hostId,
+            InstanceId = _instance.InstanceId
         });
         
         public void SetAnchor(Transform anchor, ulong hostId)
         {
             _anchor = anchor;
             _hostId = hostId;
+            _instance = GetInstance();
             if (_active) SendData(true);
+        }
+        
+        protected ItemInstance GetInstance()
+        {
+            ItemPickup pickup = _anchor.GetComponent<ItemPickup>();
+            
+            if (pickup != null) 
+                return pickup.Instance;
+
+            ItemCore core = _anchor.GetComponent<ItemCore>();
+            return core != null ? core.Instance : null;
         }
     }
 }

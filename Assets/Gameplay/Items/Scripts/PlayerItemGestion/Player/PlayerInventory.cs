@@ -280,7 +280,7 @@ namespace Gameplay.Items
             if (pickup.Instance == null) return;
             
             //SFX
-            InvokeEvent(new PlaySoundEvent
+            InvokeEvent(new OnPlaySoundEvent
             {
                 Position = transform.position,
                 Volume = _volume,
@@ -493,7 +493,7 @@ namespace Gameplay.Items
             pickup.Setup(item);
             pickup.GetComponent<NetworkObject>().Spawn();
 
-            InvokeEvent(new PlaySoundEvent
+            InvokeEvent(new OnPlaySoundEvent
             {
                 Position = transform.position,
                 Volume = _volume,

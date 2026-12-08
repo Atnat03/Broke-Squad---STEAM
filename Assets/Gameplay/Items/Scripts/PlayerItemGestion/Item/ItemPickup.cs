@@ -27,7 +27,7 @@ namespace Gameplay.Items
         
         //Inspector
         [SerializeField] private SO_Item _itemData;
-        [SerializeField] private float _rackRatio = 0.5f;
+        [SerializeField] private bool _isKinematicStart = true;
 
         //Components
         private NetworkTransform _nt;
@@ -79,7 +79,7 @@ namespace Gameplay.Items
         
         public override void OnNetworkSpawn()
         {
-            _rb.isKinematic = true;
+            _rb.isKinematic = _isKinematicStart;
 
             _isSaveForVision.OnValueChanged += ChangeLayerForModel;
             
@@ -215,12 +215,13 @@ namespace Gameplay.Items
             _instance = instance;
             instance?.SetAnchor(transform, NetworkObjectId);
             
-            GetComponent<BoxCollider>().isTrigger = true;
-            
             _rb.isKinematic = false;
             
             if (IsServer && IsSpawned)
-            { 
+            {
+                if (instance != null)
+                    _networkInstanceId.Value = instance.InstanceId;
+                
                 SyncByteModulesToClients();
             }
         }

@@ -26,6 +26,10 @@ namespace Gameplay.Items
         [SerializeField] private Material _pshitMaterial;
         Material _baseMaterial;
 
+        [Header("SFX")] 
+        [SerializeField, SoundName] private string _triggerSfx;
+        private bool _alreadyActivated;
+        
         private void OnEnable()
         {
             ListenToEvent<OnModuleDoAction_EVENT>(UpdateExplosion);
@@ -37,7 +41,7 @@ namespace Gameplay.Items
         private void Update()
         {
             if (!_isActivated) return;
-
+            
             _elapsedTick += Time.deltaTime;
 
             if (_elapsedTick >= _currentPshitTick)
@@ -51,6 +55,7 @@ namespace Gameplay.Items
 
         private void UpdateExplosion(OnModuleDoAction_EVENT data)
         {
+            Debug.Log($"[View] key={data.KeyEvent} inst={data.InstanceId}/{GetInstance()?.InstanceId} host={data.HostId}/{GetHostId()}");
             if (data.KeyEvent != _eventKey) return;
             if (data.InstanceId != GetInstance().InstanceId) return;
             if (data.HostId != GetHostId())
@@ -58,7 +63,20 @@ namespace Gameplay.Items
                 if(data.HostId != ulong.MinValue) 
                     return;
             }
+            
+            ABPrint.PrintBool(_alreadyActivated, "Activated");
+            
+            if(!_alreadyActivated)
+            {
+                InvokeEvent(new OnPlaySoundEvent
+                {
+                    SoundName = _triggerSfx,
+                    Position = transform.position,
+                });
 
+                _alreadyActivated = true;
+            }
+            
             if (data.ValueB)
             {
                 _isActivated = true;
@@ -88,10 +106,8 @@ namespace Gameplay.Items
             GameObject vfx = Instantiate(_explosionVFX, transform.position, Quaternion.identity);
             Destroy(vfx, 3f);
 
-            if (gameObject.transform.TryGetComponent(out NetworkObject pickup))
-            {
+            if (NetworkManager.Singleton.IsServer && TryGetComponent(out NetworkObject pickup))
                 pickup.Despawn();
-            }
             
             Destroy(gameObject.transform.parent.gameObject);
         }
