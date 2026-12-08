@@ -9960,7 +9960,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4096912165336662146}
-  - component: {fileID: 9093803136582605560}
   - component: {fileID: 6123230354315169017}
   - component: {fileID: 5444817087477811221}
   m_Layer: 5
@@ -9993,32 +9992,6 @@ Transform:
   - {fileID: 8956202582149813723}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9093803136582605560
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4006840023781361834}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e758a5e3b95b1684abdba41d189e0059, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SFX_Manage.AudioSettingsMenu
-  mixer: {fileID: 24100000, guid: 5a32eb711a744804895b679bc03e0310, type: 2}
-  channels:
-  - exposedParam: MasterVolume
-    slider: {fileID: 2002745742038767387}
-    muteToggle: {fileID: 3336628044784804609}
-    volumeText: {fileID: 2253113740106638082}
-  - exposedParam: MusicVolume
-    slider: {fileID: 2836668495527794882}
-    muteToggle: {fileID: 3382658793729704970}
-    volumeText: {fileID: 6954784812325335984}
-  - exposedParam: SFXVolume
-    slider: {fileID: 6176436874203903692}
-    muteToggle: {fileID: 1517387004109494700}
-    volumeText: {fileID: 5968577449016622243}
 --- !u!114 &6123230354315169017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24078,6 +24051,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4770218185102194381}
+  - component: {fileID: 6844198143947052678}
   m_Layer: 5
   m_Name: VolumesParameters
   m_TagString: Untagged
@@ -24107,6 +24081,32 @@ RectTransform:
   m_AnchoredPosition: {x: -507, y: 156}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.50000006, y: 0.5}
+--- !u!114 &6844198143947052678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8133295675820898415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e758a5e3b95b1684abdba41d189e0059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFX_Manage.AudioSettingsMenu
+  mixer: {fileID: 24100000, guid: 5a32eb711a744804895b679bc03e0310, type: 2}
+  channels:
+  - exposedParam: MasterVolume
+    slider: {fileID: 2002745742038767387}
+    muteToggle: {fileID: 3336628044784804609}
+    volumeText: {fileID: 2253113740106638082}
+  - exposedParam: MusicVolume
+    slider: {fileID: 2836668495527794882}
+    muteToggle: {fileID: 3382658793729704970}
+    volumeText: {fileID: 6954784812325335984}
+  - exposedParam: SFXVolume
+    slider: {fileID: 6176436874203903692}
+    muteToggle: {fileID: 1517387004109494700}
+    volumeText: {fileID: 5968577449016622243}
 --- !u!1 &8167170359047920444
 GameObject:
   m_ObjectHideFlags: 0

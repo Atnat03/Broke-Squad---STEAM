@@ -367,7 +367,7 @@ namespace Gameplay.Controller
 
         public void PlaySound(string clip, float volumeToPlay)
         {
-            InvokeEvent(new PlaySoundEvent
+            InvokeEvent(new OnPlaySoundEvent
             {
                 SoundName = clip,
                 Position = transform.position,

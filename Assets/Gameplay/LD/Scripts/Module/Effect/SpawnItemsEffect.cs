@@ -23,7 +23,7 @@ namespace Gameplay.LD
                 if (item.TryGetComponent(out Rigidbody rb))
                 { 
                     rb.AddExplosionForce(_explosionForce, transform.position, radius);
-                    InvokeEvent(new PlaySoundEvent
+                    InvokeEvent(new OnPlaySoundEvent
                     {
                         Position = transform.position,
                         SoundName = _breakSound,

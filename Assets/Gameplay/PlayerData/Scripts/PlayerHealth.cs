@@ -223,7 +223,7 @@
             {
                 if (string.IsNullOrEmpty(sound)) return;
 
-                InvokeEvent(new PlaySoundEvent
+                InvokeEvent(new OnPlaySoundEvent
                 {
                     SoundName = sound,
                     Position = transform.position,

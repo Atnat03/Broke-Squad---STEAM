@@ -14,7 +14,7 @@ namespace SFX_Manage
         [SerializeField] private int poolSize = 10;
         [SerializeField] private AudioMixerGroup sfxGroup;
 
-        private readonly Dictionary<string, AudioClip> clips = new();
+        private readonly Dictionary<string, (AudioClip, float)> clips = new();
         private AudioSource[] pool;
         private int nextSource;
 
@@ -23,7 +23,7 @@ namespace SFX_Manage
             BuildClipDictionary();
             BuildPool();
 
-            ListenToEvent<PlaySoundEvent>(OnPlaySound);
+            ListenToEvent<OnPlaySoundEvent>(OnPlaySound);
         }
 
         private void BuildClipDictionary()
@@ -35,7 +35,7 @@ namespace SFX_Manage
                     if (string.IsNullOrEmpty(s.soundName) || s.audioClip == null) continue;
 
                     string key = data.GetKey(s);
-                    if (!clips.TryAdd(key, s.audioClip))
+                    if (!clips.TryAdd(key, (s.audioClip, s.volume)))
                         Debug.LogWarning($"SoundManager: nom de son en double '{key}'");
                 }
             }
@@ -55,21 +55,22 @@ namespace SFX_Manage
             }
         }
 
-        private void OnPlaySound(PlaySoundEvent e)
+        private void OnPlaySound(OnPlaySoundEvent e)
         {
-            
-            if (!clips.TryGetValue(e.SoundName, out AudioClip clip))
+            if (!clips.TryGetValue(e.SoundName, out (AudioClip, float) data))
             {
                 Debug.LogWarning($"SoundManager: son introuvable : '{e.SoundName}'");
                 return;
             }
+            
+            ABPrint.Print("PLay sound");
 
             AudioSource src = pool[nextSource];
             nextSource = (nextSource + 1) % poolSize;
 
             src.transform.position = e.Position;
-            src.clip = clip;
-            src.volume = (e.Volume <= 0f ? 1f : e.Volume);
+            src.clip = data.Item1;
+            src.volume = data.Item2;
             src.pitch = e.Pitch <= 0f ? 1f : e.Pitch;
             src.spatialBlend = e.Is2D ? 0f : 1f;
             src.Play();

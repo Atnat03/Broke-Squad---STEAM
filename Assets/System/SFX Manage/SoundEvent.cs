@@ -8,7 +8,7 @@ using UnityEngine;
  * }
  */
 
-public struct PlaySoundEvent
+public struct OnPlaySoundEvent
 {
     public string SoundName;
     public Vector3 Position;

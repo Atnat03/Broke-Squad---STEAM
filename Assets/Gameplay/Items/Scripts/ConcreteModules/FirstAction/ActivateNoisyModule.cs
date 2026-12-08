@@ -37,7 +37,7 @@ namespace Gameplay.Items
             Context.SendToServer(this, new OnModuleDoAction_EVENT());
             
             //SFX
-            Context.Inventory.InvokeEvent(new PlaySoundEvent
+            Context.Inventory.InvokeEvent(new OnPlaySoundEvent
             {
                 Position = Context.Core.transform.position,
                 Volume = _volume,
