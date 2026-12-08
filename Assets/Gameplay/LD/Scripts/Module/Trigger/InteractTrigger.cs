@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using Gameplay.Controller;
 using Gameplay.Items;
@@ -11,6 +12,7 @@ namespace Gameplay.LD
     [RequireComponent(typeof(Collider))]
     public class InteractTrigger : LDTriggerModule, IInteractable
     {
+        [Header("Interact")]
         [SerializeField] private float _range = 4f;
         public Outline outline { get; private set; }
         
@@ -21,6 +23,7 @@ namespace Gameplay.LD
         [SerializeField] private TooltipForTrigger _itemIconSpritePrefab;
         [SerializeField] private Transform _itemIconPosition;
         [SerializeField] private SO_Item _itemNeedData;
+        
         Coroutine _seeingRoutine = null;
         PlayerInventory _playerInventoryInstance = null;
         TooltipForTrigger _itemIconInstance;
@@ -28,6 +31,7 @@ namespace Gameplay.LD
         [HideInInspector] public ulong PlayerWhoTriggerId; 
         
         public SO_Item ItemNeedData => _itemNeedData;
+        public Transform PingAnchor => _itemIconPosition != null ? _itemIconPosition : transform;
         
         public Tooltip GetTooltip(ItemModule[] playerModules)
         {
@@ -86,7 +90,15 @@ namespace Gameplay.LD
                 _playerInventoryInstance = null;
                 CancelIcon();
             }
+
+            if (!Context.Element._alreadySaving && !Context.Element._isSaveForVision.Value && data.State)
+            {
+                AskForSaveForVisionRpc();
+            }
         }
+
+        [Rpc(SendTo.Server)]
+        private void AskForSaveForVisionRpc() => Context.Element._isSaveForVision.Value = true;
 
         private void CancelIcon()
         {

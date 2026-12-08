@@ -106,11 +106,6 @@ namespace Gameplay.Items
             
             if (go.TryGetComponent(out BoxCollider box))
                 box.isTrigger = true;
-            
-            foreach (MeshRenderer mr in go.GetComponentsInChildren<MeshRenderer>())
-            {
-                mr.material.color = Color.black;
-            }
         }
 
         #endregion
@@ -137,7 +132,6 @@ namespace Gameplay.Items
             _real = real;
             _lastRealPos = real.transform.position;
             
-            /*
             foreach (Renderer r in real.GetComponentsInChildren<Renderer>())
             {
                 if (r.enabled)
@@ -145,7 +139,7 @@ namespace Gameplay.Items
                     r.enabled = false;
                     _hiddenRenderers.Add(r);
                 }
-            }*/
+            }
 
             foreach (Collider c in real.GetComponentsInChildren<Collider>())
             {

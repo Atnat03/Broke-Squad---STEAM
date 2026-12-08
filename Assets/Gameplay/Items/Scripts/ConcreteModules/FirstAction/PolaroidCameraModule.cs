@@ -109,18 +109,14 @@ namespace Gameplay.Items
             squareTexture.SetPixels(pixels);
             squareTexture.Apply();
 
-            RenderTexture rt = RenderTexture.GetTemporary(
-                size, size, 0, RenderTextureFormat.ARGB32
-            );
+            RenderTexture rt = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGB32);
 
             RenderTexture previous = RenderTexture.active;
 
             Graphics.Blit(squareTexture, rt);
             RenderTexture.active = rt;
 
-            Texture2D resizedTexture = new Texture2D(
-                size, size, TextureFormat.RGB24, false
-            );
+            Texture2D resizedTexture = new Texture2D(size, size, TextureFormat.RGB24, false);
 
             resizedTexture.ReadPixels(new Rect(0, 0, size, size), 0, 0);
             resizedTexture.Apply();
@@ -148,8 +144,6 @@ namespace Gameplay.Items
         public void ServerExecute(OnModuleDoAction_EVENT data)
         {
             NetworkObject spawned = Context.SpawnGameObject(_pictureToDropPrefab.gameObject, data.Position, data.Rotation);
-
-            spawned.transform.rotation *=  Quaternion.Euler(0f, 180f, 0);
             
             if (spawned.TryGetComponent(out ItemPickup pickup))
             {
@@ -158,6 +152,8 @@ namespace Gameplay.Items
                 module?.SetPhotoData(data.BytesData);
 
                 pickup.SyncByteModulesToClients();
+
+                pickup.SetKinematic();
             }
             
             Context.SendEventToEveryone(new OnModuleDoAction_EVENT
