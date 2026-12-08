@@ -17,15 +17,16 @@ namespace Gameplay.LD
         public static readonly HashSet<LDElement> VisionLdElements = new();
         public static event Action<LDElement> VisionLdElementAdded;
         public static event Action<LDElement> VisionLdElementRemoved;
-        [HideInInspector] public bool _alreadySaving = false;
-        public  NetworkVariable<bool> _isSaveForVision = new();
-        
+        [HideInInspector] public bool _alreadySaved = true;
+        [HideInInspector] public  NetworkVariable<bool> _isSaveForVision = new NetworkVariable<bool>(true);
+
+        public Renderer[] renderers;
         public event Action<LDFlag> FlagsChanged;
 
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();
-
+            
             _isSaveForVision.OnValueChanged += ChangeLayerForModel;
             
             if (_isSaveForVision.Value)
@@ -151,13 +152,23 @@ namespace Gameplay.LD
         {
             if (!newValue) return;
 
-            var renderers = GetComponentsInChildren<Renderer>();
-            foreach (var r in renderers)
+            if (renderers == null || renderers.Length == 0)
             {
-                r.transform.gameObject.layer = LayerMask.NameToLayer("SaveForVision");
+                var renderersFound = GetComponentsInChildren<Renderer>();
+                foreach (var r in renderersFound)
+                {
+                    r.transform.gameObject.layer = LayerMask.NameToLayer("SaveForVision");
+                }
             }
-            if (VisionLdElements.Add(this))
-                VisionLdElementAdded?.Invoke(this);
+            else
+            {
+                foreach (var r in renderers)
+                {
+                    r.transform.gameObject.layer = LayerMask.NameToLayer("SaveForVision");
+                }
+            }
+
+            if (VisionLdElements.Add(this)) VisionLdElementAdded?.Invoke(this);
         }
     }
 }
