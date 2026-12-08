@@ -138,8 +138,6 @@ namespace Gameplay.Items
             if (_active) SendData(true);
         }
         
-        
-        
         private void SendData(bool state) => Context.SendEventToEveryone(new OnModuleDoAction_EVENT
         {
             KeyEvent = _keyEvent,

@@ -28,6 +28,7 @@ namespace Gameplay.Items
 
         [Header("SFX")] 
         [SerializeField, SoundName] private string _triggerSfx;
+        private bool _alreadyActivated;
         
         private void OnEnable()
         {
@@ -54,6 +55,7 @@ namespace Gameplay.Items
 
         private void UpdateExplosion(OnModuleDoAction_EVENT data)
         {
+            Debug.Log($"[View] key={data.KeyEvent} inst={data.InstanceId}/{GetInstance()?.InstanceId} host={data.HostId}/{GetHostId()}");
             if (data.KeyEvent != _eventKey) return;
             if (data.InstanceId != GetInstance().InstanceId) return;
             if (data.HostId != GetHostId())
@@ -62,15 +64,22 @@ namespace Gameplay.Items
                     return;
             }
             
-            if (data.ValueB)
-            {            
-                _isActivated = true;
-                
+            ABPrint.PrintBool(_alreadyActivated, "Activated");
+            
+            if(!_alreadyActivated)
+            {
                 InvokeEvent(new OnPlaySoundEvent
                 {
                     SoundName = _triggerSfx,
                     Position = transform.position,
                 });
+
+                _alreadyActivated = true;
+            }
+            
+            if (data.ValueB)
+            {
+                _isActivated = true;
                 
                 UpdatePshit(data.ValueF);
             }
@@ -97,10 +106,8 @@ namespace Gameplay.Items
             GameObject vfx = Instantiate(_explosionVFX, transform.position, Quaternion.identity);
             Destroy(vfx, 3f);
 
-            if (gameObject.transform.TryGetComponent(out NetworkObject pickup))
-            {
+            if (NetworkManager.Singleton.IsServer && TryGetComponent(out NetworkObject pickup))
                 pickup.Despawn();
-            }
             
             Destroy(gameObject.transform.parent.gameObject);
         }
