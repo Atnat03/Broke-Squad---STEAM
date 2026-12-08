@@ -215,8 +215,6 @@ namespace Gameplay.Items
             _instance = instance;
             instance?.SetAnchor(transform, NetworkObjectId);
             
-            GetComponent<BoxCollider>().isTrigger = true;
-            
             _rb.isKinematic = false;
             
             if (IsServer && IsSpawned)
