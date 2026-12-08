@@ -3,10 +3,12 @@ using System.Collections;
 using Bus;
 using Gameplay.Controller.States;
 using Gameplay.LD;
+using Gameplay.Other;
 using Gameplay.Other.SuspiciousSound;
 using Gameplay.PlayerData;
 using MyPrint;
 using Network.Connections;
+using Network.HUB;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
@@ -167,6 +169,18 @@ namespace Gameplay.Controller
 
         public override void OnNetworkSpawn()
         {
+            if (IsOwner)
+            {
+                var gm = GameManager.instance;
+
+                if (gm != null && LocalTestOrNot.IsDevTest) { }
+                else if (gm == null || !gm.HasStarted)
+                {
+                    ListenToEvent<OnStartTheGame>(_ => PopLock());
+                    PushLock();
+                }
+            }
+            
             if (health == null) health = GetComponent<PlayerHealth>();
             if (profile == null || health == null)
             {
@@ -190,6 +204,7 @@ namespace Gameplay.Controller
             SetUpModules();
             SetUpStateMachine();
 
+            GameManager.instance?.ClientReadyRpc();
         }
 
         public override void OnNetworkDespawn()
@@ -202,7 +217,6 @@ namespace Gameplay.Controller
 
         private void SetUpComponents()
         {
-            
             _rb = GetComponent<Rigidbody>();
             _capsule = GetComponent<CapsuleCollider>();
             if(!IsOwner)_rb.isKinematic = true;
@@ -398,7 +412,7 @@ namespace Gameplay.Controller
 
         #endregion
 
-        public void  SetInputEnabled(bool value)
+        public void SetInputEnabled(bool value)
         {
             if (!IsOwner || _input == null) return;
             _input.Enabled = value;

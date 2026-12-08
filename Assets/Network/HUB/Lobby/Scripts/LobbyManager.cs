@@ -247,9 +247,7 @@ namespace Network.HUB
 
                 float timeout = 20f;
 
-                while (NetworkManager.Singleton != null &&
-                       NetworkManager.Singleton.ConnectedClientsIds.Count < expected &&
-                       timeout > 0f)
+                while (NetworkManager.Singleton != null && NetworkManager.Singleton.ConnectedClientsIds.Count < expected && timeout > 0f)
                 {
                     timeout -= Time.deltaTime;
                     await Task.Yield();
@@ -259,6 +257,8 @@ namespace Network.HUB
                 {
                     return;
                 }
+                
+                LocalTestOrNot.NumberPlayer = expected;
 
                 string map = _joinedLobby.Data[KEY_MAP].Value;
 

@@ -48,9 +48,9 @@ namespace Gameplay.LD.Proto1
                 Vector3 center = col != null ? col.bounds.center : player.transform.position;
                 if (Vector3.Distance(to, center) <= hitRadius + 0.5f)
                 {
-                    if (player.TryGetComponent<IDamageable>(out var target))
-                        target.ApplyDamage(damage, NetworkObject);
- 
+                    IDamageable target = player.GetComponentInChildren<IDamageable>();
+                    target?.ApplyDamage(damage, NetworkObject);
+
                     Despawn();
                     return;
                 }
