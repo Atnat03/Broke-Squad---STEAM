@@ -12637,6 +12637,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 2.635
       objectReference: {fileID: 0}
+    - target: {fileID: 4202451119480570857, guid: 7c905748e81383c40b069e90a575646e, type: 3}
+      propertyPath: _occlusionPortal
+      value: 
+      objectReference: {fileID: 238268811}
     - target: {fileID: 4951991843606644751, guid: 7c905748e81383c40b069e90a575646e, type: 3}
       propertyPath: m_Name
       value: Patio_GF_01
@@ -12673,7 +12677,8 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 2.635
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1694736713569588050, guid: 7c905748e81383c40b069e90a575646e, type: 3}
     m_RemovedGameObjects:
     - {fileID: 6918339721070878888, guid: 7c905748e81383c40b069e90a575646e, type: 3}
     - {fileID: 5569236338216022804, guid: 7c905748e81383c40b069e90a575646e, type: 3}
@@ -12691,7 +12696,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2012489544248191819, guid: 7c905748e81383c40b069e90a575646e, type: 3}
       insertIndex: 1
       addedObject: {fileID: 194384080}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7122740757898837130, guid: 7c905748e81383c40b069e90a575646e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 238268811}
   m_SourcePrefab: {fileID: 100100000, guid: 7c905748e81383c40b069e90a575646e, type: 3}
 --- !u!4 &238268806 stripped
 Transform:
@@ -12713,6 +12721,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5763717266196980325, guid: 7c905748e81383c40b069e90a575646e, type: 3}
   m_PrefabInstance: {fileID: 238268805}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &238268810 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7122740757898837130, guid: 7c905748e81383c40b069e90a575646e, type: 3}
+  m_PrefabInstance: {fileID: 238268805}
+  m_PrefabAsset: {fileID: 0}
+--- !u!41 &238268811
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 238268810}
+  m_Open: 1
+  m_Center: {x: 0, y: 1.05, z: 0}
+  m_Size: {x: 1, y: 2.1, z: 1.1999997}
 --- !u!1 &239394686
 GameObject:
   m_ObjectHideFlags: 0
