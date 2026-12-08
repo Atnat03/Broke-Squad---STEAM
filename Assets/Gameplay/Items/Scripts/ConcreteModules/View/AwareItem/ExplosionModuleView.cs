@@ -106,10 +106,8 @@ namespace Gameplay.Items
             GameObject vfx = Instantiate(_explosionVFX, transform.position, Quaternion.identity);
             Destroy(vfx, 3f);
 
-            if (gameObject.transform.TryGetComponent(out NetworkObject pickup))
-            {
+            if (NetworkManager.Singleton.IsServer && TryGetComponent(out NetworkObject pickup))
                 pickup.Despawn();
-            }
             
             Destroy(gameObject.transform.parent.gameObject);
         }

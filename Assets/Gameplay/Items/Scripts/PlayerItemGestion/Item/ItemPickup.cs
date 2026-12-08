@@ -218,7 +218,10 @@ namespace Gameplay.Items
             _rb.isKinematic = false;
             
             if (IsServer && IsSpawned)
-            { 
+            {
+                if (instance != null)
+                    _networkInstanceId.Value = instance.InstanceId;
+                
                 SyncByteModulesToClients();
             }
         }
