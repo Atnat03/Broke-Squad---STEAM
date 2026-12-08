@@ -38,8 +38,6 @@ namespace Gameplay.Items
         {
             if (!_isActivated) return;
             
-            ABPrint.Print("Update Explosion view", ABColor.Orange);
-
             _elapsedTick += Time.deltaTime;
 
             if (_elapsedTick >= _currentPshitTick)
@@ -63,16 +61,12 @@ namespace Gameplay.Items
             
             if (data.ValueB)
             {            
-                ABPrint.Print("Start Explosion view", ABColor.Orange);
-
                 _isActivated = true;
                 
                 UpdatePshit(data.ValueF);
             }
             else
             {
-                ABPrint.Print("Explose Explosion view", ABColor.Orange);
-
                 PerformExplosion();
             }
         }
