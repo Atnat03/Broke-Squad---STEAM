@@ -122,6 +122,7 @@ namespace Gameplay.Items
             if (!newValue) return;
 
             SetLayerRecursively(_model, LayerMask.NameToLayer("SaveForVision"));
+            ApplyVisionColor(Instance.Data.VisionColor);
 
             if (VisionItems.Add(this))
                 VisionItemAdded?.Invoke(this);
@@ -347,6 +348,21 @@ namespace Gameplay.Items
                 }
 
                 index++;
+            }
+        }
+        
+        private static readonly int VisionColorId = Shader.PropertyToID("_VisionColor");
+        private MaterialPropertyBlock _visionBlock;
+
+        private void ApplyVisionColor(Color color)
+        {
+            _visionBlock ??= new MaterialPropertyBlock();
+
+            foreach (var r in _model.GetComponentsInChildren<Renderer>(true))
+            {
+                r.GetPropertyBlock(_visionBlock);
+                _visionBlock.SetColor(VisionColorId, color);
+                r.SetPropertyBlock(_visionBlock);
             }
         }
     }
