@@ -215,12 +215,13 @@ namespace Gameplay.Items
             _instance = instance;
             instance?.SetAnchor(transform, NetworkObjectId);
             
-            GetComponent<BoxCollider>().isTrigger = true;
-            
             _rb.isKinematic = false;
             
             if (IsServer && IsSpawned)
-            { 
+            {
+                if (instance != null)
+                    _networkInstanceId.Value = instance.InstanceId;
+                
                 SyncByteModulesToClients();
             }
         }
