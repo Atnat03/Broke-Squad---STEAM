@@ -11,8 +11,9 @@ namespace Gameplay.Controller
         private Vector3 _offset;
         private Camera _cam;
 
-        public void Init(Transform target, Sprite icon, Vector3 offset, Camera cam)
+        public void Init(Transform target, Sprite icon, Vector3 offset, Camera cam, float size = 1)
         {
+            transform.localScale = new Vector3(size, size, size);
             _target = target;
             _targetCol = target.GetComponent<Collider>();
             _offset = offset;
