@@ -37,7 +37,7 @@ namespace Gameplay.Items
         private void Update()
         {
             if (!_isActivated) return;
-
+            
             _elapsedTick += Time.deltaTime;
 
             if (_elapsedTick >= _currentPshitTick)
@@ -58,9 +58,9 @@ namespace Gameplay.Items
                 if(data.HostId != ulong.MinValue) 
                     return;
             }
-
+            
             if (data.ValueB)
-            {
+            {            
                 _isActivated = true;
                 
                 UpdatePshit(data.ValueF);
