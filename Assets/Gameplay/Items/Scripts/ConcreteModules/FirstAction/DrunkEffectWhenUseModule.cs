@@ -42,7 +42,7 @@ namespace Gameplay.Items
             
             renderer.SetRenderer(_rendererIndex);
             
-            Context.Inventory.InvokeEvent(new PlaySoundEvent
+            Context.Inventory.InvokeEvent(new OnPlaySoundEvent
             {
                 Position = Context.Core.transform.position,
                 Volume = _volume,
