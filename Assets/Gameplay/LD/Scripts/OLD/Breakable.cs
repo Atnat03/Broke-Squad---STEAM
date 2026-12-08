@@ -63,7 +63,7 @@ public class Breakable : NetworkBusListener, IBreakable
     [Rpc(SendTo.Everyone)]
     private void ReplicateBreakRpc(float force)
     {
-        InvokeEvent(new PlaySoundEvent
+        InvokeEvent(new OnPlaySoundEvent
         {
             Position = transform.position,
             SoundName = _breakSound,
