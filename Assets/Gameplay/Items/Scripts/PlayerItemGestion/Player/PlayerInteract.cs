@@ -26,6 +26,8 @@
 
             public Action<bool, Tooltip> OnTooltipChange;
             private string _lastHeldTooltip;
+
+            public Action<IHoldInteractable> OnInteractOnObject;
             
             #region Network Start
             
@@ -36,6 +38,7 @@
                     _playerInput.OnInteractInput += TryToInteract;
                     _playerInput.OnInteractInputCanceled += ReleaseHold;
                     _playerInput.OnStartLeftInput += TryToInteractWithLeftCLick;
+                    _playerInput.OnEndLeftInput += TryToStopInteractWithLeftCLick;
                 }
             }
             
@@ -46,6 +49,7 @@
                     _playerInput.OnInteractInput -= TryToInteract;
                     _playerInput.OnInteractInputCanceled -= ReleaseHold;
                     _playerInput.OnStartLeftInput -= TryToInteractWithLeftCLick;
+                    _playerInput.OnEndLeftInput -= TryToStopInteractWithLeftCLick;
                     ReleaseHold();
                 }
             }
@@ -151,7 +155,11 @@
             private void TryToInteractWithLeftCLick()
             {
                 if (_playerInventory.GetCurrentItemInHand() == null || _playerInventory.GetCurrentItemInHand().FirstActionList.Count == 0) TryToInteract();
-                
+            }
+            
+            private void TryToStopInteractWithLeftCLick()
+            {
+                if (_playerInventory.GetCurrentItemInHand() == null || _playerInventory.GetCurrentItemInHand().FirstActionList.Count == 0) ReleaseHold();
             }
             
             // When press E => check if they're an IInteractable in front of us then Interact with it is there is
@@ -172,6 +180,8 @@
                     _heldInteractable = hold;
                     _heldComponent = hold as Component;
                     hold.HoldStart(OwnerClientId);
+                    
+                    OnInteractOnObject?.Invoke(hold);
                 }
                 else
                 {
