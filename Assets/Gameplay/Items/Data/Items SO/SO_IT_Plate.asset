@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fba00ee032b4e01b43c9681c20ffab8, type: 3}
   m_Name: SO_IT_Plate
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Items.SO_Item
-  ID: 31
+  ID: 24
   ItemName: Plate
   VisualPrefabLocal: {fileID: 7940754319919314549, guid: 9920a290dc6e1bc42a32d35a395d3af1, type: 3}
   VisualPrefabRemote: {fileID: 7940754319919314549, guid: 3a1a1825f7e023344bdc6b7aebe69c9a, type: 3}
@@ -57,7 +57,7 @@ MonoBehaviour:
         _minTorqueForce: {x: 0, y: 0, z: 0}
         _maxTorqueForce: {x: 5, y: 0, z: 0}
         _spawnDistance: {x: 0.2, y: 0, z: 0.7}
-        _stringName: Joueur/Throw Item
+        _stringName: SFX_SO_Joueur/Throw Item
         _volume: 0.5
     - rid: 7202345609054912642
       type: {class: DamageWithVelocityModule, ns: Gameplay.Items, asm: Assembly-CSharp}
@@ -65,6 +65,7 @@ MonoBehaviour:
         _minVelocityForDamage: 2
         _damage: 10
         _canDamagePlayer: 1
+        _destroyOnApplyDamage: 0
     - rid: 7202345609054912658
       type: {class: BreakWithVelocity, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:

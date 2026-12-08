@@ -26,6 +26,9 @@ namespace Gameplay.Items
         [SerializeField] private Material _pshitMaterial;
         Material _baseMaterial;
 
+        [Header("SFX")] 
+        [SerializeField, SoundName] private string _triggerSfx;
+        
         private void OnEnable()
         {
             ListenToEvent<OnModuleDoAction_EVENT>(UpdateExplosion);
@@ -62,6 +65,12 @@ namespace Gameplay.Items
             if (data.ValueB)
             {            
                 _isActivated = true;
+                
+                InvokeEvent(new OnPlaySoundEvent
+                {
+                    SoundName = _triggerSfx,
+                    Position = transform.position,
+                });
                 
                 UpdatePshit(data.ValueF);
             }

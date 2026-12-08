@@ -23,7 +23,7 @@ namespace Gameplay.Items
             if (_itemInstance.InstanceId != data.InstanceId) return;
             if (_itemInstance == null) return;
             
-            InvokeEvent(new PlaySoundEvent
+            InvokeEvent(new OnPlaySoundEvent
             {
                 Position = data.Position,
                 Volume = data.ValueI,
