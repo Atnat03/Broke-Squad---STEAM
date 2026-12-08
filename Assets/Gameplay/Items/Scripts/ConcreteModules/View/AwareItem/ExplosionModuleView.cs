@@ -55,7 +55,6 @@ namespace Gameplay.Items
 
         private void UpdateExplosion(OnModuleDoAction_EVENT data)
         {
-            Debug.Log($"[View] key={data.KeyEvent} inst={data.InstanceId}/{GetInstance()?.InstanceId} host={data.HostId}/{GetHostId()}");
             if (data.KeyEvent != _eventKey) return;
             if (data.InstanceId != GetInstance().InstanceId) return;
             if (data.HostId != GetHostId())
@@ -63,8 +62,6 @@ namespace Gameplay.Items
                 if(data.HostId != ulong.MinValue) 
                     return;
             }
-            
-            ABPrint.PrintBool(_alreadyActivated, "Activated");
             
             if(!_alreadyActivated)
             {

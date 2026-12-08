@@ -16,6 +16,10 @@ namespace Gameplay.LD
         [SerializeField] private bool _invertSide;
         [SerializeField] private OcclusionPortal _occlusionPortal;
 
+        [Header("SFX")] 
+        [SerializeField, SoundName] private string _openSFX;
+        [SerializeField, SoundName] private string _closeSFX;
+
         private Transform Ref => Context.Element.transform;
 
         private bool IsOpen => Context.HasFlag(LDFlag.OpenFront) || Context.HasFlag(LDFlag.OpenBack);
@@ -55,6 +59,7 @@ namespace Gameplay.LD
             Context.SetFlag(LDFlag.OpenFront, false);
             Context.SetFlag(LDFlag.OpenBack, false);
 
+            ReplicateCloseSoundRpc();
             DisableOcclusionPortalRpc();
         }
 
@@ -73,6 +78,7 @@ namespace Gameplay.LD
                 Context.SetFlag(LDFlag.OpenFront, false);
             }
 
+            ReplicateOpenSoundRpc();
             ActivateOcclusionPortalRpc();
         }
 
@@ -109,5 +115,8 @@ namespace Gameplay.LD
             
             _occlusionPortal.open = false;
         }
+        
+        [Rpc(SendTo.Everyone)]private void ReplicateOpenSoundRpc() => InvokeEvent(new OnPlaySoundEvent{SoundName = _openSFX, Position = transform.position});
+        [Rpc(SendTo.Everyone)]private void ReplicateCloseSoundRpc() => InvokeEvent(new OnPlaySoundEvent{SoundName = _closeSFX, Position = transform.position});
     }
 }

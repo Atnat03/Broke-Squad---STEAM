@@ -5327,6 +5327,7 @@ MonoBehaviour:
   - {fileID: 1847316287}
   _explosionForce: 150
   _brokenFlag: 4
+  _breakSound: SFX_SO_Items/Break Wall
 --- !u!1 &247652337
 GameObject:
   m_ObjectHideFlags: 0
@@ -6186,7 +6187,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2494739658489751012, guid: 6500fa7ae29c6dd4c90828e7a7d5c938, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.1
+      value: 0.205
       objectReference: {fileID: 0}
     - target: {fileID: 2494739658489751012, guid: 6500fa7ae29c6dd4c90828e7a7d5c938, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6912,6 +6913,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 1
+  _sfxGoodKey: 
+  _sfxWrongKey: 
 --- !u!1 &313992996
 GameObject:
   m_ObjectHideFlags: 0
@@ -8405,6 +8408,8 @@ MonoBehaviour:
   _faceAxis: 0
   _invertSide: 1
   _occlusionPortal: {fileID: 0}
+  _openSFX: SFX_SO_Enviro/Open Door
+  _closeSFX: SFX_SO_Enviro/Close Door
 --- !u!1 &374164950
 GameObject:
   m_ObjectHideFlags: 0
@@ -13229,6 +13234,8 @@ MonoBehaviour:
   _faceAxis: 0
   _invertSide: 1
   _occlusionPortal: {fileID: 0}
+  _openSFX: 
+  _closeSFX: 
 --- !u!1 &535642146
 GameObject:
   m_ObjectHideFlags: 0
@@ -14063,6 +14070,7 @@ MonoBehaviour:
   - {fileID: 561375430}
   _explosionForce: 150
   _brokenFlag: 4
+  _breakSound: 
 --- !u!1001 &595833220
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22530,7 +22538,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9202100904481601691, guid: 46fe55e3cb5898e4f88566309c4d653a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.8299999
+      value: 18.17
       objectReference: {fileID: 0}
     - target: {fileID: 9202100904481601691, guid: 46fe55e3cb5898e4f88566309c4d653a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -22538,7 +22546,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9202100904481601691, guid: 46fe55e3cb5898e4f88566309c4d653a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.5100002
+      value: -0.48999977
       objectReference: {fileID: 0}
     - target: {fileID: 9202100904481601691, guid: 46fe55e3cb5898e4f88566309c4d653a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -29539,6 +29547,8 @@ MonoBehaviour:
   _faceAxis: 0
   _invertSide: 1
   _occlusionPortal: {fileID: 0}
+  _openSFX: 
+  _closeSFX: 
 --- !u!1 &1332373623
 GameObject:
   m_ObjectHideFlags: 0
@@ -42371,6 +42381,7 @@ MonoBehaviour:
   - {fileID: 1589396952}
   _explosionForce: 150
   _brokenFlag: 4
+  _breakSound: SFX_SO_Enviro/Break Window
 --- !u!1 &1860136472
 GameObject:
   m_ObjectHideFlags: 0
@@ -42559,6 +42570,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 100
+  _sfxGoodKey: 
+  _sfxWrongKey: 
 --- !u!1 &1869090816
 GameObject:
   m_ObjectHideFlags: 0

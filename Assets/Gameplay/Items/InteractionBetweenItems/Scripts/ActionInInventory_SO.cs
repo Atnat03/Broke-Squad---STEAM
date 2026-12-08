@@ -11,6 +11,7 @@ namespace Gameplay.Items
         [SerializeField] public SO_Item ItemToDoFirstAction;
         [SerializeField] public SO_Item ItemToConsumeCondition;
         [SerializeReference] public IActionInInventory ActionInInventory;
+        [SerializeField][SoundName] public string SfxDoAction;
 
         [Header("Tooltip")]
         [TextArea][SerializeField] public string Tooltip;

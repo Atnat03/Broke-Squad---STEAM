@@ -50,7 +50,13 @@ namespace Gameplay.Items
 
             if (!_canInstantiate)
                 return;
-
+            
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = data.ValueS.Value,
+                Position = transform.position,
+            });
+            
             GameObject vfxFeedback = Instantiate(_vfxFeedback, transform.position + _positionOffset, transform.rotation);
 
             vfxFeedback.transform.SetParent(transform);

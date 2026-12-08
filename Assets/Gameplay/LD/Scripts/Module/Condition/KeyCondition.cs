@@ -1,5 +1,6 @@
 ﻿using Gameplay.Items;
 using MyPrint;
+using Unity.Netcode;
 using UnityEngine;
 
 namespace Gameplay.LD
@@ -8,7 +9,11 @@ namespace Gameplay.LD
 	{
 		[Tooltip("Identifiant de la serrure.")]
 		[SerializeField] private int _idKey;
-
+		
+		[Header("Sfx")]
+		[SerializeField, SoundName] private string _sfxGoodKey;
+		[SerializeField, SoundName] private string _sfxWrongKey;
+		
 		public override bool CanActivate(LDActivation activation)
 		{
 			if (!activation.TryGetInstigator(out var playerNO)) return false;
@@ -24,13 +29,13 @@ namespace Gameplay.LD
 				if (first is OpenDoorModule key)
 				{
 					bool b = KeyFits(key.Range);
-
-					ABPrint.PrintBool(b, "B");
 					
 					if (b)
 					{
 						first.Condition.UseItem();
 					}
+
+					ReplicateSoundRpc(b);
 					
 					return b;
 				}
@@ -39,6 +44,16 @@ namespace Gameplay.LD
 			return false;
 		}
 
+		[Rpc(SendTo.Everyone)]
+		private void ReplicateSoundRpc(bool isGood)
+		{
+			InvokeEvent(new OnPlaySoundEvent
+			{
+				SoundName = isGood ? _sfxGoodKey : _sfxWrongKey,
+				Position = transform.position
+			});
+		}
+		
 		private bool KeyFits(Vector2Int range)
 		{
 			if (range == new Vector2Int(-1, -1)) return true;
