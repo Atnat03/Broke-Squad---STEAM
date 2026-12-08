@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using Gameplay.Animation;
-using Gameplay.Controller;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -24,7 +23,6 @@ namespace Gameplay.LD
 				return;
 
 			PlayerUseAnimation animation = instigator.GetComponentInChildren<PlayerUseAnimation>(true);
-			PlayerController controller = instigator.GetComponentInChildren<PlayerController>(true);
 
 			if (animation == null)
 			{
@@ -32,13 +30,13 @@ namespace Gameplay.LD
 				return;
 			}
 
-			if (controller == null)
+			IUseAnimationUser user = instigator.GetComponent<IUseAnimationUser>();
+			if(user == null)
 			{
-				Debug.LogWarning("PlayerController introuvable sur l'instigator.");
+				Debug.LogWarning("IUseAnimationUser introuvable sur l'instigator.");
 				return;
 			}
 
-			controller.Stun(_duration);
 			animation.BeginUse(_duration, _handSide);
 		}
 

@@ -31,6 +31,7 @@ namespace Gameplay.Animation
 			_hands.Hide(handSide);
 			_animator.SetBool(_usingHash, true);
 
+			_controller.Stun(duration);
 			yield return new WaitForSeconds(duration);
 
 			_animator.SetBool(_usingHash, false);
