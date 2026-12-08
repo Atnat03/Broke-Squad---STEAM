@@ -15,6 +15,9 @@ namespace Gameplay.Other
         [SerializeField] private BoxCollider _trigger;
         private readonly Collider[] _colliders = new Collider[100];
 
+        [Header("Event pop up")] 
+        [SerializeField] private string _keyEventCantWin = "CANT_WIN_EVENT";
+
         public override void OnNetworkSpawn()
         {
             _trigger.isTrigger = true;
@@ -41,6 +44,7 @@ namespace Gameplay.Other
         {
             int totalMoney = 0;
             bool hasTheGoal = false;
+            int totalPlayerIn = 0;
             
             int count = Physics.OverlapBoxNonAlloc(_trigger.bounds.center, _trigger.bounds.extents, _colliders, _trigger.transform.rotation, ~0, QueryTriggerInteraction.Collide);
 
@@ -67,6 +71,8 @@ namespace Gameplay.Other
                 PlayerInventory inventory = col.transform.GetComponentInChildren<PlayerInventory>();
                 if (inventory != null)
                 {
+                    totalPlayerIn++;
+                    
                     foreach (var p in inventory.ItemsInInventory)
                     {
                         if(p == null) continue;
@@ -83,11 +89,26 @@ namespace Gameplay.Other
                     }
                 }
             }
+
+            if (totalPlayerIn != NetworkManager.ConnectedClients.Count)
+            {
+                SendPopUpCantWinRpc();
+                hasTheGoal = false;
+            }
             
             InvokeEvent(new OnTryToWin_EVENT
             {
                 TotalMoney = totalMoney,
                 HasGoal = hasTheGoal
+            });
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void SendPopUpCantWinRpc()
+        {
+            InvokeEvent(new OnModuleDoAction_EVENT
+            {
+                KeyEvent = _keyEventCantWin
             });
         }
     }
