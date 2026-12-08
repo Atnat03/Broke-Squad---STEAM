@@ -37,6 +37,8 @@ namespace Gameplay.Items
         private void Update()
         {
             if (!_isActivated) return;
+            
+            ABPrint.Print("Update Explosion view", ABColor.Orange);
 
             _elapsedTick += Time.deltaTime;
 
@@ -58,15 +60,19 @@ namespace Gameplay.Items
                 if(data.HostId != ulong.MinValue) 
                     return;
             }
-
+            
             if (data.ValueB)
-            {
+            {            
+                ABPrint.Print("Start Explosion view", ABColor.Orange);
+
                 _isActivated = true;
                 
                 UpdatePshit(data.ValueF);
             }
             else
             {
+                ABPrint.Print("Explose Explosion view", ABColor.Orange);
+
                 PerformExplosion();
             }
         }

@@ -151,12 +151,26 @@ namespace Gameplay.Items
             if (_active) SendData(true);
         }
         
+        
+        
         private void SendData(bool state) => Context.SendEventToEveryone(new OnModuleDoAction_EVENT
         {
             KeyEvent = _keyEvent,
             ValueB = state,
             ValueF = _elapsed / _timerToExplose,
-            HostId = _hostId
+            HostId = _hostId,
+            InstanceId = GetInstance().InstanceId
         });
+        
+        protected ItemInstance GetInstance()
+        {
+            ItemPickup pickup = _anchor.GetComponent<ItemPickup>();
+            
+            if (pickup != null) 
+                return pickup.Instance;
+
+            ItemCore core = _anchor.GetComponent<ItemCore>();
+            return core != null ? core.Instance : null;
+        }
     }
 }
