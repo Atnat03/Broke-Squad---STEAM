@@ -21,8 +21,10 @@ namespace Gameplay.LD.Proto5.Scripts
             if (!playerController.IsOwner)
                 return;
 
-            if (_triggerEveryTime && _alreadyTrigger)
-                return;
+            if (_alreadyTrigger)
+            {
+                if (!_triggerEveryTime) return;
+            }
             
             InvokeEvent(new OnModuleDoAction_EVENT
             {
