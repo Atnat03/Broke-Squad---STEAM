@@ -9,17 +9,28 @@ namespace Gameplay.LD
     {
         [SerializeField] private LDFlag _initialFlags;
         [SerializeField] private List<LDBinding> _bindings = new();
-
+        
         private readonly NetworkVariable<int> _stateFlags = new(0);
         private LDElementModule[] _modules;
         private LDElementContext _context;
-
+        
+        public static readonly HashSet<LDElement> VisionLdElements = new();
+        public static event Action<LDElement> VisionLdElementAdded;
+        public static event Action<LDElement> VisionLdElementRemoved;
+        [HideInInspector] public bool _alreadySaving = false;
+        public  NetworkVariable<bool> _isSaveForVision = new();
+        
         public event Action<LDFlag> FlagsChanged;
 
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();
 
+            _isSaveForVision.OnValueChanged += ChangeLayerForModel;
+            
+            if (_isSaveForVision.Value)
+                ChangeLayerForModel(false, true);
+            
             if (IsServer) _stateFlags.Value = (int)_initialFlags;
 
             _context = new LDElementContext(this);
@@ -62,6 +73,10 @@ namespace Gameplay.LD
         public override void OnNetworkDespawn()
         {
             _stateFlags.OnValueChanged -= OnStateFlagsChanged;
+            _isSaveForVision.OnValueChanged -= ChangeLayerForModel;
+
+            if (VisionLdElements.Remove(this))
+                VisionLdElementRemoved?.Invoke(this);
             base.OnNetworkDespawn();
         }
 
@@ -131,5 +146,18 @@ namespace Gameplay.LD
                 trigger.ServerInteract(client.PlayerObject);
         }
         #endregion
+        
+        private void ChangeLayerForModel(bool previousValue, bool newValue)
+        {
+            if (!newValue) return;
+
+            var renderers = GetComponentsInChildren<Renderer>();
+            foreach (var r in renderers)
+            {
+                r.transform.gameObject.layer = LayerMask.NameToLayer("SaveForVision");
+            }
+            if (VisionLdElements.Add(this))
+                VisionLdElementAdded?.Invoke(this);
+        }
     }
 }

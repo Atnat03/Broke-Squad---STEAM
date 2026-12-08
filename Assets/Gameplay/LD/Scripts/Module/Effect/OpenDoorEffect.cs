@@ -1,4 +1,7 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using MyPrint;
+using Unity.Netcode;
+using UnityEngine;
 
 namespace Gameplay.LD
 {
@@ -11,6 +14,7 @@ namespace Gameplay.LD
         [SerializeField] private DoorMode _mode;
         [SerializeField] private FaceAxis _faceAxis = FaceAxis.Right;
         [SerializeField] private bool _invertSide;
+        [SerializeField] private OcclusionPortal _occlusionPortal;
 
         private Transform Ref => Context.Element.transform;
 
@@ -22,7 +26,7 @@ namespace Gameplay.LD
             FaceAxis.Up => Ref.up,
             _ => Ref.forward
         };
-
+        
         public override void Activate(LDActivation activation)
         {
             Debug.Log($"[LD] Porte activation");
@@ -50,6 +54,8 @@ namespace Gameplay.LD
         {
             Context.SetFlag(LDFlag.OpenFront, false);
             Context.SetFlag(LDFlag.OpenBack, false);
+
+            DisableOcclusionPortalRpc();
         }
 
         private void Open(LDActivation activation)
@@ -66,6 +72,8 @@ namespace Gameplay.LD
                 Context.SetFlag(LDFlag.OpenBack, true);
                 Context.SetFlag(LDFlag.OpenFront, false);
             }
+
+            ActivateOcclusionPortalRpc();
         }
 
         private int GetSide(LDActivation activation)
@@ -77,6 +85,29 @@ namespace Gameplay.LD
 
             int side = Vector3.Dot(FaceNormal, toPlayer) >= 0f ? 1 : -1;
             return _invertSide ? -side : side;
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void ActivateOcclusionPortalRpc()
+        {
+            if (_occlusionPortal != null)
+                _occlusionPortal.open = true;
+        }
+        
+        [Rpc(SendTo.Everyone)]
+        private void DisableOcclusionPortalRpc()
+        {
+            if (_occlusionPortal != null)
+            {
+                StartCoroutine(BufferOcclusionCulling());
+            }
+        }
+
+        private IEnumerator BufferOcclusionCulling()
+        {
+            yield return new WaitForSeconds(0.3f);
+            
+            _occlusionPortal.open = false;
         }
     }
 }

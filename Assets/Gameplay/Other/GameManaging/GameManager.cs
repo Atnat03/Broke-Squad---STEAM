@@ -1,6 +1,10 @@
-﻿using Bus;
+﻿using System.Collections;
+using System.Collections.Generic;
+using Bus;
+using Gameplay.Controller;
 using Gameplay.PlayerData;
 using MyPrint;
+using Network.HUB;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -12,6 +16,8 @@ namespace Gameplay.Other
         public int TotalMoney;
     }
     
+    public struct OnStartAnimationStart{}
+    public struct OnStartTheGame{}
     public struct Win_EVENT{}
     
     public class GameManager : NetworkBusListener
@@ -19,6 +25,15 @@ namespace Gameplay.Other
         public static GameManager instance;
         
         public float GameTime => _gameTimer.Value;
+
+        [Header("Testing")]
+        public float AnimationTime = 2;
+        
+        public bool HasStarted => _isGameStated.Value;
+        private readonly NetworkVariable<bool> _isGameStated = new(false);
+        private bool _startSequenceStarted;
+        
+        private readonly HashSet<ulong> _readyClients = new();
         
         private readonly NetworkVariable<bool> _win = new();
         private readonly NetworkVariable<bool> _loose = new();
@@ -29,19 +44,20 @@ namespace Gameplay.Other
         
         public override void OnNetworkSpawn()
         {
+            instance = this;
             _loose.OnValueChanged += OnLoose;
             
             if (IsServer)
             {
-                instance = this;
-                
                 ListenToEvent<OnTryToWin_EVENT>(TryToWin);
                 ListenToEvent<DownedChanged_EVENT>(_ => CheckAllPlayersDown());
                 
                 NetworkManager.OnClientDisconnectCallback += OnClientDisconnected;
+
+                ListenToEvent<OnPlayerSpawn>(_ => CheckIfTotalPlayerAreHere());
             }
         }
-        
+
         public override void OnNetworkDespawn()
         {
             _loose.OnValueChanged -= OnLoose;
@@ -56,12 +72,12 @@ namespace Gameplay.Other
         void Update()
         {
             if (!IsServer) return;
+            if (!_isGameStated.Value) return;
             if (_win.Value) return;
             if (_loose.Value) return;
             
             _gameTimer.Value += Time.deltaTime;
         }
-        
         
         private void OnClientDisconnected(ulong clientId) => CheckAllPlayersDown();
 
@@ -127,6 +143,63 @@ namespace Gameplay.Other
                 Win = win,
                 TotalMoney = totalMoney
             });
+        }
+        
+        
+        private void CheckIfTotalPlayerAreHere()
+        {
+            if (!IsServer) return;
+            
+            if (LocalTestOrNot.IsDevTest)
+            {
+                StartTheRealGame();
+                return;
+            }
+            
+            if(_startSequenceStarted) return;
+            if (_readyClients.Count < LocalTestOrNot.NumberPlayer) return;
+
+            _startSequenceStarted = true;
+            StartCoroutine(WaitForStartingGame());
+        }
+
+
+        private IEnumerator WaitForStartingGame()
+        {
+            ABPrint.Print("WaitForStartingGame");
+            
+            OnStartAnimationClientRpc();
+            yield return new WaitForSeconds(AnimationTime + 1);
+            StartTheRealGame();
+            
+            ABPrint.Print("StartTheRealGame");
+        }
+
+        private void StartTheRealGame()
+        {
+            _isGameStated.Value = true;
+            OnStartGameClientRpc();
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void OnStartAnimationClientRpc()
+        {
+            InvokeEvent(new OnLoadingScreenAppear { IsVisible = false });
+            InvokeEvent(new OnStartAnimationStart());
+        }
+        
+        [Rpc(SendTo.Everyone)]
+        private void OnStartGameClientRpc()
+        {
+            InvokeEvent(new OnLoadingScreenAppear { IsVisible = false });
+            InvokeEvent(new OnStartTheGame());
+        }
+        
+        [Rpc(SendTo.Server)]
+        public void ClientReadyRpc(RpcParams rpcParams = default)
+        {
+            _readyClients.Add(rpcParams.Receive.SenderClientId);
+            CheckIfTotalPlayerAreHere();
         }
     }
 }
