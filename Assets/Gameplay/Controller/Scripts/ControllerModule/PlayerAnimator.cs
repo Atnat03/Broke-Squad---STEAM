@@ -8,7 +8,7 @@ namespace Gameplay.Controller
     public class PlayerAnimator : NetworkBehaviour
     {
         [SerializeField] private Animator animator;
-        private bool _crouched, _moving, _sprinting, _downed, _grounded;
+        private bool _crouched, _moving, _sprinting, _downed, _grounded, _sited;
         
         public void SetAnimBool(bool value, string nameValue) => SetAnimBoolServerRpc(value, nameValue);
         public void SetAnimTrigger(string nameVisual) => SetAnimTriggerServerRpc(nameVisual);
@@ -25,7 +25,7 @@ namespace Gameplay.Controller
         void ReplicateTriggerRpc(string nameVisual) => animator.SetTrigger(nameVisual);
 
 
-        public void UpdateState(bool crouched, bool moving, bool sprinting, bool downed, bool grounded)
+        public void UpdateState(bool crouched, bool moving, bool sprinting, bool downed, bool grounded, bool sited)
         {
             if(_crouched != crouched)
             {
@@ -51,6 +51,12 @@ namespace Gameplay.Controller
             {
                 SetAnimBool(grounded, "Grounded");
                 _grounded = grounded;
+            }
+            if (_sited != sited)
+            {
+                
+                SetAnimBool(sited, "Sitting");
+                _sited = sited;
             }
         }
         

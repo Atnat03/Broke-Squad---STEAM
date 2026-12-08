@@ -27,7 +27,7 @@ namespace Gameplay.Items
         
         //Inspector
         [SerializeField] private SO_Item _itemData;
-        [SerializeField] private float _rackRatio = 0.5f;
+        [SerializeField] private bool _isKinematicStart = true;
 
         //Components
         private NetworkTransform _nt;
@@ -79,7 +79,7 @@ namespace Gameplay.Items
         
         public override void OnNetworkSpawn()
         {
-            _rb.isKinematic = true;
+            _rb.isKinematic = _isKinematicStart;
 
             _isSaveForVision.OnValueChanged += ChangeLayerForModel;
             
