@@ -657,6 +657,16 @@ public partial class @Player: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""AlwaysInteract"",
+                    ""type"": ""Button"",
+                    ""id"": ""ce67f2f1-55e0-4de7-985d-fff36bca0366"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -734,6 +744,17 @@ public partial class @Player: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""NoClip"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c3b4080e-0f60-4fec-9d8c-1012dfed00dc"",
+                    ""path"": ""<Keyboard>/6"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""AlwaysInteract"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -821,6 +842,7 @@ public partial class @Player: IInputActionCollection2, IDisposable
         m_Cheats_TakeDamage = m_Cheats.FindAction("Take Damage", throwIfNotFound: true);
         m_Cheats_CheatPannel = m_Cheats.FindAction("CheatPannel", throwIfNotFound: true);
         m_Cheats_NoClip = m_Cheats.FindAction("NoClip", throwIfNotFound: true);
+        m_Cheats_AlwaysInteract = m_Cheats.FindAction("AlwaysInteract", throwIfNotFound: true);
         // Inventory
         m_Inventory = asset.FindActionMap("Inventory", throwIfNotFound: true);
         m_Inventory_FirstItem = m_Inventory.FindAction("FirstItem", throwIfNotFound: true);
@@ -1207,6 +1229,7 @@ public partial class @Player: IInputActionCollection2, IDisposable
     private readonly InputAction m_Cheats_TakeDamage;
     private readonly InputAction m_Cheats_CheatPannel;
     private readonly InputAction m_Cheats_NoClip;
+    private readonly InputAction m_Cheats_AlwaysInteract;
     /// <summary>
     /// Provides access to input actions defined in input action map "Cheats".
     /// </summary>
@@ -1242,6 +1265,10 @@ public partial class @Player: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Cheats/NoClip".
         /// </summary>
         public InputAction @NoClip => m_Wrapper.m_Cheats_NoClip;
+        /// <summary>
+        /// Provides access to the underlying input action "Cheats/AlwaysInteract".
+        /// </summary>
+        public InputAction @AlwaysInteract => m_Wrapper.m_Cheats_AlwaysInteract;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1286,6 +1313,9 @@ public partial class @Player: IInputActionCollection2, IDisposable
             @NoClip.started += instance.OnNoClip;
             @NoClip.performed += instance.OnNoClip;
             @NoClip.canceled += instance.OnNoClip;
+            @AlwaysInteract.started += instance.OnAlwaysInteract;
+            @AlwaysInteract.performed += instance.OnAlwaysInteract;
+            @AlwaysInteract.canceled += instance.OnAlwaysInteract;
         }
 
         /// <summary>
@@ -1315,6 +1345,9 @@ public partial class @Player: IInputActionCollection2, IDisposable
             @NoClip.started -= instance.OnNoClip;
             @NoClip.performed -= instance.OnNoClip;
             @NoClip.canceled -= instance.OnNoClip;
+            @AlwaysInteract.started -= instance.OnAlwaysInteract;
+            @AlwaysInteract.performed -= instance.OnAlwaysInteract;
+            @AlwaysInteract.canceled -= instance.OnAlwaysInteract;
         }
 
         /// <summary>
@@ -1645,6 +1678,13 @@ public partial class @Player: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnNoClip(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "AlwaysInteract" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAlwaysInteract(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Inventory" which allows adding and removing callbacks.

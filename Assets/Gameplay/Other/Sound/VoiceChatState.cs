@@ -1,28 +1,32 @@
-﻿using Unity.Netcode;
+﻿using Bus;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class VoiceChatState : NetworkBehaviour
+public struct OnUpdateVoiceChatState
 {
-    public static volatile bool Activated = true;
+    public bool IsActive;
+}
 
-    private readonly NetworkVariable<bool> _activated = new(true);
+public class VoiceChatState : NetworkBusListener
+{
+    public static bool Activated = true;
 
-    [Header("UI")]
-    [SerializeField] private Toggle _toggle;
-
+    private readonly NetworkVariable<bool> _activated = new();
+    
     public override void OnNetworkSpawn()
     {
         _activated.OnValueChanged += OnActivatedChanged;
         Activated = _activated.Value;
-
-        _toggle.gameObject.SetActive(IsServer);
-
+        
+        ListenToEvent<OnUpdateVoiceChatState>(data =>
+        {
+            if (!IsServer) return;
+            _activated.Value = data.IsActive;
+        });        
+        
         if (IsServer)
         {
-            _toggle.SetIsOnWithoutNotify(_activated.Value);
-            _toggle.onValueChanged.AddListener(SetActivated);
-
             GetComponent<AudioSource>().volume = 50f;
         }
     }
@@ -30,15 +34,8 @@ public class VoiceChatState : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         _activated.OnValueChanged -= OnActivatedChanged;
-        _toggle.onValueChanged.RemoveListener(SetActivated);
     }
-
-    private void SetActivated(bool value)
-    {
-        if (!IsServer) return;
-        _activated.Value = value;
-    }
-
+    
     private void OnActivatedChanged(bool previous, bool current)
     {
         Activated = current;
