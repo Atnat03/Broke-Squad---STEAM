@@ -1,4 +1,6 @@
 ﻿using System;
+using MyPrint;
+using Unity.Netcode;
 using UnityEngine;
 
 namespace Gameplay.LD
@@ -14,6 +16,9 @@ namespace Gameplay.LD
         [Tooltip("Le flag qui indique que l'objet est cassé")]
         [SerializeField] private LDFlag _brokenFlag = LDFlag.Triggered;
 
+        [Header("SFX")]
+        [SerializeField, SoundName] private string _breakSound;
+        
         public override EffectTarget RunsOn => EffectTarget.AllClients;
 
         protected override void OnInitialize() => SetBroken(Context.HasFlag(_brokenFlag));
@@ -24,8 +29,20 @@ namespace Gameplay.LD
             float radius = Context.Element.transform.localScale.magnitude;
             foreach (var rb in _breakMesh)
                 rb.AddExplosionForce(_explosionForce, transform.position, radius);
+
+            ReplicateSoundRpc();
         }
 
+        [Rpc(SendTo.Everyone)]
+        private void ReplicateSoundRpc()
+        {
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = _breakSound,
+                Position = transform.position,
+            });
+        }
+        
         private void SetBroken(bool broken)
         {
             if (_normalMesh != null) _normalMesh.SetActive(!broken);

@@ -45,6 +45,11 @@ namespace Gameplay.IA
         [Header("Stunning")]
         [SerializeField] private Material _stunningMaterial;
 
+        [Header("SFX")] 
+        [SerializeField, SoundName] private string _takeDamageSFX;
+        [SerializeField, SoundName] private string _dieSFX;
+        [SerializeField, SoundName] private string _attackSFX;
+
         private void Awake()
         {
             if(_meshRenderer)
@@ -114,6 +119,12 @@ namespace Gameplay.IA
         private void PerformAttacking()
         {
             _animator.SetTrigger("Attacking");
+            
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = _attackSFX,
+                Position = transform.position
+            });
         }
         
         private void UpdateStun(bool isStun)
@@ -126,6 +137,12 @@ namespace Gameplay.IA
         {
             _animator.SetTrigger("Dead");
             _meshRenderer.material = _deadMaterial;
+            
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = _dieSFX,
+                Position = transform.position
+            });
         }
         
         private void UpdateAggro(bool isAggro)
@@ -144,6 +161,12 @@ namespace Gameplay.IA
             {
                 _hitCoroutine = StartCoroutine(HitRoutine());
             }
+            
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = _takeDamageSFX,
+                Position = transform.position
+            });
         }
 
         private IEnumerator HitRoutine()

@@ -13,7 +13,7 @@ namespace Gameplay.Items
         
         [SerializeField] private float _minVelocityForDestroy = 1;
         [SerializeField] private float _force = 10;
-
+        
         private Rigidbody _rb;
         
         public void OnCollide(Collision collision, ItemPickup item)
