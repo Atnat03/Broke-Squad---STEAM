@@ -39,7 +39,7 @@ namespace Gameplay.LD
 					
 					if(player != null)
 					{
-						string playerName = player.PlayerName;
+						string playerName = EventInGame_Utils.GetPlayerNameWithColor(player.PlayerName, player.PlayerColorId);
 						message = $"{playerName} {_dataMessage.Message}";
 						break;
 					}
