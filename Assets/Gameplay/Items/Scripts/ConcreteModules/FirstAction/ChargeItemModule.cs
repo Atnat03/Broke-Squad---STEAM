@@ -21,15 +21,29 @@ namespace Gameplay.Items
 
             Transform cam = Context.Camera.transform;
 
-            if (!Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, _range)) return;
+            if (!Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, _range))
+            {
+                CheckCombo();
+                return;
+            }
 
             ItemPickup pickup = hit.collider.GetComponentInParent<ItemPickup>();
-            if (pickup == null) return;
+            
+            if (pickup == null)
+            {
+                CheckCombo();
+                return;
+            }
 
             Context.SendToServer(this, new OnModuleDoAction_EVENT
             {
                 Target = pickup.NetworkObject
             });
+        }
+
+        private void CheckCombo()
+        {
+            Context.Inventory.GetComponent<InventoryActionCombo>().DoActionInInventory();
         }
 
         public void StopFirstAction() { }

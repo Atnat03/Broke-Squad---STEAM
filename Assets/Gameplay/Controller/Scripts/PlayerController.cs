@@ -505,5 +505,30 @@ namespace Gameplay.Controller
             _netSitting.Value = false;
             seat.LeaveRpc();
         }
+        
+        
+        public void Push(Vector3 horizontalVelocity, float upVelocity = 0f, float decay = 12f)
+        {
+            if (IsOwner) ApplyPush(horizontalVelocity, upVelocity, decay);
+            else PushOwnerRpc(horizontalVelocity, upVelocity, decay);
+        }
+
+        [Rpc(SendTo.Owner)]
+        private void PushOwnerRpc(Vector3 horizontalVelocity, float upVelocity, float decay) => ApplyPush(horizontalVelocity, upVelocity, decay);
+
+        private void ApplyPush(Vector3 horizontalVelocity, float upVelocity, float decay)
+        {
+            if (_motor == null || IsDown) return;
+            if (IsSitting) StandUp();
+
+            _motor.PushDecay = decay;
+            _motor.ApplyPush(horizontalVelocity, upVelocity);
+
+            if (upVelocity > 0f)
+            {
+                _peakFallSpeed = 0f;
+                _groundedTime = 0f;
+            }
+        }
     }
 }
