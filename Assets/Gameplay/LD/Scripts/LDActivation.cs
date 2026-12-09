@@ -11,7 +11,8 @@ namespace Gameplay.LD
         public ulong InstigatorClientId;
         public ulong InstigatorObjectId;
         public Vector3 Position;
-        public FixedString32Bytes TriggerPlayerName;
+        public FixedString128Bytes TriggerPlayerName;
+        public int TriggerPlayerColorId;
 
         public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
         {
@@ -20,15 +21,17 @@ namespace Gameplay.LD
             serializer.SerializeValue(ref Position);
             serializer.SerializeValue(ref HasInstigator); 
             serializer.SerializeValue(ref TriggerPlayerName); 
+            serializer.SerializeValue(ref TriggerPlayerColorId); 
         }
 
-        public LDActivation(NetworkObject instigator, Vector3 position, string playerNameTrigger = null)
+        public LDActivation(NetworkObject instigator, Vector3 position, string playerNameTrigger = null, int playerColorId = -1)
         {
             HasInstigator = instigator != null;
             InstigatorClientId = instigator != null ? instigator.OwnerClientId : 0;
             InstigatorObjectId = instigator != null ? instigator.NetworkObjectId : 0;
             Position = position;
-            TriggerPlayerName = new FixedString32Bytes(playerNameTrigger);
+            TriggerPlayerName = new FixedString128Bytes(playerNameTrigger);
+            TriggerPlayerColorId = playerColorId;
         }
 
         public bool TryGetInstigator(out NetworkObject instigator)
