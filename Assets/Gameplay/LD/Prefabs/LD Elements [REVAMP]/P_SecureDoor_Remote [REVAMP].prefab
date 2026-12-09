@@ -3244,6 +3244,8 @@ MonoBehaviour:
   _flag: 8
   _triggerOpen: Open
   _triggerClose: Close
+  _soundTriggerOn: SFX_SO_LD/Open_H_Door
+  _soundTriggerOff: SFX_SO_LD/Close_H_Door
 --- !u!1 &9182138042933351170
 GameObject:
   m_ObjectHideFlags: 0
@@ -3291,7 +3293,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2582142689
+  GlobalObjectIdHash: 1748287969
   InScenePlacedSourceGlobalObjectIdHash: 1899807038
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -3345,3 +3347,11 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 4519623763363698827}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []

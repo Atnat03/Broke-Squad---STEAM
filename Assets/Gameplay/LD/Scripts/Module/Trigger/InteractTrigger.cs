@@ -48,6 +48,7 @@ namespace Gameplay.LD
                 State = false,
                 Inventory = null,
             });
+            Context.Element._isSaveForVision.Value = true;
         }
         
         private void OnDisable()
@@ -91,7 +92,7 @@ namespace Gameplay.LD
                 CancelIcon();
             }
 
-            if (!Context.Element._alreadySaving && !Context.Element._isSaveForVision.Value && data.State)
+            if (!Context.Element._alreadySaved && !Context.Element._isSaveForVision.Value && data.State)
             {
                 AskForSaveForVisionRpc();
             }

@@ -82,6 +82,8 @@ namespace Gameplay.IA
         private void TakingDamageRpc()
         {
             OnTakingDamage?.Invoke();
+            
+            
         }
 
         private void Death()
