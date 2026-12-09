@@ -35,7 +35,7 @@ namespace Gameplay.Items
         {
             if (!IsOwner)
                 return;
-
+            
             CheckComboServerRpc();
         }
 
@@ -79,10 +79,12 @@ namespace Gameplay.Items
             _playerInventory.OnCanComboUpdate?.Invoke(true, _currentAIV);
         }
 
-        private void DoActionInInventory()
+        public void DoActionInInventory()
         {
             if (!IsOwner)
                 return;
+            
+            ABPrint.Print("Do the action");
             
             DoActionServerRpc();
         }

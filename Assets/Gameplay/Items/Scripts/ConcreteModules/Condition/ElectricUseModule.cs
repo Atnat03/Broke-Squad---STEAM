@@ -52,7 +52,7 @@ namespace Gameplay.Items
                 {
                     ClientId = Context.Inventory.OwnerClientId,
                     KeyEvent = _keyEventUse,
-                    ValueB = true,
+                    ValueB = CheckCondition(),
                     ValueF = _currentPercentValue,
                     ValueI = 0,
                     ValueS = _sfxCharge
