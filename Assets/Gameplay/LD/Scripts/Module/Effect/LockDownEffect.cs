@@ -19,7 +19,7 @@ namespace Gameplay.LD
             if (LockDownManager.instance.IsLockDown) return;
             if (LockDownManager.instance == null) return;
             
-            string message = activation.TriggerPlayerName + _messageToDisplayWhenTrigger;
+            string message = EventInGame_Utils.GetPlayerNameWithColor(activation.TriggerPlayerName.Value, activation.TriggerPlayerColorId) + _messageToDisplayWhenTrigger;
             
             InvokeEvent(new OnLockDownStart_EVENT
             {

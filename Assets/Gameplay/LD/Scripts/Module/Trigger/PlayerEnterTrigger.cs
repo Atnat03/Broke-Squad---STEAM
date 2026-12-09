@@ -1,4 +1,5 @@
 ﻿using Gameplay.Controller;
+using Gameplay.Other;
 using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
@@ -21,7 +22,10 @@ namespace Gameplay.LD
             NetworkObject netObj = other.GetComponentInParent<NetworkObject>();
             
             if (netObj == null || !netObj.IsPlayerObject) return;
-            Raise(new LDActivation(netObj, netObj.transform.position, netObj.GetComponent<PlayerController>().PlayerName));
+            
+            PlayerController player = netObj.GetComponent<PlayerController>();
+            
+            Raise(new LDActivation(netObj, netObj.transform.position, player.PlayerName, player.PlayerColorId));
         }
     }
 }
