@@ -105,6 +105,7 @@ MonoBehaviour:
   _flag: 2
   _triggerOpen: ON
   _triggerClose: OFF
+  _soundTrigger: SFX_SO_LD/Lever
 --- !u!1 &2727110435836663665
 GameObject:
   m_ObjectHideFlags: 0
@@ -315,6 +316,7 @@ MonoBehaviour:
   _itemIconSpritePrefab: {fileID: 0}
   _itemIconPosition: {fileID: 0}
   _itemNeedData: {fileID: 0}
+  PlayerWhoTriggerId: 0
   references:
     version: 2
     RefIds:
@@ -367,8 +369,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 812823749
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 207783389
+  InScenePlacedSourceGlobalObjectIdHash: 922171864
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -405,6 +407,13 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 8029232615806049822}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  renderers: []
 --- !u!1 &5465240855175077296
 GameObject:
   m_ObjectHideFlags: 0
