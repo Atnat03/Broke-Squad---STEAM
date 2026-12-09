@@ -16,7 +16,8 @@ namespace Gameplay.LD
         [SerializeField] private string _triggerClose = "Close";
 
         [Header("SFX")]
-        [SerializeField, SoundName] private string _soundTrigger;
+        [SerializeField, SoundName] private string _soundTriggerOn;
+        [SerializeField, SoundName] private string _soundTriggerOff;
         
         private int _setHash;
         private int _clearedHash;
@@ -55,7 +56,7 @@ namespace Gameplay.LD
             
             InvokeEvent(new OnPlaySoundEvent
             {
-                SoundName = _soundTrigger,
+                SoundName = state ? _soundTriggerOn : _soundTriggerOff ?? _soundTriggerOn,
                 Position = transform.position
             });
         }
