@@ -18,8 +18,9 @@
             [SerializeField] private Camera _camera;
             [SerializeField] private LayerMask _interactableMask;
             [SerializeField] private LayerMask _obstacleMask;
-            
-            [Header("Interact Calculs")]
+
+            [Header("Interact Calculs")] 
+            [SerializeField] private bool _gizmoDebug = false;
             [SerializeField] private float _maxDistanceToInteract = 2f;
             [SerializeField] private Transform _centerBody;
             [SerializeField] private float _maxDistanceToKeepHolding = 2.5f;
@@ -157,26 +158,65 @@
                 return null;
             }
 
+            Vector3 origin;
+            Vector3 direction;
+            Vector3 center;
+            
             private float GetDistanceToInteract()
             {
-                Vector3 originBody = _centerBody.position;
-                Vector3 direction = _camera.transform.forward;
-                Vector3 originCamera = _camera.transform.position;
+                origin = _camera.transform.position;
+                direction = _camera.transform.forward.normalized;
+                center = _centerBody.position;
+
+                float radius = _maxDistanceToInteract;
+
+                Vector3 offset = origin - center;
+
+                float b = Vector3.Dot(direction, offset);
+                float c = offset.sqrMagnitude - radius * radius;
+
+                float delta = b * b - c;
+
+                if(_gizmoDebug)
+                    Debug.DrawRay(origin, direction * radius, Color.blue, 0.1f);
+
+                if (delta < 0)
+                {
+                    if(_gizmoDebug)
+                        Debug.DrawRay(origin, direction * radius, Color.red, 0.1f);
+                    return 0f;
+                }
+
+                float sqrtDelta = Mathf.Sqrt(delta);
+
+                float t1 = -b - sqrtDelta;
+                float t2 = -b + sqrtDelta;
+
+                float t = t1 >= 0f ? t1 : t2;
+
+                if (t < 0f)
+                    return 0f;
+
+                Vector3 intersection = origin + direction * t;
+
+                if(_gizmoDebug)
+                {
+                    Debug.DrawRay(origin, direction * t, Color.blue, 0.1f);
+                    Debug.DrawLine(center, intersection, Color.green, 0.1f);
+                }
                 
-                Vector3 crossVec1 = Vector3.Cross(originCamera,originBody);
-                Vector3 crossVec2 = Vector3.Cross(direction,originBody);
+                return t;
+            }
+
+            private void OnDrawGizmosSelected()
+            {
+                if (_centerBody == null)
+                    return;
+
+                if(!_gizmoDebug) return;
                 
-                float s = Vector3.Dot(crossVec1, crossVec2) / _maxDistanceToInteract;
-                
-                Vector3 intersection = originCamera + direction * s;
-                
-                Debug.DrawRay(originCamera, direction * _maxDistanceToInteract, Color.blue, 0.1f);
-                Debug.DrawLine(originCamera, originBody, Color.green, 0.1f);
-                Debug.DrawLine(originCamera, intersection, Color.yellow, 0.1f);
-                Debug.DrawLine(originBody, intersection, Color.red, 0.1f);
-                Debug.DrawRay(intersection, Vector3.up * 0.2f, Color.magenta, 0.1f);
-                
-                return intersection.magnitude;
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireSphere(_centerBody.position, _maxDistanceToInteract);
             }
 
             private void TryToInteractWithLeftCLick()
