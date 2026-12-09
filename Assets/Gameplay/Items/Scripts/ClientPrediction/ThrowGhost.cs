@@ -21,6 +21,12 @@
             private const float StillTime = 0.15f;
             private float _stillTimer;
             
+            private bool _frozen;
+            private Vector3 _hitPos;
+            private float _frozenAt;
+            private const float ArriveRadius = 0.6f;
+            private const float MaxFreeze = 0.7f;
+            
             const float HandoffDelay = 0.05f;
 
             private float _speedTimer;
@@ -220,9 +226,13 @@
 
                     _stillTimer = (ghostStill && realStill) ? _stillTimer + Time.deltaTime : 0f;
 
-                    if (_hit && Time.time - _hitTime > HandoffDelay)
+                    if (_hit)
                     {
-                        BeginBlend();
+                        if (!_frozen) Freeze();
+
+                        bool arrived = (_real.transform.position - _hitPos).sqrMagnitude < ArriveRadius * ArriveRadius;
+                        if (arrived || Time.time - _frozenAt > MaxFreeze)
+                            Destroy(gameObject); // OnDestroy -> RevealReal : le vrai item prend le relais
                         return;
                     }
                     
@@ -241,6 +251,16 @@
                     Destroy(gameObject);
             }
 
+            private void Freeze()
+            {
+                _frozen = true;
+                _frozenAt = Time.time;
+
+                _rb.interpolation = RigidbodyInterpolation.None;
+                _rb.linearVelocity = Vector3.zero;
+                _rb.angularVelocity = Vector3.zero;
+                _rb.isKinematic = true;
+            }
             
             private void BeginBlend()
             {
@@ -298,6 +318,7 @@
                 if (_hit || c.relativeVelocity.sqrMagnitude < 0.25f) return;
 
                 _hit = true;
+                _hitPos = transform.position;
                 _hitTime = Time.time;
                 _hitDynamic = c.rigidbody != null || c.collider.GetComponentInParent<NetworkObject>() != null;
 
