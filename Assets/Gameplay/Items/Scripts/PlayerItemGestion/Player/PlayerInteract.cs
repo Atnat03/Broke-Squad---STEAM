@@ -16,10 +16,15 @@
             
             [Header("World Settings")]
             [SerializeField] private Camera _camera;
-            [SerializeField] private float _maxDistanceToInteract = 2f;
-            [SerializeField] private float _maxDistanceToKeepHolding = 2.5f;
             [SerializeField] private LayerMask _interactableMask;
             [SerializeField] private LayerMask _obstacleMask;
+            
+            [Header("Interact Calculs")]
+            [SerializeField] private float _maxDistanceToInteract = 2f;
+            [SerializeField] private Transform _centerBody;
+            [SerializeField] private float _maxDistanceToKeepHolding = 2.5f;
+            private Vector3 _intersectionInteractPoint;
+            
             private IInteractable _currentHoverInteractable = null;
             private IHoldInteractable _heldInteractable;
             private Component _heldComponent;
@@ -139,9 +144,9 @@
             private IInteractable GetAimingInteractable()
             {
                 int rayMask = _interactableMask | _obstacleMask;
-
+                
                 if (Physics.Raycast(_camera.transform.position, _camera.transform.forward,
-                        out RaycastHit hit, _maxDistanceToInteract, rayMask, QueryTriggerInteraction.Collide))
+                        out RaycastHit hit, GetDistanceToInteract(), rayMask, QueryTriggerInteraction.Collide))
                 {
                     if (hit.collider.TryGetComponent(out IInteractable interact))
                     {
@@ -150,6 +155,28 @@
                 }
 
                 return null;
+            }
+
+            private float GetDistanceToInteract()
+            {
+                Vector3 originBody = _centerBody.position;
+                Vector3 direction = _camera.transform.forward;
+                Vector3 originCamera = _camera.transform.position;
+                
+                Vector3 crossVec1 = Vector3.Cross(originCamera,originBody);
+                Vector3 crossVec2 = Vector3.Cross(direction,originBody);
+                
+                float s = Vector3.Dot(crossVec1, crossVec2) / _maxDistanceToInteract;
+                
+                Vector3 intersection = originCamera + direction * s;
+                
+                Debug.DrawRay(originCamera, direction * _maxDistanceToInteract, Color.blue, 0.1f);
+                Debug.DrawLine(originCamera, originBody, Color.green, 0.1f);
+                Debug.DrawLine(originCamera, intersection, Color.yellow, 0.1f);
+                Debug.DrawLine(originBody, intersection, Color.red, 0.1f);
+                Debug.DrawRay(intersection, Vector3.up * 0.2f, Color.magenta, 0.1f);
+                
+                return intersection.magnitude;
             }
 
             private void TryToInteractWithLeftCLick()
