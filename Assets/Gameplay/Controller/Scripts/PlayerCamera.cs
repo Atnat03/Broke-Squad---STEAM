@@ -160,10 +160,6 @@ namespace Gameplay.Controller
         {
             
             if (CamIsLock) return;
-            if (shake == null) Debug.LogWarning("PlayerCamera: shake reference is NULL");
-            else if (shake.CurrentOffset != Vector3.zero) Debug.Log($"shake offset {shake.CurrentOffset}");
-            
-            Debug.Log(shake.CurrentOffset != Vector3.zero);
             float dt = Time.deltaTime;
 
             UpdateFov(dt);

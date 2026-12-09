@@ -201,6 +201,7 @@ namespace Gameplay.Items
             pickup.ThrownBy.Value = Context.Inventory.OwnerClientId;
             pickup.GetComponent<NetworkObject>().Spawn();
             pickup.Setup(item);
+            pickup._isSaveForVision.Value = true;
 
             Context.Inventory.ClearCurrentSlot();
             return pickup;
