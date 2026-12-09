@@ -1,4 +1,5 @@
 using System;
+using MyPrint;
 using UnityEngine;
 
 namespace Gameplay.Controller
@@ -82,6 +83,10 @@ namespace Gameplay.Controller
             };
         }
 
-        public void Release() => _released = true;
+        public void Release()
+        {
+            _released = true;
+            _t._occlusionPortal.open = false;
+        }
     }
 }
