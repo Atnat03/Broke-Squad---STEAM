@@ -246,10 +246,11 @@ namespace Gameplay.IA
 
         private void CreateDisplayMessageLD()
         {
-            string playerName = _aggroState.PlayerHealth != null
-                ? _aggroState.PlayerHealth.GetComponentInParent<PlayerController>().PlayerName
-                : "";
+            PlayerController player = _aggroState.PlayerHealth.GetComponentInParent<PlayerController>();
             
+            string playerName = _aggroState.PlayerHealth != null
+                ? EventInGame_Utils.GetPlayerNameWithColor(player.PlayerName, player.PlayerColorId)
+                : "";
             
             string message = playerName + " " + _messageWhenDetectedPlayer;
             
