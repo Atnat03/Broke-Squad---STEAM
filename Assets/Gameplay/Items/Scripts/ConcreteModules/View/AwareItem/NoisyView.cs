@@ -1,4 +1,5 @@
 ﻿using Bus;
+using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -16,8 +17,9 @@ namespace Gameplay.Items
         private void UpdateSound(OnModuleDoAction_EVENT data)
         {
             if (data.KeyEvent != _eventKey) return;
+            if (data.InstanceId != GetInstance().InstanceId) return;
             if (data.HostId != GetHostId()) return;
-
+            
             if (data.ValueB)
             {
                 if (!_source.isPlaying)

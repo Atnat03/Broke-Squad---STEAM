@@ -19,6 +19,7 @@ namespace Gameplay.Items
         [SerializeReference] public List<IFirstAction> FirstActionList;
         [SerializeReference] public List<ISecondAction> SecondActionList;
         [SerializeReference] public List<IPassif> PassifList;
+        [SerializeField] public Color32 VisionColor = Color.red;
         
         public void SetID(int id) => ID = id;
     }

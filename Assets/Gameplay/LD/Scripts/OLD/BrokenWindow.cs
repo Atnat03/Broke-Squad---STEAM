@@ -51,7 +51,7 @@ namespace Assets.Gameplay.LD.Scripts
             
             _brokenEvent?.Invoke();
             
-            InvokeEvent(new PlaySoundEvent
+            InvokeEvent(new OnPlaySoundEvent
             {
                 SoundName = _breakSound,
                 Position = transform.position,

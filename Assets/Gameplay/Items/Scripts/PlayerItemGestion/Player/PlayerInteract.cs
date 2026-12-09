@@ -16,16 +16,24 @@
             
             [Header("World Settings")]
             [SerializeField] private Camera _camera;
-            [SerializeField] private float _maxDistanceToInteract = 2f;
-            [SerializeField] private float _maxDistanceToKeepHolding = 2.5f;
             [SerializeField] private LayerMask _interactableMask;
             [SerializeField] private LayerMask _obstacleMask;
+
+            [Header("Interact Calculs")] 
+            [SerializeField] private bool _gizmoDebug = false;
+            [SerializeField] private float _maxDistanceToInteract = 2f;
+            [SerializeField] private Transform _centerBody;
+            [SerializeField] private float _maxDistanceToKeepHolding = 2.5f;
+            private Vector3 _intersectionInteractPoint;
+            
             private IInteractable _currentHoverInteractable = null;
             private IHoldInteractable _heldInteractable;
             private Component _heldComponent;
 
             public Action<bool, Tooltip> OnTooltipChange;
             private string _lastHeldTooltip;
+
+            public Action<IHoldInteractable> OnInteractOnObject;
             
             #region Network Start
             
@@ -36,6 +44,7 @@
                     _playerInput.OnInteractInput += TryToInteract;
                     _playerInput.OnInteractInputCanceled += ReleaseHold;
                     _playerInput.OnStartLeftInput += TryToInteractWithLeftCLick;
+                    _playerInput.OnEndLeftInput += TryToStopInteractWithLeftCLick;
                 }
             }
             
@@ -46,6 +55,7 @@
                     _playerInput.OnInteractInput -= TryToInteract;
                     _playerInput.OnInteractInputCanceled -= ReleaseHold;
                     _playerInput.OnStartLeftInput -= TryToInteractWithLeftCLick;
+                    _playerInput.OnEndLeftInput -= TryToStopInteractWithLeftCLick;
                     ReleaseHold();
                 }
             }
@@ -135,9 +145,9 @@
             private IInteractable GetAimingInteractable()
             {
                 int rayMask = _interactableMask | _obstacleMask;
-
+                
                 if (Physics.Raycast(_camera.transform.position, _camera.transform.forward,
-                        out RaycastHit hit, _maxDistanceToInteract, rayMask, QueryTriggerInteraction.Collide))
+                        out RaycastHit hit, GetDistanceToInteract(), rayMask, QueryTriggerInteraction.Collide))
                 {
                     if (hit.collider.TryGetComponent(out IInteractable interact))
                     {
@@ -148,10 +158,75 @@
                 return null;
             }
 
+            Vector3 origin;
+            Vector3 direction;
+            Vector3 center;
+            
+            private float GetDistanceToInteract()
+            {
+                origin = _camera.transform.position;
+                direction = _camera.transform.forward.normalized;
+                center = _centerBody.position;
+
+                float radius = _maxDistanceToInteract;
+
+                Vector3 offset = origin - center;
+
+                float b = Vector3.Dot(direction, offset);
+                float c = offset.sqrMagnitude - radius * radius;
+
+                float delta = b * b - c;
+
+                if(_gizmoDebug)
+                    Debug.DrawRay(origin, direction * radius, Color.blue, 0.1f);
+
+                if (delta < 0)
+                {
+                    if(_gizmoDebug)
+                        Debug.DrawRay(origin, direction * radius, Color.red, 0.1f);
+                    return 0f;
+                }
+
+                float sqrtDelta = Mathf.Sqrt(delta);
+
+                float t1 = -b - sqrtDelta;
+                float t2 = -b + sqrtDelta;
+
+                float t = t1 >= 0f ? t1 : t2;
+
+                if (t < 0f)
+                    return 0f;
+
+                Vector3 intersection = origin + direction * t;
+
+                if(_gizmoDebug)
+                {
+                    Debug.DrawRay(origin, direction * t, Color.blue, 0.1f);
+                    Debug.DrawLine(center, intersection, Color.green, 0.1f);
+                }
+                
+                return t;
+            }
+
+            private void OnDrawGizmosSelected()
+            {
+                if (_centerBody == null)
+                    return;
+
+                if(!_gizmoDebug) return;
+                
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireSphere(_centerBody.position, _maxDistanceToInteract);
+            }
+
             private void TryToInteractWithLeftCLick()
             {
                 if (_playerInventory.GetCurrentItemInHand() == null || _playerInventory.GetCurrentItemInHand().FirstActionList.Count == 0) TryToInteract();
-                
+            }
+            
+            private void TryToStopInteractWithLeftCLick()
+            {
+                if (_playerInventory.GetCurrentItemInHand() == null || _playerInventory.GetCurrentItemInHand().FirstActionList.Count == 0) ReleaseHold();
             }
             
             // When press E => check if they're an IInteractable in front of us then Interact with it is there is
@@ -172,6 +247,8 @@
                     _heldInteractable = hold;
                     _heldComponent = hold as Component;
                     hold.HoldStart(OwnerClientId);
+                    
+                    OnInteractOnObject?.Invoke(hold);
                 }
                 else
                 {

@@ -2,6 +2,7 @@
 using Bus;
 using Gameplay.Controller;
 using MyPrint;
+using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -82,7 +83,7 @@ namespace Gameplay.Items
         {
             if (!IsOwner)
                 return;
-
+            
             DoActionServerRpc();
         }
 
@@ -109,7 +110,19 @@ namespace Gameplay.Items
             ItemInstance itemA = _playerInventory.ItemsInInventory[0];
             ItemInstance itemB = _playerInventory.ItemsInInventory[1];
 
+            ReplicateSoundRpc(action.SfxDoAction);
+            
             action.DoTheAction(itemA, itemB);
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void ReplicateSoundRpc(FixedString32Bytes soundName)
+        {
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = soundName.Value,
+                Position = transform.position,
+            });
         }
     }
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fba00ee032b4e01b43c9681c20ffab8, type: 3}
   m_Name: SO_IT_Jackhammer
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Items.SO_Item
-  ID: 19
+  ID: 1
   ItemName: Jackhammer
   VisualPrefabLocal: {fileID: 4020002191422514929, guid: 6f505122f9b844847aec3cf00b59a11f, type: 3}
   VisualPrefabRemote: {fileID: 4020002191422514929, guid: 0c8a53b4a0cc4fd46b4c4a64f220bd6a, type: 3}
@@ -57,8 +57,7 @@ MonoBehaviour:
         _minTorqueForce: {x: 0, y: 0, z: 0}
         _maxTorqueForce: {x: 5, y: 0, z: 0}
         _spawnDistance: {x: 0.2, y: 0, z: 0.7}
-        _stringName: Joueur/Throw Item
-        _volume: 0.5
+        _stringName: SFX_SO_Joueur/Throw Item
     - rid: 7202345609054912642
       type: {class: DamageWithVelocityModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
@@ -72,7 +71,7 @@ MonoBehaviour:
         _condition:
           rid: 7202345609054912653
         _force: 100
-        _stringName: 
+        _stringName: SFX_SO_Items/Break Wall
         _volume: 0.5
     - rid: 7202345609054912653
       type: {class: ElectricUseModule, ns: Gameplay.Items, asm: Assembly-CSharp}
@@ -80,6 +79,7 @@ MonoBehaviour:
         _startPercentValue: 0
         _electricNeededToUse: 50
         _keyEventCantUse: NO_ELECTRICITY_EVENT
+        _sfxCharge: SFX_SO_Items/Use Battery
     - rid: 7693030253545914594
       type: {class: ChargeItemModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
@@ -88,4 +88,3 @@ MonoBehaviour:
         PercentGain: 10
         _range: 2
         _stringName: 
-        _volume: 0.5

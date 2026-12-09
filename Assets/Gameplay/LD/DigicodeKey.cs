@@ -14,7 +14,7 @@ namespace Gameplay.LD
 		[SerializeField, Range(0, 9)] private int _digit;
 		[SerializeField] private Outline _outline;
 		[SerializeField] TooltipConfig _tooltipConfig;
-
+		
 		public Outline outline => _outline;
 
 		private void Awake()

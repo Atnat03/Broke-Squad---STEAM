@@ -15,12 +15,6 @@ namespace Gameplay.Items
         [SerializeField] private Vector2Int _canOpenIndexRange = new Vector2Int(0, 2);
         [SerializeField] private bool _canOpenAllDoors = false;
         
-        [Header("SFX")] 
-        [SerializeField, SoundName] private string _stringNameGoodKey;
-        [SerializeField, SoundName] private string _stringNameWringKey;
-        [SerializeField, Range(0, 1)] private float _volume = 0.5f;
-
-        
         public ICondition Condition => ConditionParent;
         
         public void StartFirstAction()
@@ -45,7 +39,7 @@ namespace Gameplay.Items
         {
             
         }
-
+        
         public void ServerExecute(OnModuleDoAction_EVENT data)
         {
             Vector3 origin = data.Position;
