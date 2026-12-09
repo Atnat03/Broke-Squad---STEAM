@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Events;
+using Random = UnityEngine.Random;
 
 namespace Gameplay.LD
 {
@@ -11,6 +12,10 @@ namespace Gameplay.LD
         [SerializeField] private LDFlag _flag = LDFlag.Active;
         [SerializeField] private UnityEvent _onSet;
         [SerializeField] private UnityEvent _onCleared;
+        
+        [Header("Sfx")]
+        [SerializeField, SoundName] private string _setSfx;
+        [SerializeField, SoundName] private string _clearedSfx;
 
         private bool _state;
 
@@ -31,8 +36,25 @@ namespace Gameplay.LD
 
         private void Apply(bool state)
         {
-            if (state) _onSet.Invoke();
-            else _onCleared.Invoke();
+            string sfxName;
+            
+            if (state)
+            {
+                _onSet.Invoke();
+                
+                sfxName = _setSfx;
+            }
+            else
+            {
+                _onCleared.Invoke();
+                sfxName = _clearedSfx;
+            }
+            
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = sfxName,
+                Position = transform.position,
+            });
         }
     }
 }

@@ -14,6 +14,9 @@ namespace Gameplay.LD
     {
         public const int ClearKey = 10;
         public const int ConfirmKey = 11;
+        
+        public bool IsPasswordCorrect => _displayState.Value == DigicodeDisplayState.Success;
+        public bool IsPasswordWrong => _displayState.Value == DigicodeDisplayState.Wrong;
 
         [Header("Code : ")]
         [SerializeField] private string _code = "1234";
@@ -27,6 +30,12 @@ namespace Gameplay.LD
 		[SerializeField] Color _normalColor = Color.white;
 		[SerializeField] Color _wrongColor = Color.red;
 		[SerializeField] Color _successColor = Color.green;
+		
+		[Header("SFX")]
+		[SerializeField, SoundName] private string _soundKey; 
+		[SerializeField, SoundName] private string _soundKeyReset; 
+		[SerializeField, SoundName] private string _soundKeySuccess;
+		[SerializeField, SoundName] private string _soundKeyWrong; 
 
 		private readonly NetworkVariable<FixedString32Bytes> _buffer = new(default);
 		private readonly NetworkVariable<DigicodeDisplayState> _displayState = new(DigicodeDisplayState.Normal);
@@ -52,6 +61,7 @@ namespace Gameplay.LD
 
 			if(key == ClearKey)
 			{
+				PlaySFXRpc(_soundKeyReset);
 				_buffer.Value = default;
 				return;
 			}
@@ -64,8 +74,9 @@ namespace Gameplay.LD
 
 			if (key < 0 || key > 9) return;
 			if (_buffer.Value.Length >= _code.Length) return;
-			_buffer.Value = new FixedString32Bytes(_buffer.Value.ToString() + key);
 
+			PlaySFXRpc(_soundKey);
+			_buffer.Value = new FixedString32Bytes(_buffer.Value.ToString() + key);
 		}
 
 		private void Confirm(NetworkObject player)
@@ -74,6 +85,7 @@ namespace Gameplay.LD
 
 			if (_buffer.Value.ToString() == _code)
 			{
+				PlaySFXRpc(_soundKeySuccess);
 				_displayState.Value = DigicodeDisplayState.Success;
 				Raise(new LDActivation(player, player.transform.position));
 			}
@@ -86,6 +98,8 @@ namespace Gameplay.LD
 
 		private IEnumerator ResetAfterWrong()
 		{
+			PlaySFXRpc(_soundKeyWrong);
+			
 			yield return new WaitForSeconds(_wrongCooldown);
 			_buffer.Value = default;
 			_displayState.Value = DigicodeDisplayState.Normal;
@@ -113,6 +127,16 @@ namespace Gameplay.LD
 				DigicodeDisplayState.Success => _successColor,
 				_ => _normalColor
 			};
+		}
+
+		[Rpc(SendTo.Everyone)]
+		private void PlaySFXRpc(FixedString32Bytes sound)
+		{
+			InvokeEvent(new OnPlaySoundEvent
+			{
+				SoundName = sound.Value,
+				Position = transform.position,
+			});
 		}
 
 		private void OnDisplayStateChanged(DigicodeDisplayState previousValue, DigicodeDisplayState newValue) => RefreshDisplay();

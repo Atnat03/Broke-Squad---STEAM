@@ -15,6 +15,9 @@ namespace Gameplay.LD
         [Tooltip("Trigger lancé quand le flag est retiré (ex. Close).")]
         [SerializeField] private string _triggerClose = "Close";
 
+        [Header("SFX")]
+        [SerializeField, SoundName] private string _soundTrigger;
+        
         private int _setHash;
         private int _clearedHash;
         private bool _state;
@@ -49,6 +52,12 @@ namespace Gameplay.LD
         {
             _animator.ResetTrigger(state ? _clearedHash : _setHash);
             _animator.SetTrigger(state ? _setHash : _clearedHash);
+            
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = _soundTrigger,
+                Position = transform.position
+            });
         }
 
         public override void Activate(LDActivation activation)
