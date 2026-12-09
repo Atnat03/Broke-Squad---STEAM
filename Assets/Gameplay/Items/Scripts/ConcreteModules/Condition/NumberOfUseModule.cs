@@ -72,7 +72,7 @@ namespace Gameplay.Items
                 {
                     ClientId = Context.Inventory.OwnerClientId,
                     KeyEvent = _keyEvent,
-                    ValueB = true,
+                    ValueB = _currentUse > 0,
                     ValueS = _currentUse + "/" + _numberOfUse,
                 });
             }

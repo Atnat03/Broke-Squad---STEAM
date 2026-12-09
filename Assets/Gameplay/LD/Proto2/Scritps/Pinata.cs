@@ -91,6 +91,7 @@ namespace Gameplay.LD.Proto2
             {
                 NetworkObject n = Instantiate(_itemPickupDrop, transform.position, Quaternion.identity).NetworkObject;
                 n?.Spawn();
+                if (n) n.GetComponent<ItemPickup>().RB.isKinematic = false;
 
                 DropEventClientRpc();
                 
@@ -100,8 +101,6 @@ namespace Gameplay.LD.Proto2
             }
             
             ApplyHitEventClientRpc();
-            
-            
         }
 
         [Rpc(SendTo.Everyone)]
