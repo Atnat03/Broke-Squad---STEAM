@@ -14,6 +14,11 @@ namespace Gameplay.LD
         
         public override void Activate(LDActivation activation)
         {
+            if(!Context.IsServer) return;
+            
+            if (LockDownManager.instance.IsLockDown) return;
+            if (LockDownManager.instance == null) return;
+            
             string message = activation.TriggerPlayerName + _messageToDisplayWhenTrigger;
             
             InvokeEvent(new OnLockDownStart_EVENT

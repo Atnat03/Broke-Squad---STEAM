@@ -17,6 +17,7 @@ namespace Gameplay.Items
         [SerializeField] private float _damage = 10f;
         [SerializeField] private float _attackCooldown = 1f;
         [SerializeField] private float _offsetTimerTrigger = 0.5f;
+        [SerializeField] private float _attackRange = 2;
 
         private bool _isAttacking = false;
         private Coroutine _attackCoroutine;
@@ -36,14 +37,14 @@ namespace Gameplay.Items
             
             Transform cam = Context.Camera.transform;
 
-            if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, 2f, ~LayerMask.NameToLayer("Ignore Raycast"), QueryTriggerInteraction.Ignore))
+            if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, _attackRange, ~LayerMask.NameToLayer("Ignore Raycast"), QueryTriggerInteraction.Ignore))
             {
-                if (hit.transform.TryGetComponent(out NetworkObject n))
+                if (hit.transform.TryGetComponent(out NetworkBehaviour n))
                 {
                     Context.SendToServer(this, new OnModuleDoAction_EVENT
                     {
                         ClientId = Context.Inventory.OwnerClientId,
-                        Target = n
+                        Target = n.NetworkObject
                     });
                     
                     ConsumeCondition(new OnModuleDoAction_EVENT());
@@ -64,7 +65,12 @@ namespace Gameplay.Items
         {
             NetworkObject n = data.GetTarget();
 
-            IDamageable d = n.GetComponentInChildren<IDamageable>();
+            IDamageable d = n.GetComponent<IDamageable>();
+            
+            if (d == null)
+            {
+                d = n.GetComponentInChildren<IDamageable>();
+            }
 
             if(d != null && _offsetTriggerCoroutine == null)
             {
