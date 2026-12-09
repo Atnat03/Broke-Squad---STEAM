@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Gameplay.Controller;
 using Gameplay.Items;
+using Gameplay.Other;
 using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
@@ -69,7 +70,10 @@ namespace Gameplay.LD
         {
             if (!Context.IsServer) return;
             if (Vector3.Distance(player.transform.position, transform.position) > _range) return;;
-            Raise(new LDActivation(player, player.transform.position, player.GetComponent<PlayerController>().PlayerName));
+
+            PlayerController playerController = player.GetComponent<PlayerController>();
+            
+            Raise(new LDActivation(player, player.transform.position, playerController.PlayerName, playerController.PlayerColorId));
         }
         
         #region Tooltip

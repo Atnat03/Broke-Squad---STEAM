@@ -491,6 +491,7 @@ namespace Gameplay.Items
             pickup.transform.position = groundPoint + Vector3.up * (offset + 0.01f);
 
             pickup.Setup(item);
+            pickup._isSaveForVision.Value = true;
             pickup.GetComponent<NetworkObject>().Spawn();
 
             InvokeEvent(new OnPlaySoundEvent
