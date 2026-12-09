@@ -33,6 +33,67 @@ Transform:
   - {fileID: 6138026476778118927}
   m_Father: {fileID: 3290992419564511231}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1348936901557349837
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1625537563524181719}
+  - component: {fileID: 7140419445782120333}
+  m_Layer: 0
+  m_Name: Portal Open (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1625537563524181719
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348936901557349837}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2655611484028990278}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7140419445782120333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348936901557349837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4addf8841abe13649b0b67a15b1c1db9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.UnityEventEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _runsOn: 1
+  _OnActrivate:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3263248186727240495}
+        m_TargetAssemblyTypeName: UnityEngine.OcclusionPortal, UnityEngine
+        m_MethodName: set_open
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &1449813309347251641
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,6 +335,7 @@ GameObject:
   - component: {fileID: 8957535203910734297}
   - component: {fileID: 457113427023477320}
   - component: {fileID: 8030613614386861478}
+  - component: {fileID: 3263248186727240495}
   m_Layer: 0
   m_Name: Slab
   m_TagString: Untagged
@@ -374,6 +436,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!41 &3263248186727240495
+OcclusionPortal:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124809145436747871}
+  m_Open: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1, z: 1}
 --- !u!1 &2539596614177583597
 GameObject:
   m_ObjectHideFlags: 0
@@ -421,7 +493,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1899807038
+  GlobalObjectIdHash: 4162788243
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -467,14 +539,28 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 1326698260916330183}
-  _alreadySaved: 1
+  - Trigger: {fileID: 6819864927859230716}
+    AdditionnalTriggers: []
+    Action: 0
+    Delay: 1
+    CancelsPendingDelays: 0
+    Conditions: []
+    Effects:
+    - {fileID: 6642848118553124811}
+  - Trigger: {fileID: 6766947790562316239}
+    AdditionnalTriggers: []
+    Action: 0
+    Delay: 1
+    CancelsPendingDelays: 0
+    Conditions: []
+    Effects:
+    - {fileID: 7140419445782120333}
+  _alreadySaving: 0
   _isSaveForVision:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 1
-  _visionColor: {r: 1, g: 0, b: 0, a: 1}
-  renderers: []
+    m_InternalValue: 0
 --- !u!1 &2620227666721052685
 GameObject:
   m_ObjectHideFlags: 0
@@ -1751,6 +1837,8 @@ Transform:
   - {fileID: 397835304535308498}
   - {fileID: 7604454028889642572}
   - {fileID: 211537849233531991}
+  - {fileID: 1625537563524181719}
+  - {fileID: 5263149829055684257}
   m_Father: {fileID: 7822348330583278779}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6002663099230689166
@@ -1892,8 +1980,6 @@ MonoBehaviour:
   _flag: 8
   _triggerOpen: Open
   _triggerClose: Close
-  _soundTriggerOn: SFX_SO_LD/Open_H_Door
-  _soundTriggerOff: SFX_SO_LD/Close_H_Door
 --- !u!1 &6688137957369844741
 GameObject:
   m_ObjectHideFlags: 0
@@ -2485,6 +2571,67 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &7768128390211398437
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5263149829055684257}
+  - component: {fileID: 6642848118553124811}
+  m_Layer: 0
+  m_Name: Portal Close (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5263149829055684257
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7768128390211398437}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2655611484028990278}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6642848118553124811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7768128390211398437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4addf8841abe13649b0b67a15b1c1db9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.UnityEventEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _runsOn: 1
+  _OnActrivate:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3263248186727240495}
+        m_TargetAssemblyTypeName: UnityEngine.OcclusionPortal, UnityEngine
+        m_MethodName: set_open
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7892874599005759658
 GameObject:
   m_ObjectHideFlags: 0
