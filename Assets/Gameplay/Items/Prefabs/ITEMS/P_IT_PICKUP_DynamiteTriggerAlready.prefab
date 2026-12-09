@@ -163,6 +163,7 @@ MonoBehaviour:
   _maxTick: 0.1
   _renderer: {fileID: 5069714418528382522}
   _pshitMaterial: {fileID: 2100000, guid: 2638f0eba705d8f4f9e7281e6a914fe9, type: 2}
+  _triggerSfx: 
 --- !u!1 &7422390800285323809
 GameObject:
   m_ObjectHideFlags: 0
@@ -395,14 +396,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3184044124
+  GlobalObjectIdHash: 1380105732
   InScenePlacedSourceGlobalObjectIdHash: 3184044124
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 0
+  m_InScenePlaced: 1
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -497,7 +498,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Items.ItemPickup
   ShowTopMostFoldoutHeaderGroup: 1
   _itemData: {fileID: 11400000, guid: ce439086b64d1ee46bf3785a371800d9, type: 2}
-  _rackRatio: 0.5
+  _isKinematicStart: 1
 --- !u!114 &4583733129793152933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -518,7 +519,5 @@ MonoBehaviour:
   _explosionBreakForce: 0
   _shakeDuration: 0.25
   _shakeMagnitude: 0.5
-  _suspiciousSoundSettings: {fileID: 0}
-  _sfxTrigger: 
-  _sfxExplosion: Items/Dynamite
-  _volume: 0.5
+  _suspiciousSoundSettings: {fileID: 11400000, guid: 8029d65674b61e844acad36af99f168f, type: 2}
+  _sfx: SFX_SO_Items/DynamiteExplosion

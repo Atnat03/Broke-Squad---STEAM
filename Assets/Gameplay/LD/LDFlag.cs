@@ -14,6 +14,7 @@ namespace Gameplay.LD
         Active = 1 << 3,
         Locked = 1 << 4,
         OpenFront = 1 << 5,
-        OpenBack = 1 << 6
-    }
+        OpenBack = 1 << 6,
+        Busy = 1 << 7,
+	}
 }

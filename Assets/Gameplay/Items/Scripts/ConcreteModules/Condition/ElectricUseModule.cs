@@ -16,6 +16,9 @@ namespace Gameplay.Items
         [SerializeField] private float _startPercentValue = 100;
         [SerializeField, Tooltip("En %")] private float _electricNeededToUse = 10;
         [SerializeField] private string _keyEventCantUse = "CANT_USE_ELECTRIC";
+
+        [Header("SFX")] 
+        [SerializeField, SoundName] private string _sfxCharge;
         
         private float _maxPercentValue = 100;
         private float _currentPercentValue;
@@ -51,7 +54,8 @@ namespace Gameplay.Items
                     KeyEvent = _keyEventUse,
                     ValueB = true,
                     ValueF = _currentPercentValue,
-                    ValueI = 0
+                    ValueI = 0,
+                    ValueS = _sfxCharge
                 });
             }
             

@@ -55,6 +55,9 @@ public class ActionInInventory_SO_CustomInspector : Editor
         EditorGUILayout.PropertyField(serializedObject.FindProperty("Tooltip"));
         EditorGUILayout.PropertyField(serializedObject.FindProperty("Icon"));
         
+        //Sfx
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("SfxDoAction"));
+        
         serializedObject.ApplyModifiedProperties();
     }
 

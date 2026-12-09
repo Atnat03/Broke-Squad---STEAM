@@ -63,8 +63,6 @@ namespace SFX_Manage
                 return;
             }
             
-            ABPrint.Print("PLay sound");
-
             AudioSource src = pool[nextSource];
             nextSource = (nextSource + 1) % poolSize;
 

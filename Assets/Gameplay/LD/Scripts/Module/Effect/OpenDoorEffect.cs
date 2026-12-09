@@ -15,6 +15,11 @@ namespace Gameplay.LD
         [SerializeField] private FaceAxis _faceAxis = FaceAxis.Right;
         [SerializeField] private bool _invertSide;
         [SerializeField] private OcclusionPortal _occlusionPortal;
+        Coroutine _occlusionCullingRoutine;
+        
+        [Header("SFX")] 
+        [SerializeField, SoundName] private string _openSFX;
+        [SerializeField, SoundName] private string _closeSFX;
 
         private Transform Ref => Context.Element.transform;
 
@@ -29,7 +34,6 @@ namespace Gameplay.LD
         
         public override void Activate(LDActivation activation)
         {
-            Debug.Log($"[LD] Porte activation");
             switch (_mode)
             {
                 case DoorMode.Toggle:
@@ -55,13 +59,14 @@ namespace Gameplay.LD
             Context.SetFlag(LDFlag.OpenFront, false);
             Context.SetFlag(LDFlag.OpenBack, false);
 
+            ReplicateCloseSoundRpc();
             DisableOcclusionPortalRpc();
         }
 
         private void Open(LDActivation activation)
         {
             int side = GetSide(activation);
-            Debug.Log($"[LD] Porte : côté {side}");
+
             if(side > 0)
             {
                 Context.SetFlag(LDFlag.OpenFront, true);
@@ -73,6 +78,7 @@ namespace Gameplay.LD
                 Context.SetFlag(LDFlag.OpenFront, false);
             }
 
+            ReplicateOpenSoundRpc();
             ActivateOcclusionPortalRpc();
         }
 
@@ -90,6 +96,9 @@ namespace Gameplay.LD
         [Rpc(SendTo.Everyone)]
         private void ActivateOcclusionPortalRpc()
         {
+            if(_occlusionCullingRoutine != null)
+                StopCoroutine(_occlusionCullingRoutine);
+            
             if (_occlusionPortal != null)
                 _occlusionPortal.open = true;
         }
@@ -99,15 +108,23 @@ namespace Gameplay.LD
         {
             if (_occlusionPortal != null)
             {
-                StartCoroutine(BufferOcclusionCulling());
+                if(_occlusionCullingRoutine != null)
+                    StopCoroutine(_occlusionCullingRoutine);
+                
+                _occlusionCullingRoutine = StartCoroutine(BufferOcclusionCulling());
             }
         }
 
         private IEnumerator BufferOcclusionCulling()
         {
-            yield return new WaitForSeconds(0.3f);
+            yield return new WaitForSeconds(0.5f);
             
             _occlusionPortal.open = false;
+
+            _occlusionCullingRoutine = null;
         }
+        
+        [Rpc(SendTo.Everyone)]private void ReplicateOpenSoundRpc() => InvokeEvent(new OnPlaySoundEvent{SoundName = _openSFX, Position = transform.position});
+        [Rpc(SendTo.Everyone)]private void ReplicateCloseSoundRpc() => InvokeEvent(new OnPlaySoundEvent{SoundName = _closeSFX, Position = transform.position});
     }
 }
