@@ -86,6 +86,7 @@ MonoBehaviour:
   _itemIconSpritePrefab: {fileID: 0}
   _itemIconPosition: {fileID: 0}
   _itemNeedData: {fileID: 0}
+  PlayerWhoTriggerId: 0
   references:
     version: 2
     RefIds:
@@ -294,6 +295,7 @@ MonoBehaviour:
           m_StringArgument: Press
           m_BoolArgument: 0
         m_CallState: 2
+  _sfxActivate: SFX_SO_LD/Button
 --- !u!1 &5690212808525396570
 GameObject:
   m_ObjectHideFlags: 0
@@ -669,8 +671,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1534745715
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 206246988
+  InScenePlacedSourceGlobalObjectIdHash: 1308334366
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -709,6 +711,13 @@ MonoBehaviour:
     Effects:
     - {fileID: 850753121497822409}
     - {fileID: 4952406900101576536}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  renderers: []
 --- !u!1 &7668312051181608963
 GameObject:
   m_ObjectHideFlags: 0
@@ -899,3 +908,5 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 

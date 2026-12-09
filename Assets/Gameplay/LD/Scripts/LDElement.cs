@@ -20,6 +20,9 @@ namespace Gameplay.LD
         [HideInInspector] public bool _alreadySaved = true;
         [HideInInspector] public  NetworkVariable<bool> _isSaveForVision = new NetworkVariable<bool>(true);
 
+        private static readonly int VisionColorId = Shader.PropertyToID("_VisionColor");
+        private MaterialPropertyBlock _visionBlock;
+        [SerializeField] private Color _visionColor = Color.red;
         public Renderer[] renderers;
         public event Action<LDFlag> FlagsChanged;
 
@@ -152,20 +155,18 @@ namespace Gameplay.LD
         {
             if (!newValue) return;
 
-            if (renderers == null || renderers.Length == 0)
+            var targets = (renderers == null || renderers.Length == 0) ? GetComponentsInChildren<Renderer>() : renderers;
+
+            _visionBlock ??= new MaterialPropertyBlock();
+            int layer = LayerMask.NameToLayer("SaveForVision");
+
+            foreach (var r in targets)
             {
-                var renderersFound = GetComponentsInChildren<Renderer>();
-                foreach (var r in renderersFound)
-                {
-                    r.transform.gameObject.layer = LayerMask.NameToLayer("SaveForVision");
-                }
-            }
-            else
-            {
-                foreach (var r in renderers)
-                {
-                    r.transform.gameObject.layer = LayerMask.NameToLayer("SaveForVision");
-                }
+                r.gameObject.layer = layer;
+
+                r.GetPropertyBlock(_visionBlock);
+                _visionBlock.SetColor(VisionColorId, _visionColor);
+                r.SetPropertyBlock(_visionBlock);
             }
 
             if (VisionLdElements.Add(this)) VisionLdElementAdded?.Invoke(this);
