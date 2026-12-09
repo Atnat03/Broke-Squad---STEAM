@@ -21,6 +21,7 @@ namespace Gameplay.Items
         private SerializedProperty _firstActions;
         private SerializedProperty _secondActions;
         private SerializedProperty _passif;
+        private SerializedProperty _visionColor;
         
         private readonly Color _itemColor = new Color(0.1f, 0.3f, 0.2f); 
         private readonly Color _visualColor = new Color(0.3f, 0.25f, 0.15f); 
@@ -40,6 +41,7 @@ namespace Gameplay.Items
             _offset = serializedObject.FindProperty(nameof(SO_Item.OffsetInHand));
             _tooltip = serializedObject.FindProperty(nameof(SO_Item.TooltipInHand));
             _weight = serializedObject.FindProperty(nameof(SO_Item.Weight));
+            _visionColor = serializedObject.FindProperty(nameof(SO_Item.VisionColor));
             _offsetRotDrop = serializedObject.FindProperty(nameof(SO_Item.OffsetRotationDrop));
             _firstActions = serializedObject.FindProperty(nameof(SO_Item.FirstActionList));
             _secondActions = serializedObject.FindProperty(nameof(SO_Item.SecondActionList));
@@ -61,6 +63,7 @@ namespace Gameplay.Items
             EditorGUILayout.PropertyField(_icon);
             EditorGUILayout.PropertyField(_tooltip);
             EditorGUILayout.PropertyField(_weight);
+            EditorGUILayout.PropertyField(_visionColor);
             EndSection();
             
             //Visuels
