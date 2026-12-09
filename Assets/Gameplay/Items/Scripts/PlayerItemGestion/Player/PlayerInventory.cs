@@ -213,7 +213,7 @@ namespace Gameplay.Items
         }
         
         public ItemInstance GetCurrentItemInHand() => _slots[_selectedSlot.Value];
-        public ItemInstance GetLocalInstance() => _currentItem.Instance;
+        public ItemInstance GetLocalInstance() => _currentItem != null ? _currentItem.Instance : null;
         
         private void OnSelectedSlotChanged(int previousValue, int newValue)
         {
@@ -253,12 +253,6 @@ namespace Gameplay.Items
             if (OwnerClientId != data.ClientId) return;
 
             PickUpRpc(data.ItemPickUpRef, transform.forward * 0.5f + Vector3.up * 0.25f);
-
-            if (IsServer) return;
-            
-            if (!data.ItemPickUpRef.TryGet(out NetworkObject netObj)) return;
-            
-            Destroy(netObj.gameObject);
         }
 
         public void TryAddItem(ItemInstance instance)
@@ -466,11 +460,6 @@ namespace Gameplay.Items
                 DropItemRpc(_dropPos, _dropRot);
             
             if(IsServer) return;
-            
-            ThrowGhost.Create(GetLocalInstance().Data.PickupPrefab, _dropPos,
-                _dropRot,
-                Vector3.zero, Vector3.zero,
-                null);
         }
         
         [Rpc(SendTo.Server)]

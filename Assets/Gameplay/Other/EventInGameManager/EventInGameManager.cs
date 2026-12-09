@@ -23,8 +23,6 @@ namespace Gameplay.Other
 
         private void AddEventInList(OnAdd_EventInGame_EVENT data)
         {
-            ABPrint.Print(GameManager.instance.GameTime.ToString("F1"), ABColor.Pink);
-            
             EventInGame eventInGame = new EventInGame
             {
                 Time = GameManager.instance.GameTime,
