@@ -8,22 +8,21 @@ using Random = UnityEngine.Random;
 public class CameraShake : NetworkBusListener
 {
     private Coroutine _currentShake;
-    private Vector3 _initialLocalPos;
+    public Vector3 CurrentOffset { get; private set; }
+
     
     public void Awake()
     {
-        _initialLocalPos = transform.localPosition;
-
         ListenToEvent<OnCameraShakeEvent>(Shake);
     }
 
     void Shake(OnCameraShakeEvent data)
     {
-        if (data.PlayerClientId != OwnerClientId) return;
+        if (data.PlayerClientId != OwnerClientId && !data.Everyone) return;
         
         if (_currentShake != null)
             StopCoroutine(_currentShake);
-
+        
         _currentShake = StartCoroutine(Shaking(data.Duration, data.Magnitude));
     }
 
@@ -32,16 +31,15 @@ public class CameraShake : NetworkBusListener
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            float x = Random.Range(-1f, 1f) * magnitude;
-            float y = Random.Range(-1f, 1f) * magnitude;
+            float falloff = 1f - (elapsed / duration);
+            float m = magnitude * falloff;
 
-            transform.localPosition = _initialLocalPos + new Vector3(x, y, 0f);
-
+            CurrentOffset = new Vector3(Random.Range(-1f, 1f) * m, Random.Range(-1f, 1f) * m, 0f);
             elapsed += Time.deltaTime;
             yield return null;
         }
 
-        transform.localPosition = _initialLocalPos;
+        CurrentOffset = Vector3.zero;
         _currentShake = null;
     }
 }
@@ -51,4 +49,5 @@ public struct OnCameraShakeEvent
     public ulong PlayerClientId;
     public float Duration;
     public float Magnitude;
+    public bool Everyone;
 }

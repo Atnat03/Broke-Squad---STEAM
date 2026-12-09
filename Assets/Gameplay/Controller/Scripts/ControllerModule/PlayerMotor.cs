@@ -14,6 +14,8 @@ namespace Gameplay.Controller
 
         private float _jumpBufferTimer;
         private float _coyoteTimer;
+        private Vector3 _externalVelocity;
+
 
         public float TargetSpeed { get; set; }
         public bool JumpAllowed { get; set; }
@@ -25,7 +27,9 @@ namespace Gameplay.Controller
         public Vector3 PlatformVelocity { get; set; }
         private Vector2 MoveInput => CanMove ? (ForcedMove ?? _input.Move) : Vector2.zero;
         public Vector3 HorizontalVelocity => new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z);
-
+        public float PushDecay { get; set; } = 12f;
+        
+        
         public float ForwardDot
         {
             get
@@ -77,6 +81,7 @@ namespace Gameplay.Controller
         {
             _rb.linearVelocity = Vector3.zero;
             _jumpBufferTimer = 0f;
+            _externalVelocity = Vector3.zero;
         }
 
         public void FixedTick(float dt)
@@ -110,7 +115,10 @@ namespace Gameplay.Controller
 
             float accel = grounded ? (input.sqrMagnitude > 0.01f ? _profile.groundAcceleration : _profile.groundDeceleration) : _profile.airAcceleration;
             
-            Vector3 v = _rb.linearVelocity - PlatformVelocity;
+            Vector3 oldPush = _externalVelocity;
+            _externalVelocity = Vector3.MoveTowards(_externalVelocity, Vector3.zero, PushDecay * dt);
+
+            Vector3 v = _rb.linearVelocity - PlatformVelocity - oldPush;
 
             if (grounded)
             {
@@ -124,8 +132,7 @@ namespace Gameplay.Controller
                 Vector3 current = Vector3.ProjectOnPlane(v, normal);
 
                 Vector3 relativeVelocity = Vector3.MoveTowards(current, slopeDir * speed, accel * dt);
-
-                _rb.linearVelocity = relativeVelocity + PlatformVelocity;
+                _rb.linearVelocity = relativeVelocity + PlatformVelocity + _externalVelocity;
             }
             else
             {
@@ -134,8 +141,7 @@ namespace Gameplay.Controller
                 Vector3 h = Vector3.MoveTowards(new Vector3(v.x, 0f, v.z), target, accel * dt);
 
                 Vector3 relativeVelocity = new Vector3(h.x, v.y, h.z);
-
-                _rb.linearVelocity = relativeVelocity + PlatformVelocity;
+                _rb.linearVelocity = relativeVelocity + PlatformVelocity + _externalVelocity;
             }
         }
 
@@ -197,5 +203,19 @@ namespace Gameplay.Controller
             _ground.ForceAirborne();
         }
         
+        public void ApplyPush(Vector3 horizontalVelocity, float upVelocity = 0f)
+        {
+            horizontalVelocity.y = 0f;
+            _externalVelocity = horizontalVelocity;   
+
+            if (upVelocity > 0f)
+            {
+                Vector3 v = _rb.linearVelocity;
+                _rb.linearVelocity = new Vector3(v.x, Mathf.Max(v.y, upVelocity), v.z);
+                _jumpBufferTimer = 0f;
+                _coyoteTimer = 0f;
+                _ground.ForceAirborne();
+            }
+        }
     }
 }

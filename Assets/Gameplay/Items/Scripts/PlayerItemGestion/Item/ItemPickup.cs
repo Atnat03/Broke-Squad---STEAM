@@ -45,7 +45,7 @@ namespace Gameplay.Items
         
         //Saving for vision
         private bool _alreadySaving = false;
-        private readonly NetworkVariable<bool> _isSaveForVision = new();
+        public readonly NetworkVariable<bool> _isSaveForVision = new();
         public bool IsSaveForVision => _isSaveForVision.Value;
         
         //Hover
@@ -54,6 +54,7 @@ namespace Gameplay.Items
         //Properties
         public Outline outline => _outline;
         public ItemInstance Instance => _instance ??= new ItemInstance(_itemData);
+        public Rigidbody RB => _rb;
 
         //Actions
         public Action OnCollide;
@@ -117,7 +118,7 @@ namespace Gameplay.Items
             }
         }
 
-        private void ChangeLayerForModel(bool previousValue, bool newValue)
+        public void ChangeLayerForModel(bool previousValue, bool newValue)
         {
             if (!newValue) return;
 

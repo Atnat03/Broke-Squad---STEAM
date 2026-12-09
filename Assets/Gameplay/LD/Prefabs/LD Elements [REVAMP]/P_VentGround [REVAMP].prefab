@@ -76,6 +76,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &145113800711230017
 GameObject:
   m_ObjectHideFlags: 0
@@ -872,6 +874,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 100
+  _sfxGoodKey: 
+  _sfxWrongKey: 
 --- !u!1 &2754663472357942870
 GameObject:
   m_ObjectHideFlags: 0
@@ -1025,6 +1029,7 @@ Transform:
   - {fileID: 1900850242953268649}
   - {fileID: 5171945651616835138}
   - {fileID: 3776246976243914235}
+  - {fileID: 917616216104722388}
   m_Father: {fileID: 8429255549236518647}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2787537134656430160
@@ -1114,6 +1119,7 @@ MonoBehaviour:
   _itemIconSpritePrefab: {fileID: 0}
   _itemIconPosition: {fileID: 0}
   _itemNeedData: {fileID: 0}
+  PlayerWhoTriggerId: 0
   references:
     version: 2
     RefIds:
@@ -1411,6 +1417,56 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
+--- !u!1 &4420925652129191316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 917616216104722388}
+  - component: {fileID: 6231188996957052942}
+  m_Layer: 0
+  m_Name: Feed Message (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &917616216104722388
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4420925652129191316}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5523069670890895436}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6231188996957052942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4420925652129191316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efcd190eb349d18bbe8e81bb069e96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.TriggerEventInGameEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _dataMessage:
+    Type: 1
+    Message: opened a
+    InteractTrigger: {fileID: 0}
+    MessageWithoutInteract: vent.
 --- !u!1 &4708871686584842066
 GameObject:
   m_ObjectHideFlags: 0
@@ -1464,6 +1520,7 @@ MonoBehaviour:
   - {fileID: 4370561601408424349}
   _explosionForce: 10
   _brokenFlag: 4
+  _breakSound: 
 --- !u!1 &5228597164308375579
 GameObject:
   m_ObjectHideFlags: 0
@@ -1560,6 +1617,8 @@ MonoBehaviour:
   _flag: 2
   _triggerOpen: Open
   _triggerClose: Close
+  _soundTriggerOn: 
+  _soundTriggerOff: 
 --- !u!1 &5392066301124364402
 GameObject:
   m_ObjectHideFlags: 0
@@ -2346,6 +2405,7 @@ MonoBehaviour:
     - {fileID: 2243266548392902587}
     - {fileID: 843269312923940706}
     - {fileID: 1789527512029195173}
+    - {fileID: 6231188996957052942}
   - Trigger: {fileID: 2115445178684045881}
     AdditionnalTriggers: []
     Action: 0
@@ -2354,6 +2414,14 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 1189248517514797986}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
 --- !u!1 &8968128312664407416
 GameObject:
   m_ObjectHideFlags: 0

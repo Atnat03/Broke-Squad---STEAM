@@ -103,7 +103,8 @@
 
             private void BuildEventMessage(NetworkObject source)
             {
-                string ownerName = transform.root.GetComponent<PlayerController>().PlayerName;
+                PlayerController owner = transform.root.GetComponent<PlayerController>();
+                string ownerName = EventInGame_Utils.GetPlayerNameWithColor(owner.PlayerName, owner.PlayerColorId);
                 string message = $"{ownerName} was killed";
 
                 if (source)
@@ -114,8 +115,8 @@
                     }
                     else if (source.TryGetComponent(out ItemPickup itemPickup))
                     {
-                        string sourceName = NetworkManager.ConnectedClients[itemPickup.ThrownBy.Value].PlayerObject
-                            .GetComponent<PlayerController>().PlayerName;
+                        PlayerController sourcePlayer = NetworkManager.ConnectedClients[itemPickup.ThrownBy.Value].PlayerObject.GetComponent<PlayerController>();
+                        string sourceName = EventInGame_Utils.GetPlayerNameWithColor(sourcePlayer.PlayerName, sourcePlayer.PlayerColorId);
                         message = $"{sourceName} killed {ownerName}";
                     }
                     else if (source.TryGetComponent(out GuardBrain guard))

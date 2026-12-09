@@ -54,7 +54,7 @@ namespace Gameplay.Items
                     
                     if(player != null)
                     {
-                        message = $"{player.PlayerName} {_message}";
+                        message = $"{EventInGame_Utils.GetPlayerNameWithColor(player.PlayerName, player.PlayerColorId)} {_message}";
                         break;
                     }         
                     

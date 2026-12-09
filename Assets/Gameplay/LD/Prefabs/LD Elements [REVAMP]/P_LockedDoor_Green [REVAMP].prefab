@@ -117,13 +117,24 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _range: 4
   _tooltipConfig:
-    DefaultText: Ouvrir (cle ID 1) / Fermer
+    DefaultTooltip:
+      Message: 
+      Icon: {fileID: 0}
     IsItem: 0
-    TooltipInHand: 
+    TooltipInHand:
+      Message: 
+      Icon: {fileID: 0}
     _requiresItemModule: 0
-    _tooltipWithItem: 
+    _tooltipWithItem:
+      Message: 
+      Icon: {fileID: 0}
     _requiredModule:
       rid: -2
+  _timeNeedToTriggerIcon: 2
+  _itemIconSpritePrefab: {fileID: 0}
+  _itemIconPosition: {fileID: 0}
+  _itemNeedData: {fileID: 0}
+  PlayerWhoTriggerId: 0
   references:
     version: 2
     RefIds:
@@ -204,6 +215,56 @@ MonoBehaviour:
   _flag: 16
   _value: 0
   _toggle: 0
+--- !u!1 &1472844818925349758
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5912881068309470755}
+  - component: {fileID: 7715674664393480509}
+  m_Layer: 0
+  m_Name: Feed Message (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5912881068309470755
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1472844818925349758}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9092998392311956696}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7715674664393480509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1472844818925349758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efcd190eb349d18bbe8e81bb069e96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.TriggerEventInGameEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _dataMessage:
+    Type: 1
+    Message: opened the green
+    InteractTrigger: {fileID: 0}
+    MessageWithoutInteract: door.
 --- !u!1 &1517043698859416843
 GameObject:
   m_ObjectHideFlags: 0
@@ -300,6 +361,8 @@ MonoBehaviour:
   _flag: 64
   _triggerOpen: OpenOtherSide
   _triggerClose: CloseOtherSide
+  _soundTriggerOn: 
+  _soundTriggerOff: 
 --- !u!1 &3107823125553393794
 GameObject:
   m_ObjectHideFlags: 0
@@ -343,6 +406,7 @@ Transform:
   - {fileID: 9038265879240606457}
   - {fileID: 7309030401776231665}
   - {fileID: 4528190668917173304}
+  - {fileID: 5912881068309470755}
   m_Father: {fileID: 3620724071649110749}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3412677455580290384
@@ -675,6 +739,8 @@ MonoBehaviour:
   _flag: 32
   _triggerOpen: Open
   _triggerClose: Close
+  _soundTriggerOn: 
+  _soundTriggerOff: 
 --- !u!1 &5745310472032329899
 GameObject:
   m_ObjectHideFlags: 0
@@ -723,6 +789,9 @@ MonoBehaviour:
   _mode: 1
   _faceAxis: 0
   _invertSide: 1
+  _occlusionPortal: {fileID: 0}
+  _openSFX: 
+  _closeSFX: 
 --- !u!1 &6647366012281119247
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,6 +838,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 2
+  _sfxGoodKey: 
+  _sfxWrongKey: 
 --- !u!1 &7122174234389969852
 GameObject:
   m_ObjectHideFlags: 0
@@ -1040,6 +1111,7 @@ MonoBehaviour:
     - {fileID: 3788903602596923649}
     - {fileID: 9196020902688931364}
     - {fileID: 5970563992613304493}
+    - {fileID: 7715674664393480509}
   - Trigger: {fileID: 9094981312146697938}
     AdditionnalTriggers: []
     Action: 0
@@ -1048,6 +1120,14 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 6893190929296307820}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
 --- !u!1 &8686595410717962398
 GameObject:
   m_ObjectHideFlags: 0
@@ -1191,3 +1271,6 @@ MonoBehaviour:
   _mode: 2
   _faceAxis: 0
   _invertSide: 1
+  _occlusionPortal: {fileID: 0}
+  _openSFX: 
+  _closeSFX: 

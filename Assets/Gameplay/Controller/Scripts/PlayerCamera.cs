@@ -16,6 +16,7 @@ namespace Gameplay.Controller
         [SerializeField] private PlayerInput playerInput;
         [SerializeField] private PlayerController player;
         [SerializeField] private Transform eyeTarget;
+        [SerializeField] private CameraShake shake;
 
         [Header("Look")]
         [SerializeField] private float sensX = 0.1f;
@@ -157,8 +158,8 @@ namespace Gameplay.Controller
 
         private void LateUpdate()
         {
-            if (CamIsLock) return;
             
+            if (CamIsLock) return;
             float dt = Time.deltaTime;
 
             UpdateFov(dt);
@@ -170,13 +171,11 @@ namespace Gameplay.Controller
             Vector3 leanOffset = UpdateLean(dt, yawOnly, out float leanRoll);
 
             Quaternion look = Quaternion.Euler(_xRotation, _yRotation, 0f);
-            transform.rotation = look * Quaternion.Euler(0f, 0f, bobRoll + leanRoll);
-
-            transform.position = _smoothPos + yawOnly * (bobOffset + leanOffset);
+            Vector3 shakeOffset = shake != null ? look * shake.CurrentOffset : Vector3.zero;
             
             var pose = new CameraPose
             {
-                position = _smoothPos + yawOnly * (bobOffset + leanOffset),
+                position = _smoothPos + yawOnly * (bobOffset + leanOffset) + shakeOffset,
                 rotation = look * Quaternion.Euler(0f, 0f, bobRoll + leanRoll),
                 fov = _cam.fieldOfView
             };
@@ -190,6 +189,7 @@ namespace Gameplay.Controller
 
             transform.SetPositionAndRotation(pose.position, pose.rotation);
             _cam.fieldOfView = pose.fov;
+            
             float w = OverrideWeight;
             if (!Mathf.Approximately(w, _lastWeight))
             {

@@ -509,6 +509,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &410324355421624256
 GameObject:
   m_ObjectHideFlags: 0
@@ -2229,6 +2231,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &1115159254964038323
 GameObject:
   m_ObjectHideFlags: 0
@@ -4052,6 +4056,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &2146918999393973996
 GameObject:
   m_ObjectHideFlags: 0
@@ -5949,6 +5955,112 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 5739048297997277657}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
+--- !u!1 &3317151665520954756
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5048252613451580379}
+  - component: {fileID: 4055232162775231051}
+  m_Layer: 0
+  m_Name: Feed Message (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5048252613451580379
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3317151665520954756}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9168772470940014643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4055232162775231051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3317151665520954756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efcd190eb349d18bbe8e81bb069e96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.TriggerEventInGameEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _dataMessage:
+    Type: 0
+    Message: opened the scanner
+    InteractTrigger: {fileID: 0}
+    MessageWithoutInteract: door.
+--- !u!1 &3365306316427100309
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4603440898967909918}
+  - component: {fileID: 3944088201834240440}
+  m_Layer: 0
+  m_Name: Set Announced (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4603440898967909918
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3365306316427100309}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9168772470940014643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3944088201834240440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3365306316427100309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ad9a77a260ef144591dcb6ab2028c7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.SetFlagEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _flag: 4
+  _value: 1
+  _toggle: 0
 --- !u!1 &3370879669956220332
 GameObject:
   m_ObjectHideFlags: 0
@@ -6903,6 +7015,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &3862875142223289968
 GameObject:
   m_ObjectHideFlags: 0
@@ -7548,6 +7662,55 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
+--- !u!1 &4141777726927765144
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4838265036346193036}
+  - component: {fileID: 8785334600672720222}
+  m_Layer: 0
+  m_Name: Not Announced (Condition)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4838265036346193036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4141777726927765144}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9168772470940014643}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8785334600672720222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4141777726927765144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5062fb8914806084f9d1030010a1ef1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.FlagCondition
+  ShowTopMostFoldoutHeaderGroup: 1
+  _flag: 4
+  _required: 0
 --- !u!1 &4155862414810336101
 GameObject:
   m_ObjectHideFlags: 0
@@ -8577,6 +8740,14 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 4483780438663660284}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
 --- !u!1 &4670417850683214617
 GameObject:
   m_ObjectHideFlags: 0
@@ -10317,6 +10488,14 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 7250423178144273182}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
 --- !u!1 &5557401133783020056
 GameObject:
   m_ObjectHideFlags: 0
@@ -15019,6 +15198,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &8162314600849254138
 GameObject:
   m_ObjectHideFlags: 0
@@ -15276,6 +15457,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &8231558084857788694
 GameObject:
   m_ObjectHideFlags: 0
@@ -15766,6 +15949,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &8587923845286876514
 GameObject:
   m_ObjectHideFlags: 0
@@ -17193,6 +17378,14 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 3054414933124408771}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
 --- !u!1 &9019609923853783519
 GameObject:
   m_ObjectHideFlags: 0
@@ -17407,6 +17600,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &9115631376036797388
 GameObject:
   m_ObjectHideFlags: 0
@@ -18261,6 +18456,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3116184259238594946}
     m_Modifications:
+    - target: {fileID: 197110694945699665, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      propertyPath: _bindings.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 197110694945699665, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      propertyPath: _bindings.Array.data[4].Delay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 197110694945699665, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      propertyPath: _bindings.Array.data[4].Trigger
+      value: 
+      objectReference: {fileID: 436183140393329850}
+    - target: {fileID: 197110694945699665, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      propertyPath: _bindings.Array.data[4].Effects.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 197110694945699665, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      propertyPath: _bindings.Array.data[4].Conditions.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 197110694945699665, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      propertyPath: '_bindings.Array.data[4].Effects.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4055232162775231051}
+    - target: {fileID: 197110694945699665, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      propertyPath: '_bindings.Array.data[4].Effects.Array.data[1]'
+      value: 
+      objectReference: {fileID: 3944088201834240440}
+    - target: {fileID: 197110694945699665, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      propertyPath: '_bindings.Array.data[4].Conditions.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8785334600672720222}
     - target: {fileID: 2539596614177583597, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
       propertyPath: m_Name
       value: 'P_SecureDoor [REVAMP]'
@@ -18367,8 +18594,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2655611484028990278, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1394246288893828318}
+    - targetCorrespondingSourceObject: {fileID: 2655611484028990278, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4838265036346193036}
+    - targetCorrespondingSourceObject: {fileID: 2655611484028990278, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5048252613451580379}
+    - targetCorrespondingSourceObject: {fileID: 2655611484028990278, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4603440898967909918}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+--- !u!114 &436183140393329850 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6766947790562316239, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}
+  m_PrefabInstance: {fileID: 6621599222300699509}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 710f8bc154f72af45a0720ce18b0c2e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.RequirementsTrigger
 --- !u!4 &3993062518212079566 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7822348330583278779, guid: 2e052ba18cc8cc94b8fc1691d22f5040, type: 3}

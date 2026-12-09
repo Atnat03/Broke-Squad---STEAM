@@ -351,6 +351,8 @@ MonoBehaviour:
   _flag: 2
   _triggerOpen: Open
   _triggerClose: Close
+  _soundTriggerOn: 
+  _soundTriggerOff: 
 --- !u!1 &681291124045300276
 GameObject:
   m_ObjectHideFlags: 0
@@ -1358,6 +1360,7 @@ MonoBehaviour:
   _itemIconSpritePrefab: {fileID: 0}
   _itemIconPosition: {fileID: 0}
   _itemNeedData: {fileID: 0}
+  PlayerWhoTriggerId: 0
   references:
     version: 2
     RefIds:
@@ -1623,6 +1626,7 @@ MonoBehaviour:
   - {fileID: 8638704520654398756}
   _explosionForce: 100
   _brokenFlag: 1
+  _breakSound: 
 --- !u!1 &2050297916517511085
 GameObject:
   m_ObjectHideFlags: 0
@@ -3198,6 +3202,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 100
+  _sfxGoodKey: 
+  _sfxWrongKey: 
 --- !u!1 &4095028138731478144
 GameObject:
   m_ObjectHideFlags: 0
@@ -3330,6 +3336,7 @@ MonoBehaviour:
     - {fileID: 8446952814882329255}
     - {fileID: 937184783836677571}
     - {fileID: 4802966204121040550}
+    - {fileID: 3702067709173687864}
   - Trigger: {fileID: 8317803512168610628}
     AdditionnalTriggers: []
     Action: 0
@@ -3338,6 +3345,14 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 4538779075893488454}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
 --- !u!1 &4132802484646100654
 GameObject:
   m_ObjectHideFlags: 0
@@ -3694,6 +3709,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 200
+  _sfxGoodKey: 
+  _sfxWrongKey: 
 --- !u!1 &4574476526919318407
 GameObject:
   m_ObjectHideFlags: 0
@@ -4645,6 +4662,7 @@ Transform:
   - {fileID: 3046419190714734176}
   - {fileID: 3164767643482031756}
   - {fileID: 6193864126855073862}
+  - {fileID: 2865295839643412657}
   m_Father: {fileID: 4118580856375862718}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6033477271573134361
@@ -5212,6 +5230,56 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6800129516347002828
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2865295839643412657}
+  - component: {fileID: 3702067709173687864}
+  m_Layer: 0
+  m_Name: Feed Message (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2865295839643412657
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6800129516347002828}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4190372858673908587}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3702067709173687864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6800129516347002828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efcd190eb349d18bbe8e81bb069e96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.TriggerEventInGameEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _dataMessage:
+    Type: 1
+    Message: opened a
+    InteractTrigger: {fileID: 0}
+    MessageWithoutInteract: vent.
 --- !u!1 &6806510023228971658
 GameObject:
   m_ObjectHideFlags: 0
@@ -5418,6 +5486,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &7394215005171334836
 GameObject:
   m_ObjectHideFlags: 0
@@ -6564,6 +6634,7 @@ MonoBehaviour:
   - {fileID: 7831833844865647912}
   _explosionForce: 10
   _brokenFlag: 4
+  _breakSound: 
 --- !u!1 &8897377219207668812
 GameObject:
   m_ObjectHideFlags: 0
