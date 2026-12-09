@@ -490,6 +490,56 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
+--- !u!1 &2028051544213159802
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7977871307763901478}
+  - component: {fileID: 2858910980803274179}
+  m_Layer: 0
+  m_Name: Feed Message (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7977871307763901478
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028051544213159802}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2180370044125039179}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2858910980803274179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2028051544213159802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efcd190eb349d18bbe8e81bb069e96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.TriggerEventInGameEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _dataMessage:
+    Type: 0
+    Message: broke a
+    InteractTrigger: {fileID: 0}
+    MessageWithoutInteract: wall.
 --- !u!1 &2061951723626512198
 GameObject:
   m_ObjectHideFlags: 0
@@ -1044,6 +1094,7 @@ MonoBehaviour:
   - {fileID: 4261188851618623637}
   _explosionForce: 60
   _brokenFlag: 4
+  _breakSound: 
 --- !u!1 &3099706996232844557
 GameObject:
   m_ObjectHideFlags: 0
@@ -1494,6 +1545,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &5335289980299764435
 GameObject:
   m_ObjectHideFlags: 0
@@ -1582,6 +1635,15 @@ MonoBehaviour:
     Effects:
     - {fileID: 1226351573097715200}
     - {fileID: 8652982083738924955}
+    - {fileID: 2858910980803274179}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
 --- !u!1 &5340598909500143740
 GameObject:
   m_ObjectHideFlags: 0
@@ -2368,6 +2430,7 @@ Transform:
   - {fileID: 1335836752233252661}
   - {fileID: 8778946651419085561}
   - {fileID: 2500813479816948680}
+  - {fileID: 7977871307763901478}
   m_Father: {fileID: 8505185056734609677}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6899804166601303716

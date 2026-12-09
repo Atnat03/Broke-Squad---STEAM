@@ -17,7 +17,7 @@ MonoBehaviour:
   VisualPrefabLocal: {fileID: 628428202281086328, guid: 4990d2461f6fa8541b0c45483508a015, type: 3}
   VisualPrefabRemote: {fileID: 7618669316053491626, guid: 28f07da3d5f54c04289d2171cdc0f0d3, type: 3}
   PickupPrefab: {fileID: 2446559898954795019, guid: 2ef2d7ba1f2deaa48ac02ca6865933e7, type: 3}
-  Icon: {fileID: 21300000, guid: b8e8359487ff79f43999f71bbf972039, type: 3}
+  Icon: {fileID: 21300000, guid: 7a0f4f7ff66fabc46b5bdbbdd3c368fa, type: 3}
   OffsetInHand: {x: 0, y: 0, z: 0}
   TooltipInHand:
     DefaultTooltip:
@@ -41,6 +41,9 @@ MonoBehaviour:
   PassifList:
   - rid: 7202345609054912642
   - rid: 7202345609054912662
+  VisionColor:
+    serializedVersion: 2
+    rgba: 4278190335
   references:
     version: 2
     RefIds:
@@ -58,7 +61,6 @@ MonoBehaviour:
         _maxTorqueForce: {x: 5, y: 0, z: 0}
         _spawnDistance: {x: 0.2, y: 0, z: 0.7}
         _stringName: Joueur/Throw Item
-        _volume: 0.5
     - rid: 7202345609054912642
       type: {class: DamageWithVelocityModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
@@ -68,5 +70,4 @@ MonoBehaviour:
         _destroyOnApplyDamage: 0
     - rid: 7202345609054912662
       type: {class: GoalModule, ns: Gameplay.Items, asm: Assembly-CSharp}
-      data:
-        _message: ' grab the GOAL !!'
+      data: 
