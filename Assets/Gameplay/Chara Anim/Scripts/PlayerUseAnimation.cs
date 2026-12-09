@@ -22,6 +22,7 @@ namespace Gameplay.Animation
 		public void BeginUse(float duration, HandSide handSide)
 		{
 			if (_routine != null) return;
+			Debug.Log("[Anim] Begin use pass");
 
 			_routine = StartCoroutine(UseAnimation(duration, handSide));
 		}

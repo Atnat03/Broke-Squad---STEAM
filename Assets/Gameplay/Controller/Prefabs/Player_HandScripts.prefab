@@ -842,9 +842,9 @@ RectTransform:
   m_Father: {fileID: 2603084985244388581}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -17, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &2544105862835606518
 CanvasRenderer:
@@ -1238,6 +1238,8 @@ GameObject:
   - component: {fileID: 819537467383390801}
   - component: {fileID: 527484849360358482}
   - component: {fileID: 1907177617203136016}
+  - component: {fileID: 3211191028046721891}
+  - component: {fileID: 1571909765799413426}
   m_Layer: 7
   m_Name: Player_HandScripts
   m_TagString: Untagged
@@ -1282,7 +1284,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4260416688
+  GlobalObjectIdHash: 4215630114
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1525,6 +1527,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlatformDeltaApplier
   ShowTopMostFoldoutHeaderGroup: 1
   _remoteSmoothing: 15
+--- !u!114 &3211191028046721891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2574743083563287450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 592636a674498cc49a91f8375133a9e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Animation.PlayerHands
+  _rightHand: {fileID: 4565491653187327372}
+  _leftHand: {fileID: 3450634169985979258}
+--- !u!114 &1571909765799413426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2574743083563287450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95544f6e09b000498fa5f2534719cae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Animation.PlayerUseAnimation
+  _hands: {fileID: 3211191028046721891}
+  _controller: {fileID: 7696705341883764508}
+  _animator: {fileID: 4300667047736175999}
+  _usingParam: Using
 --- !u!1 &2718509364261996666
 GameObject:
   m_ObjectHideFlags: 0
@@ -1559,9 +1591,9 @@ RectTransform:
   - {fileID: 8279211800752341376}
   m_Father: {fileID: 6467869501595219954}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 80, y: -15}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4868202012651383011
@@ -5084,9 +5116,9 @@ RectTransform:
   - {fileID: 5979303269941054344}
   m_Father: {fileID: 6467869501595219954}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 80, y: -55}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1879764837948915902
@@ -5416,9 +5448,9 @@ RectTransform:
   - {fileID: 3504777738541856210}
   m_Father: {fileID: 6467869501595219954}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 80, y: -95}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6615081298600924421
@@ -12834,6 +12866,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5495899079945676935, guid: c35743872fe6d1d43a7c06481d0e4c9d, type: 3}
   m_PrefabInstance: {fileID: 8029052421853018607}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3450634169985979258 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4652202873740798613, guid: c35743872fe6d1d43a7c06481d0e4c9d, type: 3}
+  m_PrefabInstance: {fileID: 8029052421853018607}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3960863552246823318 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6456821324835668089, guid: c35743872fe6d1d43a7c06481d0e4c9d, type: 3}
@@ -12842,6 +12879,11 @@ Transform:
 --- !u!4 &4430854115991884012 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5913616588188150019, guid: c35743872fe6d1d43a7c06481d0e4c9d, type: 3}
+  m_PrefabInstance: {fileID: 8029052421853018607}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4565491653187327372 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5780104982572575843, guid: c35743872fe6d1d43a7c06481d0e4c9d, type: 3}
   m_PrefabInstance: {fileID: 8029052421853018607}
   m_PrefabAsset: {fileID: 0}
 --- !u!137 &4627666648977006951 stripped

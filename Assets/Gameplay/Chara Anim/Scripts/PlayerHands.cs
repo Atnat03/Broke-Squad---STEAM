@@ -17,6 +17,7 @@ namespace Gameplay.Animation
 
         public void Hide(HandSide side)
         {
+            Debug.Log("[Anim] Hide " + side);
 	        if (side == HandSide.Right || side == HandSide.Both) _rightHides++;
 	        if (side == HandSide.Left || side == HandSide.Both) _leftHides++;
 	        Apply();
@@ -24,6 +25,8 @@ namespace Gameplay.Animation
 
         public void Show(HandSide side)
         {
+            Debug.Log("[Anim] Show " + side);
+
 	        if (side == HandSide.Right || side == HandSide.Both) _rightHides = Mathf.Max(0, _rightHides - 1);
 	        if (side == HandSide.Left || side == HandSide.Both) _leftHides = Mathf.Max(0, _leftHides - 1);
 	        Apply();
