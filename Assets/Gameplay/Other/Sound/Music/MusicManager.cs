@@ -29,7 +29,11 @@ namespace Gameplay.Other.Sound.Music
             ListenToEvent<OnGrabGoal_EVENT>(ChangeMusicToDangerous);
             ListenToEvent<OnLockDownStart_EVENT>(ChangeMusicToLockDown);
             ListenToEvent<OnLockDownEnd_EVENT>(_ => ChangeMusicToNormal());
+            ListenToEvent<OnStartTheGame>(_ => StartMusic());
+        }
 
+        private void StartMusic()
+        {
             PlayTheMusicClientRpc(Random.Range(2, _musicList.Length));
 
             StartCoroutine(MusicLoop());
