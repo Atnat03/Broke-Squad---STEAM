@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Gameplay.Items;
+using MyPrint;
 
 namespace Gameplay.LD
 {
@@ -20,7 +21,9 @@ namespace Gameplay.LD
             {
                 ICondition condition = action.Condition;
                 if (condition != null && done.Add(condition))
+                {
                     condition.UseItem();
+                }
             }
         }
     }
