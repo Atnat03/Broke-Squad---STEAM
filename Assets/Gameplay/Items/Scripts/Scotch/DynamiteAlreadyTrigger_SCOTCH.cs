@@ -29,11 +29,8 @@ namespace Gameplay.Items.Scripts.Scotch
         [Header("Suspicious Sound Settings")] [SerializeField]
         private SO_SuspiciousSoundSettings _suspiciousSoundSettings;
 
-        [Header("SFX")] [SerializeField, SoundName]
-        private string _sfxTrigger;
-
-        [SerializeField, SoundName] private string _sfxExplosion;
-        [SerializeField, Range(0, 1)] private float _volume = 0.5f;
+        [Header("SFX")]
+        [SerializeField, SoundName] private string _sfx;
 
         private float _elapsed;
         
@@ -83,18 +80,14 @@ namespace Gameplay.Items.Scripts.Scotch
                 {
                     breakable.Break(_explosionBreakForce);
                 }
-
-                /*if (buffer[i].TryGetComponent(out PlayerController player))
-                {
-                    Context.Inventory.InvokeEvent(new OnCameraShakeEvent
-                    {
-                        PlayerClientId = player.OwnerClientId,
-                        Duration = _shakeDuration,
-                        Magnitude = _shakeMagnitude,
-                    });
-                }*/
             }
 
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = _sfx,
+                Position = transform.position,
+            });
+            
             SendData(false);
         }
 

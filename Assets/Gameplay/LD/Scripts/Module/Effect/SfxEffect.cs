@@ -17,7 +17,7 @@ namespace Gameplay.LD
 		{
 			if (_sounds == null || _sounds.Length == 0) return;
 
-			EventBus.InvokeEvent(new PlaySoundEvent
+			EventBus.InvokeEvent(new OnPlaySoundEvent
 			{
 				SoundName = _sounds[Random.Range(0, _sounds.Length)],
 				Position = transform.position,

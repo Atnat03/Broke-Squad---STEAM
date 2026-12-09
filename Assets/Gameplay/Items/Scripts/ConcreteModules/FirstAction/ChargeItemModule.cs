@@ -12,10 +12,6 @@ namespace Gameplay.Items
         
         [SerializeField] public int PercentGain = 10;
         [SerializeField] private float _range = 2f;
-
-        [Header("SFX")] 
-        [SerializeField, SoundName] private string _stringName;
-        [SerializeField, Range(0, 1)] private float _volume = 0.5f;
         
         public ICondition Condition => ConditionParent;
 
@@ -33,14 +29,6 @@ namespace Gameplay.Items
             Context.SendToServer(this, new OnModuleDoAction_EVENT
             {
                 Target = pickup.NetworkObject
-            });
-            
-            //SFX
-            Context.Inventory.InvokeEvent(new PlaySoundEvent
-            {
-                Position = Context.Core.transform.position,
-                Volume = _volume,
-                SoundName = _stringName
             });
         }
 

@@ -17,15 +17,19 @@ namespace Gameplay.LD
         public static readonly HashSet<LDElement> VisionLdElements = new();
         public static event Action<LDElement> VisionLdElementAdded;
         public static event Action<LDElement> VisionLdElementRemoved;
-        [HideInInspector] public bool _alreadySaving = false;
-        public  NetworkVariable<bool> _isSaveForVision = new();
-        
+        [HideInInspector] public bool _alreadySaved = true;
+        [HideInInspector] public  NetworkVariable<bool> _isSaveForVision = new NetworkVariable<bool>(true);
+
+        private static readonly int VisionColorId = Shader.PropertyToID("_VisionColor");
+        private MaterialPropertyBlock _visionBlock;
+        [SerializeField] private Color _visionColor = Color.red;
+        public Renderer[] renderers;
         public event Action<LDFlag> FlagsChanged;
 
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();
-
+            
             _isSaveForVision.OnValueChanged += ChangeLayerForModel;
             
             if (_isSaveForVision.Value)
@@ -151,13 +155,21 @@ namespace Gameplay.LD
         {
             if (!newValue) return;
 
-            var renderers = GetComponentsInChildren<Renderer>();
-            foreach (var r in renderers)
+            var targets = (renderers == null || renderers.Length == 0) ? GetComponentsInChildren<Renderer>() : renderers;
+
+            _visionBlock ??= new MaterialPropertyBlock();
+            int layer = LayerMask.NameToLayer("SaveForVision");
+
+            foreach (var r in targets)
             {
-                r.transform.gameObject.layer = LayerMask.NameToLayer("SaveForVision");
+                r.gameObject.layer = layer;
+
+                r.GetPropertyBlock(_visionBlock);
+                _visionBlock.SetColor(VisionColorId, _visionColor);
+                r.SetPropertyBlock(_visionBlock);
             }
-            if (VisionLdElements.Add(this))
-                VisionLdElementAdded?.Invoke(this);
+
+            if (VisionLdElements.Add(this)) VisionLdElementAdded?.Invoke(this);
         }
     }
 }
