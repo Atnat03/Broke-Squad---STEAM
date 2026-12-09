@@ -54,6 +54,7 @@ namespace Gameplay.Items
         //Properties
         public Outline outline => _outline;
         public ItemInstance Instance => _instance ??= new ItemInstance(_itemData);
+        public Rigidbody RB => _rb;
 
         //Actions
         public Action OnCollide;

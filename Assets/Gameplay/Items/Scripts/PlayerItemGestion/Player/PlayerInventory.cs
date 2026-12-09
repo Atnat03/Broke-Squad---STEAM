@@ -493,6 +493,7 @@ namespace Gameplay.Items
             pickup.Setup(item);
             pickup._isSaveForVision.Value = true;
             pickup.GetComponent<NetworkObject>().Spawn();
+            pickup.RB.isKinematic = false;
 
             InvokeEvent(new OnPlaySoundEvent
             {
