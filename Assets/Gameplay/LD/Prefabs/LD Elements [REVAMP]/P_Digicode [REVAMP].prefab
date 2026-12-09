@@ -905,6 +905,56 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1734026481369395897
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5725384802317042827}
+  - component: {fileID: 3131033260283556996}
+  m_Layer: 0
+  m_Name: Feed Message (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5725384802317042827
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734026481369395897}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6800639909695551710}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3131033260283556996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734026481369395897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efcd190eb349d18bbe8e81bb069e96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.TriggerEventInGameEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _dataMessage:
+    Type: 0
+    Message: opened the digicode
+    InteractTrigger: {fileID: 0}
+    MessageWithoutInteract: door.
 --- !u!1 &1782157790212362773
 GameObject:
   m_ObjectHideFlags: 0
@@ -2223,12 +2273,14 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 6643145176805798747}
+    - {fileID: 3131033260283556996}
   _alreadySaved: 1
   _isSaveForVision:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
   renderers: []
 --- !u!1 &5053718230008578376
 GameObject:
@@ -2703,6 +2755,7 @@ Transform:
   m_Children:
   - {fileID: 2153919764002021495}
   - {fileID: 1866179697344835677}
+  - {fileID: 5725384802317042827}
   m_Father: {fileID: 577113346523486381}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6172198758140962309

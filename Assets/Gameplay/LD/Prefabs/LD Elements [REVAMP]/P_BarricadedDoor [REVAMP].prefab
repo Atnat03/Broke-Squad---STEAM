@@ -1114,6 +1114,8 @@ MonoBehaviour:
   _flag: 64
   _triggerOpen: OpenOtherSide
   _triggerClose: CloseOtherSide
+  _soundTriggerOn: 
+  _soundTriggerOff: 
 --- !u!1 &1161543351932858605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1201,6 +1203,7 @@ MonoBehaviour:
   _itemIconSpritePrefab: {fileID: 0}
   _itemIconPosition: {fileID: 0}
   _itemNeedData: {fileID: 0}
+  PlayerWhoTriggerId: 0
   references:
     version: 2
     RefIds:
@@ -2343,6 +2346,56 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3113506332047805331
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3368250978586471856}
+  - component: {fileID: 6132570007189038541}
+  m_Layer: 0
+  m_Name: Feed Message (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3368250978586471856
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113506332047805331}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2303685734659761078}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6132570007189038541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3113506332047805331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efcd190eb349d18bbe8e81bb069e96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.TriggerEventInGameEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _dataMessage:
+    Type: 1
+    Message: opened a door
+    InteractTrigger: {fileID: 0}
+    MessageWithoutInteract: with the chainsaw.
 --- !u!1 &3267938543352092188
 GameObject:
   m_ObjectHideFlags: 0
@@ -2882,6 +2935,8 @@ MonoBehaviour:
   _flag: 32
   _triggerOpen: Open
   _triggerClose: Close
+  _soundTriggerOn: 
+  _soundTriggerOff: 
 --- !u!1 &3679894729914711829
 GameObject:
   m_ObjectHideFlags: 0
@@ -4256,6 +4311,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 200
+  _sfxGoodKey: 
+  _sfxWrongKey: 
 --- !u!1 &5311989610301869760
 GameObject:
   m_ObjectHideFlags: 0
@@ -4394,6 +4451,9 @@ MonoBehaviour:
   _mode: 2
   _faceAxis: 0
   _invertSide: 1
+  _occlusionPortal: {fileID: 0}
+  _openSFX: 
+  _closeSFX: 
 --- !u!1 &5620383982008227506
 GameObject:
   m_ObjectHideFlags: 0
@@ -4476,6 +4536,9 @@ MonoBehaviour:
   _mode: 1
   _faceAxis: 0
   _invertSide: 1
+  _occlusionPortal: {fileID: 0}
+  _openSFX: 
+  _closeSFX: 
 --- !u!1 &5842481003926886377
 GameObject:
   m_ObjectHideFlags: 0
@@ -6157,6 +6220,7 @@ MonoBehaviour:
   - {fileID: 1666253309131651076}
   _explosionForce: 100
   _brokenFlag: 2
+  _breakSound: 
 --- !u!1 &8189214243543387280
 GameObject:
   m_ObjectHideFlags: 0
@@ -6675,6 +6739,7 @@ MonoBehaviour:
     - {fileID: 1679220125258653028}
     - {fileID: 4133561986944221895}
     - {fileID: 3203011670427833149}
+    - {fileID: 6132570007189038541}
   - Trigger: {fileID: 19103948308884969}
     AdditionnalTriggers: []
     Action: 0
@@ -6683,6 +6748,14 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 5780443806881218502}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
 --- !u!1 &8765286009225924867
 GameObject:
   m_ObjectHideFlags: 0
@@ -7040,6 +7113,7 @@ Transform:
   - {fileID: 3854422763564539154}
   - {fileID: 2114131387345559330}
   - {fileID: 816128012966253494}
+  - {fileID: 3368250978586471856}
   m_Father: {fileID: 4175325353163657953}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9126743856456468434

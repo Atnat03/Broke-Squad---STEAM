@@ -527,6 +527,7 @@ MonoBehaviour:
   - {fileID: 5503668313713855860}
   _explosionForce: 10
   _brokenFlag: 4
+  _breakSound: 
 --- !u!1 &840558841681997032
 GameObject:
   m_ObjectHideFlags: 0
@@ -1182,6 +1183,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 200
+  _sfxGoodKey: 
+  _sfxWrongKey: 
 --- !u!1 &2094291860834158391
 GameObject:
   m_ObjectHideFlags: 0
@@ -1406,6 +1409,7 @@ MonoBehaviour:
   _itemIconSpritePrefab: {fileID: 0}
   _itemIconPosition: {fileID: 0}
   _itemNeedData: {fileID: 0}
+  PlayerWhoTriggerId: 0
   references:
     version: 2
     RefIds:
@@ -1671,6 +1675,7 @@ MonoBehaviour:
   - {fileID: 2764356250560750396}
   _explosionForce: 100
   _brokenFlag: 1
+  _breakSound: 
 --- !u!1 &2870853517432424646
 GameObject:
   m_ObjectHideFlags: 0
@@ -2291,6 +2296,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 100
+  _sfxGoodKey: 
+  _sfxWrongKey: 
 --- !u!1 &3944921814636723706
 GameObject:
   m_ObjectHideFlags: 0
@@ -2741,6 +2748,56 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &4572877544563204119
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8774818635563619703}
+  - component: {fileID: 5925021979800221201}
+  m_Layer: 0
+  m_Name: Feed Message (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8774818635563619703
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4572877544563204119}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2997499684364399184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5925021979800221201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4572877544563204119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73efcd190eb349d18bbe8e81bb069e96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.TriggerEventInGameEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _dataMessage:
+    Type: 1
+    Message: opened a
+    InteractTrigger: {fileID: 0}
+    MessageWithoutInteract: vent.
 --- !u!1 &4661266297517832013
 GameObject:
   m_ObjectHideFlags: 0
@@ -3237,6 +3294,7 @@ Transform:
   - {fileID: 6861273760138484107}
   - {fileID: 5111452838834764018}
   - {fileID: 3474933378973448058}
+  - {fileID: 8774818635563619703}
   m_Father: {fileID: 5555968986303375489}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5167723209417419429
@@ -4566,6 +4624,7 @@ MonoBehaviour:
     - {fileID: 4701922885380585172}
     - {fileID: 5605158266315394937}
     - {fileID: 2720217644382296049}
+    - {fileID: 5925021979800221201}
   - Trigger: {fileID: 3458208810319619444}
     AdditionnalTriggers: []
     Action: 0
@@ -4574,6 +4633,14 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 3839684348454669183}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
 --- !u!1 &5907655188402295955
 GameObject:
   m_ObjectHideFlags: 0
@@ -4761,6 +4828,8 @@ MonoBehaviour:
   _flag: 2
   _triggerOpen: Open
   _triggerClose: Close
+  _soundTriggerOn: 
+  _soundTriggerOff: 
 --- !u!1 &6304181606493356979
 GameObject:
   m_ObjectHideFlags: 0
@@ -5724,6 +5793,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
 --- !u!1 &7979160814677480130
 GameObject:
   m_ObjectHideFlags: 0
