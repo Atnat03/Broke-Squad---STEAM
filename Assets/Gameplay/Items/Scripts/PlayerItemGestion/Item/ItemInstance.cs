@@ -148,7 +148,10 @@ namespace Gameplay.Items
             Anchor = anchor;
             
             foreach (var m in AllModules())
+            {
                 if (m is IAnchorAware a) a.SetAnchor(anchor, hostId);
+                if(m is IReplicatedModule r) r.SetCorrectVisual();
+            }
         }
 
         public IItemModule GetModule(Type targetModule)
