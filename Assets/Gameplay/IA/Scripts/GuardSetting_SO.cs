@@ -47,6 +47,7 @@ namespace Gameplay.IA
         [SerializeField] public float Damage = 10f;
         [SerializeField] public float AttackCooldown = 1f;
         [SerializeField] public float AttackRange = 2f;
-        
+        [SerializeField] public float PresAttackCooldown = 1f;
+
     }
 }
