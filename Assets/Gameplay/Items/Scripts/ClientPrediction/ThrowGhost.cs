@@ -219,9 +219,7 @@
                         _speedTimer = 0f;
                     }
                     
-                    // Le ghost est "posé" (pas besoin d'attendre le sleep de PhysX, qui est lent)
-                    bool ghostStill = _rb.linearVelocity.sqrMagnitude < 0.0025f
-                                      && _rb.angularVelocity.sqrMagnitude < 0.04f;
+                    bool ghostStill = _rb.linearVelocity.sqrMagnitude < 0.0025f && _rb.angularVelocity.sqrMagnitude < 0.04f;
                     bool realStill = _realSpeed < SettledSpeed;
 
                     _stillTimer = (ghostStill && realStill) ? _stillTimer + Time.deltaTime : 0f;
@@ -232,7 +230,7 @@
 
                         bool arrived = (_real.transform.position - _hitPos).sqrMagnitude < ArriveRadius * ArriveRadius;
                         if (arrived || Time.time - _frozenAt > MaxFreeze)
-                            Destroy(gameObject); // OnDestroy -> RevealReal : le vrai item prend le relais
+                            Destroy(gameObject);
                         return;
                     }
                     
@@ -243,9 +241,7 @@
 
                 _blendT += Time.deltaTime / BlendDuration;
                 float t = Mathf.SmoothStep(0f, 1f, _blendT);
-                transform.SetPositionAndRotation(
-                    Vector3.Lerp(_blendFromPos, _real.transform.position, t),
-                    Quaternion.Slerp(_blendFromRot, _real.transform.rotation, t));
+                transform.SetPositionAndRotation(Vector3.Lerp(_blendFromPos, _real.transform.position, t), Quaternion.Slerp(_blendFromRot, _real.transform.rotation, t));
 
                 if (_blendT >= 1f)
                     Destroy(gameObject);
@@ -266,7 +262,6 @@
             {
                 float dist = Vector3.Distance(transform.position, _real.transform.position);
                 float angle = Quaternion.Angle(transform.rotation, _real.transform.rotation);
-                Debug.Log($"[Ghost] BLEND dist={dist:F3} angle={angle:F1}° age={_age:F2}");
 
                 if (dist < 0.03f && angle < 3f) { Destroy(gameObject); return; }
 
@@ -285,32 +280,6 @@
                 Alive.Remove(this);
                 RevealReal();
             }
-
-            private void FixedUpdate()
-            {
-                if (!EnableFollow) return;
-                
-                if (!_claimed || _real == null || _blending || !_hit) return;
-
-                if (_followStart < 0f)
-                {
-                    _followStart = Time.time;
-                    _realSmooth = _real.transform.position;
-                    _realVel = Vector3.zero;
-                }
-
-                _realSmooth = Vector3.SmoothDamp(_realSmooth, _real.transform.position,
-                    ref _realVel, RealSmoothTime, Mathf.Infinity, Time.fixedDeltaTime);
-
-                float w = Mathf.Clamp01((Time.time - _followStart) / FollowRamp);
-                w *= w;                                           // départ très doux
-                float k = (1f - Mathf.Exp(-(4f + 10f * w) * Time.fixedDeltaTime)) * w;
-
-                _rb.position        = Vector3.Lerp(_rb.position, _realSmooth, k);
-                _rb.rotation        = Quaternion.Slerp(_rb.rotation, _real.transform.rotation, k);
-                _rb.linearVelocity  = Vector3.Lerp(_rb.linearVelocity, _realVel, k);
-                _rb.angularVelocity *= 1f - k;
-            }
             
             private void OnCollisionEnter(Collision c)
             {
@@ -321,8 +290,6 @@
                 _hitPos = transform.position;
                 _hitTime = Time.time;
                 _hitDynamic = c.rigidbody != null || c.collider.GetComponentInParent<NetworkObject>() != null;
-
-                Debug.Log($"[Ghost] first hit age={_age:F2} with {c.collider.name} dynamic={_hitDynamic}");
             }
             
             #endregion
