@@ -9,11 +9,7 @@ namespace Gameplay.Items
     public class ModuleFeedbackView : MonoBusListener
     {
         [SerializeField] private string _keyEvent;
-        [SerializeField] private GameObject _vfxFeedback;
-        [SerializeField] private Vector3 _positionOffset;
-
-        private bool _canInstantiate = true;
-        private float _bufferInstantiate = 0.5f;
+        [SerializeField] private GameObject _objectToActivateOrNot;
 
         private void OnEnable()
         {
@@ -41,39 +37,20 @@ namespace Gameplay.Items
                 return;
 
             ItemInstance instance = GetItemInstance();
-
+            
             if (instance == null)
                 return;
             
             if (data.InstanceId != instance.InstanceId)
                 return;
-
-            if (!_canInstantiate)
-                return;
+            
+            _objectToActivateOrNot.SetActive(data.ValueB);
             
             InvokeEvent(new OnPlaySoundEvent
             {
                 SoundName = data.ValueS.Value,
                 Position = transform.position,
             });
-            
-            GameObject vfxFeedback = Instantiate(_vfxFeedback, transform.position + _positionOffset, transform.rotation);
-
-            vfxFeedback.transform.SetParent(transform);
-            vfxFeedback.layer = gameObject.layer;
-
-            Destroy(vfxFeedback, 2f);
-
-            StartCoroutine(BufferingInstantiation());
-        }
-
-        private IEnumerator BufferingInstantiation()
-        {
-            _canInstantiate = false;
-
-            yield return new WaitForSeconds(_bufferInstantiate);
-
-            _canInstantiate = true;
         }
     }
 }
