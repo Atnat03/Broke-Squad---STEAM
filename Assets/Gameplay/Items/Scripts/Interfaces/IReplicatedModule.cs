@@ -4,6 +4,7 @@
     {
         int GetState();
         void SetState(int state);
+        virtual void SetCorrectVisual(){}
     }
     
     public interface IReplicatedByteModule

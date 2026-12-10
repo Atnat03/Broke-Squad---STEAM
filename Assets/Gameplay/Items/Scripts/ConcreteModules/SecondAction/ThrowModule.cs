@@ -74,10 +74,12 @@ namespace Gameplay.Items
             {
                 ComputeThrow(_charge, camRot, finalPos, out var spawnPos, out var lin, out var ang);
                 
+                Collider[] ignored = Context.Inventory.transform.root.GetComponentsInChildren<Collider>();
+                
                 ThrowGhost.Create(held.Data.PickupPrefab, spawnPos,
                     camRot * held.Data.PickupPrefab.transform.rotation,
                     lin, ang,
-                    Context.Inventory.GetComponentsInChildren<Collider>(),
+                    ignored,
                     onUnclaimed: () => SetHandVisible(true));
                 
                 SetHandVisible(false);

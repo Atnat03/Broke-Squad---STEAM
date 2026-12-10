@@ -65,6 +65,9 @@ namespace Gameplay.Items
         public int SelectedSlot => _selectedSlot.Value;
         public int GetSlotItemId(int index) => index >= 0 && index < _slotIds.Count ? _slotIds[index] : -1;
         
+        //Ghost
+        private PickupGhost _ghost;
+        
         //Actions
         public Action OnPickupItem;
         public Action OnDropItem;
@@ -124,6 +127,8 @@ namespace Gameplay.Items
             
             _slotIds.OnListChanged -= OnSlotIdsChanged;
             OnInventoryDespawned?.Invoke(this);
+
+            ClearGhost();
         }
         
         #endregion
@@ -251,8 +256,25 @@ namespace Gameplay.Items
         private void TryPickupItem(OnPickupItem_EVENT data)
         {
             if (OwnerClientId != data.ClientId) return;
-
+            if (_ghost != null) return;
+            
             PickUpRpc(data.ItemPickUpRef, transform.forward * 0.5f + Vector3.up * 0.25f);
+            
+            if (IsServer) return;
+            if (_currentItem != null) return;
+            if (!data.ItemPickUpRef.TryGet(out NetworkObject netObj)) return;
+            if (!netObj.TryGetComponent(out ItemPickup pickup)) return;
+
+            SO_Item itemData = pickup.Instance?.Data;
+            if (itemData == null) return;
+
+            SetPickupVisible(netObj, false);
+
+            _ghost = PickupGhost.Create(itemData, _localHand, onRollback: () =>
+            {
+                _ghost = null;
+                SetPickupVisible(netObj, true); // le check null Unity gère le cas "déjà despawn"
+            });
         }
 
         public void TryAddItem(ItemInstance instance)
@@ -301,6 +323,8 @@ namespace Gameplay.Items
         
         private void UpdateHandWhenPickup(int id)
         {
+            if (IsOwner) ClearGhost();
+            
             SO_Item data = _database.GetItemData(id);
 
             Transform parent = IsOwner ? _localHand : _remoteHand;
@@ -676,5 +700,35 @@ namespace Gameplay.Items
             
             return i;
         }
+        
+        #region Prediction Client 
+        
+        
+        private static void SetPickupVisible(NetworkObject netObj, bool visible)
+        {
+            if (netObj == null) return;
+
+            foreach (var r in netObj.GetComponentsInChildren<Renderer>()) r.enabled = visible;
+            foreach (var c in netObj.GetComponentsInChildren<Collider>()) c.enabled = visible;
+        }
+
+        private void ClearGhost()
+        {
+            if (_ghost == null) return;
+            _ghost.Dismiss();
+            _ghost = null;
+        }
+
+        [Rpc(SendTo.Owner)]
+        private void PickupResultRpc(bool accepted)
+        {
+            if (_ghost == null) return;
+
+            if (accepted) _ghost.Confirm();
+            else _ghost.Rollback();
+        }
+        
+        
+        #endregion
     }
 }
