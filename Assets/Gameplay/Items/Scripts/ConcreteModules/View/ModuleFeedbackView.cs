@@ -44,7 +44,7 @@ namespace Gameplay.Items
             if (data.InstanceId != instance.InstanceId)
                 return;
             
-            _objectToActivateOrNot.SetActive(data.ValueB);
+            _objectToActivateOrNot?.SetActive(data.ValueB);
             
             InvokeEvent(new OnPlaySoundEvent
             {
