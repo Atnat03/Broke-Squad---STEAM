@@ -71,7 +71,6 @@ namespace Gameplay.IA
             _brain.OnAlertedChange += UpdateAlertedState;
             _brain.OnUpdateLockDownTimer += UpdateLockDownTimer;
             _brain.OnAttacking += PerformAttacking;
-            _brain.OnGuardIsAggro += UpdateAggro;
             _brain.OnGuardIsInvestigate += UpdateInvestigation;
         }
 
@@ -87,7 +86,6 @@ namespace Gameplay.IA
             _brain.OnAlertedChange -= UpdateAlertedState;
             _brain.OnUpdateLockDownTimer -= UpdateLockDownTimer;
             _brain.OnAttacking -= PerformAttacking;
-            _brain.OnGuardIsAggro -= UpdateAggro;
             _brain.OnGuardIsInvestigate -= UpdateInvestigation;
         }
 
@@ -132,34 +130,29 @@ namespace Gameplay.IA
             _animator.SetBool("Stunning", isStun);
             _meshRenderer.material = isStun ? _stunningMaterial : _normalMaterial;
         }
-        
+
         private void UpdateDeath(bool isDead)
         {
             _animator.SetTrigger("Dead");
             _meshRenderer.material = _deadMaterial;
-            
+
             InvokeEvent(new OnPlaySoundEvent
             {
                 SoundName = _dieSFX,
                 Position = transform.position
             });
         }
-        
-        private void UpdateAggro(bool isAggro)
-        {
-            _animator.SetBool("Aggro", isAggro);
-        }
-        
+
         private void UpdateInvestigation(bool isInvestigation)
         {
             _investigationImage.gameObject.SetActive(isInvestigation);
         }
         
-        private void TakeDamage()
+        private void TakeDamage(bool isLockdown)
         {
             if(_hitCoroutine == null)
             {
-                _hitCoroutine = StartCoroutine(HitRoutine());
+                _hitCoroutine = StartCoroutine(HitRoutine(isLockdown));
             }
             
             InvokeEvent(new OnPlaySoundEvent
@@ -169,13 +162,13 @@ namespace Gameplay.IA
             });
         }
 
-        private IEnumerator HitRoutine()
+        private IEnumerator HitRoutine(bool isLockdown)
         {
             _meshRenderer.material = _hitMaterial;
             
             yield return new WaitForSeconds(_hitDuration);
             
-            _meshRenderer.material = _normalMaterial;
+            _meshRenderer.material = isLockdown ? _alertedMaterial : _normalMaterial;
             
             _hitCoroutine = null;
         }
