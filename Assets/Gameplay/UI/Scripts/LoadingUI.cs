@@ -23,6 +23,8 @@ public class LoadingUI : MonoBusListener
         _loadingScreen.SetActive(false);
         _cameraLoadingScreen.SetActive(false);
         ListenToEvent<OnLoadingScreenAppear>(UpdateLoadingScreen); 
+        
+        
     }
 
     private void UpdateLoadingScreen(OnLoadingScreenAppear data)
