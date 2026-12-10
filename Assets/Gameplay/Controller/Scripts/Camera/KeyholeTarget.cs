@@ -1,10 +1,12 @@
+using Bus;
 using Gameplay.Items;
+using Gameplay.UI;
 using Unity.Netcode;
 using UnityEngine;
 
 namespace Gameplay.Controller
 {
-    public class KeyholeTarget : MonoBehaviour, IInteractable
+    public class KeyholeTarget : MonoBusListener, IInteractable
     {
         [SerializeField] private Outline _outline;
         
@@ -66,6 +68,7 @@ namespace Gameplay.Controller
             _view = new KeyholeView(this, () =>
             {
                 if (standPoint != null) player.SnapTo(standPoint.position, BaseYaw);
+                InvokeEvent<OnKeyHole_EVENT>(new OnKeyHole_EVENT(){wentIn = true});
             });
             player.PlayerCamera.SetOverride(_view);
         }
