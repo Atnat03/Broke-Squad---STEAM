@@ -28,7 +28,7 @@ namespace Gameplay.IA
         public Action<float> OnHealthUpdate;
         public Action<bool> OnGuardDie;
         public Action<bool> OnGuardStunning;
-        public Action OnTakingDamage;
+        public Action<bool> OnTakingDamage;
 
         //Brain reference        
         public GuardBrain Brain { get; set; }
@@ -81,9 +81,7 @@ namespace Gameplay.IA
         [Rpc(SendTo.Everyone)]
         private void TakingDamageRpc()
         {
-            OnTakingDamage?.Invoke();
-            
-            
+            OnTakingDamage?.Invoke(Brain.IsAlerted);
         }
 
         private void Death()

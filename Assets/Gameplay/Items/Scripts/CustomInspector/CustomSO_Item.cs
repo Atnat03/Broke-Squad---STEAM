@@ -21,6 +21,7 @@ namespace Gameplay.Items
         private SerializedProperty _firstActions;
         private SerializedProperty _secondActions;
         private SerializedProperty _passif;
+        private SerializedProperty _alreadyOnVision;
         private SerializedProperty _visionColor;
         
         private readonly Color _itemColor = new Color(0.1f, 0.3f, 0.2f); 
@@ -45,6 +46,7 @@ namespace Gameplay.Items
             _offsetRotDrop = serializedObject.FindProperty(nameof(SO_Item.OffsetRotationDrop));
             _firstActions = serializedObject.FindProperty(nameof(SO_Item.FirstActionList));
             _secondActions = serializedObject.FindProperty(nameof(SO_Item.SecondActionList));
+            _alreadyOnVision = serializedObject.FindProperty(nameof(SO_Item.AlreadyOnVision));
             _passif = serializedObject.FindProperty(nameof(SO_Item.PassifList));
             
             UpdateAssetIcon(true);
@@ -63,6 +65,7 @@ namespace Gameplay.Items
             EditorGUILayout.PropertyField(_icon);
             EditorGUILayout.PropertyField(_tooltip);
             EditorGUILayout.PropertyField(_weight);
+            EditorGUILayout.PropertyField(_alreadyOnVision);
             EditorGUILayout.PropertyField(_visionColor);
             EndSection();
             

@@ -17,7 +17,7 @@ namespace Gameplay.Items
     public struct OnModuleDoAction_EVENT : INetworkSerializable
     {
         public ulong ClientId;
-        public FixedString32Bytes KeyEvent;
+        public FixedString128Bytes KeyEvent;
         public NetworkObjectReference Target;
         public float ValueF;
         public int ValueI;

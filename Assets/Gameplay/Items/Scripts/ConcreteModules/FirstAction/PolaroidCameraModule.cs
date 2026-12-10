@@ -12,6 +12,8 @@ namespace Gameplay.Items
         
         [SerializeField] private PhotoModuleOnGroundView _pictureToDropPrefab;
         [SerializeField] private Vector2Int _photoSize = new Vector2Int(640, 640);
+        [SerializeField] private float _cooldown = 1.5f;
+        private bool _canTakePicture = true;
         
         //Captured texture
         private Texture2D _screenCapture;
@@ -22,6 +24,8 @@ namespace Gameplay.Items
 
         public void StartFirstAction()
         {
+            if (!_canTakePicture) return;
+            
             _renderTexture = new RenderTexture(_photoSize.x, _photoSize.y, 24, RenderTextureFormat.ARGB32);
             _screenCapture = new Texture2D(_photoSize.x, _photoSize.y, TextureFormat.RGBA32, false);
 
@@ -37,6 +41,17 @@ namespace Gameplay.Items
             });
             
             Context.StartCoroutine(CapturePhoto());
+
+            Context.StartCoroutine(CooldownRoutine());
+        }
+
+        IEnumerator CooldownRoutine()
+        {
+            _canTakePicture = false;
+            
+            yield return new WaitForSeconds(_cooldown);
+
+            _canTakePicture = true;
         }
 
          IEnumerator CapturePhoto()
