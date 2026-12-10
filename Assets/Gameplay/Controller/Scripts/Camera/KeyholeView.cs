@@ -86,7 +86,7 @@ namespace Gameplay.Controller
         public void Release()
         {
             _released = true;
-            _t._occlusionPortal.open = false;
+            //_t._occlusionPortal.open = false;
         }
     }
 }

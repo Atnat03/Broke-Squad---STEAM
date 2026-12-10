@@ -7,7 +7,6 @@ using UnityEngine;
 
 namespace Gameplay.UI.Scripts
 {
-    
     public class PopupInfo : MonoBusListener
     {
         [SerializeField] private string _keyEvent = "POPUP_INFO";

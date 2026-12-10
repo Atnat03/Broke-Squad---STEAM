@@ -11,7 +11,8 @@ namespace Gameplay.Items
         public override string Emoji => "⚡";
         
         private FixedString32Bytes _keyEventUse = "ELECTRIC_USE_MODULE";
-        private FixedString32Bytes _keyEventVFX = "ELECTRIC_ADD_VFX";
+        private FixedString32Bytes _keyEventPile = "ELECTRIC_UPDATE_PILE";
+        private FixedString128Bytes _keyEventAddNewPile = "ELECTRIC_ADD_PILE_POPUP";
         
         [SerializeField] private float _startPercentValue = 100;
         [SerializeField, Tooltip("En %")] private float _electricNeededToUse = 10;
@@ -23,7 +24,11 @@ namespace Gameplay.Items
         private float _maxPercentValue = 100;
         private float _currentPercentValue;
         private bool _isInHand;
-        protected override void SetModule() => _currentPercentValue = _startPercentValue;
+        
+        protected override void SetModule()
+        {
+            _currentPercentValue = _startPercentValue;
+        }
         
         public bool CheckCondition()
         {
@@ -59,6 +64,8 @@ namespace Gameplay.Items
                 });
             }
             
+            SendHasPileView(_currentPercentValue > 0);
+            
             Context.NotifyStateChanged(this);
         }
 
@@ -68,6 +75,7 @@ namespace Gameplay.Items
             if (!Context.Inventory.IsServer) return;
 
             SendUI(true, _currentPercentValue, -1);
+            SendHasPileView(_currentPercentValue > 0);
         }
 
         public void DisableItemInHand()
@@ -80,20 +88,21 @@ namespace Gameplay.Items
         
         public bool AddEnergy(float amount)
         {
-            if (amount <= 0f || _currentPercentValue >= _maxPercentValue || _currentPercentValue % 50 != 0)
+            if (amount <= 0f || _currentPercentValue + amount > _maxPercentValue)
                 return false;
 
             _currentPercentValue = Mathf.Min(_currentPercentValue + amount, _maxPercentValue);
 
-            if (_isInHand)
-                SendUI(true, _currentPercentValue, 0);
-            
-            Context.SendEventToEveryone(new OnModuleDoAction_EVENT
+            SendHasPileView(_currentPercentValue > 0);
+
+            Context.SendEventTo(Context.Inventory.OwnerClientId, new OnModuleDoAction_EVENT
             {
                 ClientId = Context.Inventory.OwnerClientId,
-                KeyEvent = _keyEventVFX,
-                InstanceId = Context.Core.Instance.InstanceId
+                KeyEvent = _keyEventAddNewPile
             });
+            
+            if (_isInHand)
+                SendUI(true, _currentPercentValue, 0);
             
             return true;
         }
@@ -113,6 +122,28 @@ namespace Gameplay.Items
         public void ServerExecute(OnModuleDoAction_EVENT data) => UseItem();
         
         public int GetState() => (int)_currentPercentValue;
-        public void SetState(int value) => _currentPercentValue = Mathf.Clamp(value, 0, _maxPercentValue);
+
+        public void SetState(int value)
+        {
+            _currentPercentValue = Mathf.Clamp(value, 0, _maxPercentValue);
+
+            SendHasPileView(_currentPercentValue > 0);
+        }
+
+        private void SendHasPileView(bool state)
+        {
+            Context.SendEventToEveryone(new OnModuleDoAction_EVENT
+            {
+                ClientId = Context.Inventory.OwnerClientId,
+                KeyEvent = _keyEventPile,
+                InstanceId = Context.Core.Instance.InstanceId,
+                ValueB = state
+            });
+        }
+
+        public void SetCorrectVisual()
+        {
+            SendHasPileView(_currentPercentValue > 0);
+        }
     }
 }

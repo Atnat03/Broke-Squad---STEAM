@@ -86,6 +86,9 @@ namespace Gameplay.Items
             
             if (_isSaveForVision.Value)
                 ChangeLayerForModel(false, true);
+
+            if (_itemData.AlreadyOnVision)
+                _isSaveForVision.Value = true;
             
             if (IsServer)
             {

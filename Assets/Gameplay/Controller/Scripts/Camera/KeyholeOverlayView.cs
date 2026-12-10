@@ -8,7 +8,7 @@ namespace Gameplay.Controller
         public float Weight;
     }
 
-    public class KeyholeOverlayView : NetworkBusListener
+    public class KeyholeOverlayView : MonoBusListener
     {
         [SerializeField] private CanvasGroup blackFade;
         [SerializeField] private CanvasGroup keyholeMask;
