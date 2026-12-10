@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Bus;
 using Gameplay.Controller;
+using Unity.Netcode;
 using UnityEngine;
 
 namespace Gameplay.Items
@@ -14,7 +15,7 @@ namespace Gameplay.Items
         
         public ItemInstance Instance { get; private set; }
         public ulong HostId { get; private set; }
-        
+
         public void SetInstance(ItemInstance instance, Camera cam, PlayerInventory inventory)
         {
             Instance = instance;
