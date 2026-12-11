@@ -19,6 +19,11 @@ namespace Gameplay.Items
         [SerializeField] private float _offsetTimerTrigger = 0.5f;
         [SerializeField] private float _attackRange = 2;
 
+        [Header("SFX")]
+        [SerializeField, SoundName] private string _attackSound;
+        [SerializeField, SoundName] private string _touchSound;
+        [SerializeField] private float _offsetTimerDoTouchSound = 0.5f;
+        
         private bool _isAttacking = false;
         private Coroutine _attackCoroutine;
         private Coroutine _offsetTriggerCoroutine;
@@ -35,10 +40,14 @@ namespace Gameplay.Items
             
             _attackCoroutine = Context.StartCoroutine(PerformAttackRoutine());
             
+            PlaySoundLocal(_attackSound);
+            
             Transform cam = Context.Camera.transform;
 
             if (Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, _attackRange, ~LayerMask.NameToLayer("Ignore Raycast"), QueryTriggerInteraction.Ignore))
             {
+                PlaySoundLocal(_touchSound);
+                
                 if (hit.transform.TryGetComponent(out NetworkBehaviour n))
                 {
                     Context.SendToServer(this, new OnModuleDoAction_EVENT
@@ -106,6 +115,27 @@ namespace Gameplay.Items
             _offsetTriggerCoroutine = null;
             
             _isAttacking = false;
+        }
+
+        private void PlaySoundLocal(string soundName, bool isInstant = false)
+        {
+            if (isInstant)
+            {
+                Context.Inventory.StartCoroutine(OffsetSoundRoutine(soundName));
+                return;
+            }
+            
+            Context.Inventory.InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = soundName,
+                Position = Context.Camera.transform.position,
+            });
+        }
+
+        private IEnumerator OffsetSoundRoutine(string soundName)
+        {
+            yield return new WaitForSeconds(_offsetTimerDoTouchSound);
+            PlaySoundLocal(soundName);
         }
     }
 }

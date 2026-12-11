@@ -45,7 +45,12 @@ namespace Gameplay.Items.Scripts.Scotch
 
         void StartExplosion()
         {
-           
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = _sfx,
+                Position = transform.position,
+            });
+            
             _elapsed = 0;
             StartCoroutine(ExplosionRoutine());
         }
@@ -81,12 +86,6 @@ namespace Gameplay.Items.Scripts.Scotch
                     breakable.Break(_explosionBreakForce);
                 }
             }
-
-            InvokeEvent(new OnPlaySoundEvent
-            {
-                SoundName = _sfx,
-                Position = transform.position,
-            });
             
             SendData(false);
         }
