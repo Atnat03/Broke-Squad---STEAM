@@ -47,5 +47,7 @@ namespace Gameplay.Items
         }
 
         public void SendSuspiciousSound(ulong clientId, Vector3 pos, SO_SuspiciousSoundSettings settings) => _replication.SendSuspiciousSoundEvent(clientId, pos, settings);
+        
+        public void SendSoundToEveryone(OnModuleDoAction_EVENT data) => _replication.SendSoundToEveryoneRpc(data);
     }
 }

@@ -66,6 +66,13 @@ namespace Gameplay.Items
             });
         }
 
+        [Rpc(SendTo.Everyone)]
+        public void SendSoundToEveryoneRpc(OnModuleDoAction_EVENT data) => InvokeEvent(new OnPlaySoundEvent
+        {
+            SoundName = data.ValueS.Value,
+            Position = data.Position
+        });
+        
         #endregion
 
         #region Instantiate
