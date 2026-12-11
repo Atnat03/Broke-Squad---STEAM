@@ -17,7 +17,6 @@ namespace Network.Connections
     {
         [SerializeField] private int _maxPlayerConnexions = 5;
         [SerializeField] private string _hubSceneName = "HUB";
-        [SerializeField] private float _joinTimeout = 15f;
         
         private const string PREF_LAST_CODE = "LastJoinCode";
         

@@ -649,6 +649,8 @@ namespace Gameplay.Items
 
                 if (i == _selectedSlot.Value)
                     RefreshHeldItem();
+                
+                OnSlotsChanged?.Invoke();
 
                 return;
             }

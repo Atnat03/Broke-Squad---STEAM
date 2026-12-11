@@ -1,9 +1,6 @@
-﻿using System;
-using MyPrint;
+﻿using MyPrint;
 using TMPro;
-using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Network.Connections.JoinPlayedGame
 {
