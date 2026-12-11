@@ -10,9 +10,8 @@ namespace Gameplay.Items
     {
         public override string Emoji => "🍺";
 
-        [SerializeField] private string _rendererName;
+        [SerializeField] private Material _drunkMaterial;
         [SerializeField] private float _drunkDuration = 5f;
-        private int _rendererIndex = 1;
         
         [SerializeField, SoundName] private string _sfxName;
         [SerializeField, SoundName] private float _volume = 0.5f;
@@ -38,9 +37,8 @@ namespace Gameplay.Items
 
         private IEnumerator DrunkRoutine()
         {
-            var renderer = Context.Camera.GetUniversalAdditionalCameraData();
-            
-            renderer;
+            float duration = 0.25f;
+            float t = 0;
             
             Context.Inventory.InvokeEvent(new OnPlaySoundEvent
             {
@@ -49,9 +47,29 @@ namespace Gameplay.Items
                 SoundName = _sfxName
             });
             
-            yield return new WaitForSeconds(_drunkDuration);
+            while (t < duration)
+            {
+                t +=  Time.deltaTime;
+                
+                _drunkMaterial.SetFloat("_PourTonCodeAntoine", Mathf.Lerp(0, 1, t /duration));
+                
+                yield return null;
+            }
+            
+            _drunkMaterial.SetFloat("_PourTonCodeAntoine", 1);
 
-            renderer.SetRenderer(0);
+            yield return new WaitForSeconds(_drunkDuration);
+            
+            while (t > 0)
+            {
+                t -= Time.deltaTime;
+                
+                _drunkMaterial.SetFloat("_PourTonCodeAntoine", Mathf.Lerp(0, 1, t /duration));
+                
+                yield return null;
+            }
+            
+            _drunkMaterial.SetFloat("_PourTonCodeAntoine", 0);
         }
     }
 }
