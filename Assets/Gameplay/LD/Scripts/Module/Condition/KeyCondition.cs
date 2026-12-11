@@ -32,7 +32,7 @@ namespace Gameplay.LD
 					
 					if (b)
 					{
-						first.Condition.UseItem();
+						first.Condition?.UseItem();
 					}
 
 					ReplicateSoundRpc(b);
