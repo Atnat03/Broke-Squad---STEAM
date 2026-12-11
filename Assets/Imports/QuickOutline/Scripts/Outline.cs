@@ -180,26 +180,31 @@ public class Outline : MonoBehaviour {
   void LoadSmoothNormals() {
 
     // Retrieve or generate smooth normals
-    foreach (var meshFilter in GetComponentsInChildren<MeshFilter>()) {
+    foreach (var meshFilter in GetComponentsInChildren<MeshFilter>())
+    {
+      Mesh mesh = meshFilter.sharedMesh;
 
-      // Skip if smooth normals have already been adopted
-      if (!registeredMeshes.Add(meshFilter.sharedMesh)) {
+      if (!mesh.isReadable)
+      {
+        Debug.LogWarning($"Outline: Mesh '{mesh.name}' is not readable. Skipping.");
         continue;
       }
 
-      // Retrieve or generate smooth normals
-      var index = bakeKeys.IndexOf(meshFilter.sharedMesh);
-      var smoothNormals = (index >= 0) ? bakeValues[index].data : SmoothNormals(meshFilter.sharedMesh);
+      if (!registeredMeshes.Add(mesh))
+        continue;
 
-      // Store smooth normals in UV3
-      meshFilter.sharedMesh.SetUVs(3, smoothNormals);
+      var index = bakeKeys.IndexOf(mesh);
 
-      // Combine submeshes
+      var smoothNormals = (index >= 0)
+        ? bakeValues[index].data
+        : SmoothNormals(mesh);
+
+      mesh.SetUVs(3, smoothNormals);
+
       var renderer = meshFilter.GetComponent<Renderer>();
 
-      if (renderer != null) {
-        CombineSubmeshes(meshFilter.sharedMesh, renderer.sharedMaterials);
-      }
+      if (renderer != null)
+        CombineSubmeshes(mesh, renderer.sharedMaterials);
     }
 
     // Clear UV3 on skinned mesh renderers
