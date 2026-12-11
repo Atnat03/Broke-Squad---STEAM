@@ -26,7 +26,7 @@ namespace Gameplay.UI.Scripts
             slider.onValueChanged.AddListener(OnChanged);
         }
 
-        private void OnDestroy()
+        protected override void OnDestroy()
         {
             slider.onValueChanged.RemoveListener(OnChanged);
             PlayerPrefs.Save();

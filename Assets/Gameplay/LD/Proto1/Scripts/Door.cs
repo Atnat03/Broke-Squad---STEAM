@@ -36,7 +36,6 @@ public class Door : OnlineInteractable
     
     [Header("Remote")]
     [SerializeField] int remoteId = -1;           
-    private float remoteActiveDuration = 0;
     readonly HashSet<ulong> _remoteHolders = new();
     Coroutine _remoteRoutine;
     bool _remoteTimed;
