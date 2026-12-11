@@ -47,10 +47,10 @@ namespace Gameplay.LD
 
             if (_movingCoroutine != null)
                 StopCoroutine(_movingCoroutine);
-            
-            _movingCoroutine = StartCoroutine(MovingRoutine());
 
             PlaySfxClientRpc();
+            
+            _movingCoroutine = StartCoroutine(MovingRoutine());
         }
 
         [Rpc(SendTo.Server)]
@@ -83,7 +83,7 @@ namespace Gameplay.LD
             }
 
             transform.position = endT;
-
+            
             _movingCoroutine = null;
         }
         
