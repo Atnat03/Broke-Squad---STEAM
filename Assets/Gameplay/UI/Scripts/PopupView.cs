@@ -51,7 +51,9 @@ namespace Gameplay.UI
 
             if (_currentPopup != null)
             {
-                Destroy(_currentPopup);
+                var objectToDestroy = _currentPopup;
+                objectToDestroy.GetComponent<Animator>().SetTrigger("CloseAnim");
+                Destroy(objectToDestroy, 1);
                 _currentPopup = null;
             }
 
