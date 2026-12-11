@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Bus;
 using Gameplay.Controller;
 using Gameplay.PlayerData;
+using Gameplay.UI;
 using MyPrint;
 using Network.HUB;
 using Unity.Netcode;
@@ -132,6 +133,7 @@ namespace Gameplay.Other
             else
             {
                 ABPrint.Print("U cant win, u dont have the goal !!", ABColor.Red);
+                
             }
         }
         
