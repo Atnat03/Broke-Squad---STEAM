@@ -1,3 +1,4 @@
+using System;
 using Gameplay.LD.Scripts;
 using Unity.Netcode;
 using UnityEngine;
@@ -58,11 +59,16 @@ namespace Gameplay.LD.Proto1
  
             if (Time.time >= despawnTime) Despawn();
         }
- 
+        
         private void Despawn()
         {
             initialized = false;
             NetworkObject.Despawn(true);
+        }
+
+        public void OnCollisionEnter(Collision collision)
+        {
+            Despawn();
         }
     }
     
