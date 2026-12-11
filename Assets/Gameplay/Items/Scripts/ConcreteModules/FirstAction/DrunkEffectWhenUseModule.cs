@@ -10,7 +10,7 @@ namespace Gameplay.Items
     {
         public override string Emoji => "🍺";
 
-        
+        [SerializeField] private string _rendererName;
         [SerializeField] private float _drunkDuration = 5f;
         private int _rendererIndex = 1;
         
@@ -40,7 +40,7 @@ namespace Gameplay.Items
         {
             var renderer = Context.Camera.GetUniversalAdditionalCameraData();
             
-            renderer.SetRenderer(_rendererIndex);
+            renderer;
             
             Context.Inventory.InvokeEvent(new OnPlaySoundEvent
             {
