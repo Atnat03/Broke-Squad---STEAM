@@ -47,13 +47,14 @@ namespace Gameplay.IA
         private readonly NetworkVariable<bool> _isAlerted = new NetworkVariable<bool>();
         private readonly NetworkVariable<float> _currentTimerLockDown = new NetworkVariable<float>();
 
+        public bool IsAlerted => _isAlerted.Value;
+        
         public GuardSetting_SO CurrentSetting { get; private set; }
 
         //Scripts Annexes
         public GuardMotor Motor { get; set; }
         public GuardHealth Health { get; set; }
         public GuardLineSight LineSight { get; set; }
-
         public IState_GUARD CurrentState => _stateMachine.Current;
 
         //Actions
@@ -210,6 +211,8 @@ namespace Gameplay.IA
 
         private void OnAlertedStateChange(bool previousValue, bool newValue)
         {
+            if(Health.IsDead) return;
+            
             OnAlertedChange?.Invoke(newValue);
         }
 

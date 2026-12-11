@@ -1,6 +1,7 @@
 ﻿using System;
 using Bus;
 using Gameplay.Controller;
+using MyPrint;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
@@ -257,10 +258,10 @@ namespace Gameplay.Items
         {
             if (OwnerClientId != data.ClientId) return;
             if (_ghost != null) return;
+
+            PickUpRpc(data.ItemPickUpRef, transform.position + transform.forward * 0.5f);  
             
-            PickUpRpc(data.ItemPickUpRef, transform.forward * 0.5f + Vector3.up * 0.25f);
-            
-            if (IsServer) return;
+            /*if (IsServer) return;
             if (_currentItem != null) return;
             if (!data.ItemPickUpRef.TryGet(out NetworkObject netObj)) return;
             if (!netObj.TryGetComponent(out ItemPickup pickup)) return;
@@ -273,8 +274,8 @@ namespace Gameplay.Items
             _ghost = PickupGhost.Create(itemData, _localHand, onRollback: () =>
             {
                 _ghost = null;
-                SetPickupVisible(netObj, true); // le check null Unity gère le cas "déjà despawn"
-            });
+                SetPickupVisible(netObj, true);
+            });*/
         }
 
         public void TryAddItem(ItemInstance instance)
@@ -286,40 +287,45 @@ namespace Gameplay.Items
 
             SelectSlot(slot);
         }
-        
+
         [Rpc(SendTo.Server)]
         private void PickUpRpc(NetworkObjectReference pickupRef, Vector3 position)
         {
             if (!pickupRef.TryGet(out NetworkObject netObj)) return;
             if (!netObj.TryGetComponent(out ItemPickup pickup)) return;
-            
             if (pickup.Instance == null) return;
             
-            //SFX
+            int slot = FindFreeSlot();
+
+            if (slot == -1)
+            {
+                slot = _selectedSlot.Value;
+
+                ItemInstance currentItem = GetCurrentItemInHand();
+
+                if (currentItem != null)
+                {
+                    if (!DropItem(currentItem, position, Quaternion.identity))
+                        return;
+
+                    ClearCurrentSlot();
+                }
+            }
+
+            SetSlot(slot, pickup.Instance);
+            netObj.Despawn();
+
+            SelectSlot(slot);
+
+
             InvokeEvent(new OnPlaySoundEvent
             {
                 Position = transform.position,
                 Volume = _volume,
                 SoundName = _sfxPickUp
             });
-            
-            int slot = FindFreeSlot();
-            
-            if (slot == -1)
-            {
-                DropItemRpc(position, Quaternion.identity);
-                
-                slot = FindFreeSlot();
-
-                if (slot == -1)
-                    return;
-            }
-            
-            SetSlot(slot, pickup.Instance);
-            netObj.Despawn();
-
-            SelectSlot(slot);
         }
+
         
         private void UpdateHandWhenPickup(int id)
         {
@@ -486,18 +492,31 @@ namespace Gameplay.Items
             if(IsServer) return;
         }
         
+
         [Rpc(SendTo.Server)]
         private void DropItemRpc(Vector3 groundPoint, Quaternion rot)
         {
             ItemInstance item = GetCurrentItemInHand();
             if (item == null) return;
 
-            NotifyNotInHand(item);
-            
+            if (!DropItem(item, groundPoint, rot))
+                return;
+
+            ClearCurrentSlot();
+        }
+
+        private bool DropItem(ItemInstance item, Vector3 groundPoint, Quaternion rot)
+        {
+            if (item == null) return false;
+
             float maxDist = _dropRange + 2f;
-            if ((groundPoint - transform.position).sqrMagnitude > maxDist * maxDist) return;
+            if ((groundPoint - transform.position).sqrMagnitude > maxDist * maxDist)
+                return false;
+
+            NotifyNotInHand(item);
 
             ItemPickup pickup = Instantiate(item.Data.PickupPrefab, groundPoint, rot);
+
             Physics.SyncTransforms();
 
             float offset = GetBottomOffset(pickup.gameObject);
@@ -505,6 +524,7 @@ namespace Gameplay.Items
 
             pickup.Setup(item);
             pickup._isSaveForVision.Value = true;
+
             pickup.GetComponent<NetworkObject>().Spawn();
             pickup.RB.isKinematic = false;
 
@@ -515,8 +535,9 @@ namespace Gameplay.Items
                 SoundName = _sfxDrop
             });
 
-            ClearCurrentSlot();
+            return true;
         }
+
         
         private void UpdateHandWhenDrop()
         {
@@ -628,6 +649,8 @@ namespace Gameplay.Items
 
                 if (i == _selectedSlot.Value)
                     RefreshHeldItem();
+                
+                OnSlotsChanged?.Invoke();
 
                 return;
             }

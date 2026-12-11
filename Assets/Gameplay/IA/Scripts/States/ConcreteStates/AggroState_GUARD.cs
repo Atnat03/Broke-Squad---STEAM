@@ -1,4 +1,5 @@
 ﻿
+using System;
 using System.Collections;
 using Gameplay.PlayerData;
 using MyPrint;
@@ -12,14 +13,19 @@ namespace Gameplay.IA
         public Transform Target;
     }
     
+    [Serializable]
     public class AggroState_GUARD : BaseState_GUARD<AggroParam>
     {
         private Transform _target;
         public PlayerHealth PlayerHealth;
+
+        [SerializeField] private float _bufferAttackForAnimation = 0.25f;
         
         //Attack
         private Coroutine _attackCoroutine;
         private bool IsAttacking { get; set; }
+        private bool _wasInAttackRange = false;
+        private float _elapsedTimePresAttack = 0f;
         
         public override void EnterState(AggroParam data)
         {
@@ -33,6 +39,9 @@ namespace Gameplay.IA
             Brain.ResetLockDownTimer();
 
             Brain.OnAggroStateChangeServerRpc(true);
+            
+            _wasInAttackRange = false;
+            _elapsedTimePresAttack = 0f;
         }
         
         public override void ExitState()
@@ -91,38 +100,75 @@ namespace Gameplay.IA
         {
             if (!_target || !PlayerHealth) return;
 
-            bool isInRangeToAttack = (_transform.position - _target.position).sqrMagnitude < Brain.CurrentSetting.AttackRange * Brain.CurrentSetting.AttackRange;
+            float attackRange = Brain.CurrentSetting.AttackRange;
 
-            if (isInRangeToAttack)
+            bool isInRangeToAttack = (_transform.position - _target.position).sqrMagnitude <= attackRange * attackRange;
+
+            if (!isInRangeToAttack)
             {
-                if (_attackCoroutine == null && !IsAttacking && !Brain.Health.IsStun)
-                {
-                    _attackCoroutine = Brain.StartCoroutine(AttackRoutine());
-                }
+                _wasInAttackRange = false;
+                _elapsedTimePresAttack = 0f;
+                return;
+            }
+
+            if (!_wasInAttackRange)
+            {
+                _elapsedTimePresAttack = 0f;
+                _wasInAttackRange = true;
+            }
+
+            if (_elapsedTimePresAttack < Brain.CurrentSetting.PresAttackCooldown)
+            {
+                _elapsedTimePresAttack += Time.deltaTime;
+                return;
+            }
+
+            if (_attackCoroutine == null && !IsAttacking && !Brain.Health.IsStun)
+            {
+                _attackCoroutine = Brain.StartCoroutine(AttackRoutine());
             }
         }
 
         IEnumerator AttackRoutine()
         {
+            if (!_target || !PlayerHealth)
+            {
+                _attackCoroutine = null;
+                yield break;
+            }
+
+            float attackRange = Brain.CurrentSetting.AttackRange;
+
+            bool isInRange = (_transform.position - _target.position).sqrMagnitude <= attackRange * attackRange;
+
+            if (!isInRange)
+            {
+                _attackCoroutine = null;
+                yield break;
+            }
+
             IsAttacking = true;
             Brain.Motor.StopAgent(true);
-            
-            PerformAttack();
 
-            yield return new WaitForSeconds(Brain.CurrentSetting.AttackCooldown);
+            Brain.StartCoroutine(PerformAttack());
             
+            yield return new WaitForSeconds(Brain.CurrentSetting.AttackCooldown);
+
             IsAttacking = false;
             Brain.Motor.StopAgent(false);
 
             _attackCoroutine = null;
         }
 
-        private void PerformAttack()
+        private IEnumerator PerformAttack()
         {
             if (!_target || !PlayerHealth)
-                return;
+                yield break;
             
             Brain.ReplicateAttackClientRpc();
+            
+            yield return new WaitForSeconds(_bufferAttackForAnimation);
+            
             PlayerHealth.ApplyDamage(Brain.CurrentSetting.Damage, Brain.NetworkObject);
         }
 
@@ -130,7 +176,7 @@ namespace Gameplay.IA
         {
             PlayerHealth pH = null;
             
-            foreach (Transform t in _target)
+            foreach (Transform t in target)
             {
                 if (t.TryGetComponent(out PlayerHealth health))
                 {
