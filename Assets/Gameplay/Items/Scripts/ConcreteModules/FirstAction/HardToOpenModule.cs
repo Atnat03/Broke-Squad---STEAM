@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using Gameplay.UI;
 using MyPrint;
 using UnityEngine;
 
@@ -12,6 +13,12 @@ namespace Gameplay.Items
         
         [SerializeField] private string _keyEvent = "HARD_TO_OPEN_EVENT_KEY";
         [SerializeField] private string _keyEventNoStamina = "CANT_USE_NO_STAMINA";
+        
+        [Header("Popup")]
+        [SerializeField] string popupMessage = "Not Enough Stamina";
+        [SerializeField] private Color popupColor = Color.softRed;
+        [SerializeField] private float popupDuration = 1f;
+        [SerializeField] private int priority = 3;
         
         [Header("Filling")]
         [SerializeField] private float _fillPerClick = 10f;
@@ -27,6 +34,8 @@ namespace Gameplay.Items
         [Header("Drop")]
         [SerializeField] private ItemPickup _spawnItem;
         
+        
+        
         private float _currentFill = 0;
         private Coroutine _decayCoroutine;
         
@@ -38,10 +47,19 @@ namespace Gameplay.Items
             
             if(Context.Inventory.Controller.Stamina.Current - _staminaCost <= 0)
             {
-                Context.SendEventTo(Context.Inventory.OwnerClientId, new OnModuleDoAction_EVENT
+                Context.Inventory.InvokeEvent(new OnShowPopupInfo_EVENT()
                 {
-                    KeyEvent = _keyEventNoStamina,
+                    KeyEvent = _keyEvent,
+                    Message = popupMessage,
+                    ColorBackground =  popupColor,
+                    Duration = popupDuration,
+                    Priority = priority
                 });
+                
+                //Context.SendEventTo(Context.Inventory.OwnerClientId, new OnModuleDoAction_EVENT
+                //{
+                //    KeyEvent = _keyEventNoStamina,
+                //});
                 
                 return;
             }
