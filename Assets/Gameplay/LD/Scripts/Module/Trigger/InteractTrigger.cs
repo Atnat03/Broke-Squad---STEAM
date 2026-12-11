@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Gameplay.Controller;
 using Gameplay.Items;
 using Gameplay.Other;
+using Gameplay.UI;
 using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
@@ -59,6 +60,24 @@ namespace Gameplay.LD
         
         public void Interact(ulong clientId)
         {
+            if (_playerInventoryInstance)
+            {
+                if (_itemNeedData)
+                {
+                    if (!_playerInventoryInstance.HasThisItemInInventory(_itemNeedData))
+                    {
+                        InvokeEvent(new OnShowPopupInfo_EVENT()
+                        {
+                            KeyEvent = $"NEED_ITEM_{_itemNeedData.ItemName}_EVENT",
+                            Message = $"You need the {_itemNeedData.ItemName}.",
+                            ColorBackground = Color.bisque,
+                            Duration = 1.5f,
+                            Priority = 2
+                        });
+                    }
+                }
+            }
+            
             PostPlayerIdWhoTriggerServerRpc(clientId);
             Context.RequestInteract(this);
         }
