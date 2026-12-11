@@ -701,6 +701,8 @@ namespace Gameplay.Items
 
         public bool HasThisItemInInventory(SO_Item item)
         {
+            if (!item) return false;
+            
             foreach (int id in _slotIds)
             {
                 if(id == item.ID) return true;

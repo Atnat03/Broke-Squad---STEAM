@@ -147,7 +147,7 @@ MonoBehaviour:
   _faceAxis: 0
   _invertSide: 1
   _occlusionPortal: {fileID: 0}
-  _openSFX: 
+  _openSFX: SFX_SO_LD/Close Door
   _closeSFX: 
 --- !u!1 &2203271246077036152
 GameObject:
@@ -375,8 +375,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1750526063
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 3069518066
+  InScenePlacedSourceGlobalObjectIdHash: 363073726
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -545,7 +545,7 @@ MonoBehaviour:
   _timeNeedToTriggerIcon: 2
   _itemIconSpritePrefab: {fileID: 0}
   _itemIconPosition: {fileID: 0}
-  _itemNeedData: {fileID: 0}
+  _itemNeedData: {fileID: 11400000, guid: fde8281dd56367d46ab460f7448ac042, type: 2}
   PlayerWhoTriggerId: 0
   references:
     version: 2
@@ -625,8 +625,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.KeyCondition
   ShowTopMostFoldoutHeaderGroup: 1
   _idKey: 1
-  _sfxGoodKey: 
-  _sfxWrongKey: 
+  _sfxGoodKey: SFX_SO_Items/Unlock Door
+  _sfxWrongKey: SFX_SO_LD/Try Open Closed Door
 --- !u!1 &3802424583722054257
 GameObject:
   m_ObjectHideFlags: 0
@@ -968,8 +968,8 @@ MonoBehaviour:
   _faceAxis: 0
   _invertSide: 1
   _occlusionPortal: {fileID: 0}
-  _openSFX: 
-  _closeSFX: 
+  _openSFX: SFX_SO_LD/Open Door
+  _closeSFX: SFX_SO_LD/Close_H_Door
 --- !u!1 &7431045648905281728
 GameObject:
   m_ObjectHideFlags: 0
