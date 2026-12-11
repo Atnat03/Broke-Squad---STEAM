@@ -60,19 +60,21 @@ namespace Gameplay.LD
         
         public void Interact(ulong clientId)
         {
-            
             if (_playerInventoryInstance)
             {
-                if (!_playerInventoryInstance.HasThisItemInInventory(_itemNeedData))
+                if (_itemNeedData)
                 {
-                    InvokeEvent(new OnShowPopupInfo_EVENT()
+                    if (!_playerInventoryInstance.HasThisItemInInventory(_itemNeedData))
                     {
-                        KeyEvent = $"NEED_ITEM_{_itemNeedData.ItemName}_EVENT",
-                        Message = $"You need the {_itemNeedData.ItemName}.",
-                        ColorBackground =  Color.bisque,
-                        Duration = 1.5f,
-                        Priority = 2
-                    });
+                        InvokeEvent(new OnShowPopupInfo_EVENT()
+                        {
+                            KeyEvent = $"NEED_ITEM_{_itemNeedData.ItemName}_EVENT",
+                            Message = $"You need the {_itemNeedData.ItemName}.",
+                            ColorBackground = Color.bisque,
+                            Duration = 1.5f,
+                            Priority = 2
+                        });
+                    }
                 }
             }
             
