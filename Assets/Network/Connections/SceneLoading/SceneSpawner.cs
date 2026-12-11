@@ -15,30 +15,41 @@ public class SceneSpawner : NetworkBusListener
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
-        NetworkManager.SceneManager.OnLoadEventCompleted += OnSceneLoaded;
+        
+        NetworkManager.SceneManager.OnLoadEventCompleted += OnSceneLoaded; 
+        NetworkManager.SceneManager.OnSynchronizeComplete += OnClientSynchronized;
     }
 
     public override void OnNetworkDespawn()
     {
         if (!IsServer) return;
         if (NetworkManager != null && NetworkManager.SceneManager != null)
+        {
             NetworkManager.SceneManager.OnLoadEventCompleted -= OnSceneLoaded;
+            NetworkManager.SceneManager.OnSynchronizeComplete -= OnClientSynchronized;
+        }
     }
 
-    private void OnSceneLoaded(string sceneName, LoadSceneMode mode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
+    private void OnSceneLoaded(string sceneName, LoadSceneMode mode, List<ulong> completed, List<ulong> timedOut)
     {
-        for (int i = 0; i < clientsCompleted.Count; i++)
-        {
-            ulong clientId = clientsCompleted[i];
-            
-            if (NetworkManager.Singleton.ConnectedClients[clientId].PlayerObject != null) continue;
+        foreach (var clientId in completed)
+            SpawnPlayerFor(clientId);
+    }
 
-            var point = SpawnPointManager.instance.GetPlayerSpawnPoint(i);
-            var player = Instantiate(playerPrefab, point.position, point.rotation);
-            player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
-            player.GetComponent<PlayerController>().TeleportClientRpc(point.position, point.rotation);
-            
-            InvokeEvent(new OnPlayerSpawn());
-        }
+    private void OnClientSynchronized(ulong clientId) => SpawnPlayerFor(clientId);
+
+    private void SpawnPlayerFor(ulong clientId)
+    {
+        if (!NetworkManager.ConnectedClients.TryGetValue(clientId, out var client)) return;
+        if (client.PlayerObject != null) return;
+
+        int index = NetworkManager.ConnectedClientsIds.Count - 1;
+        var point = SpawnPointManager.instance.GetPlayerSpawnPoint(index);
+
+        var player = Instantiate(playerPrefab, point.position, point.rotation);
+        player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+        player.GetComponent<PlayerController>().TeleportClientRpc(point.position, point.rotation);
+
+        InvokeEvent(new OnPlayerSpawn());
     }
 }

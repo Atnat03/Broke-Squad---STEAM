@@ -53,7 +53,7 @@ namespace Gameplay.IA
 
         private void TryStartLockDown(OnLockDownStart_EVENT ev) => StartLockDown(ev.Message, ev.isGoal);
 
-        public void StartLockDown(FixedString32Bytes message, bool isGoal = false)
+        public void StartLockDown(FixedString128Bytes message, bool isGoal = false)
         {
             if (_isLockDown.Value)
                 return;
@@ -78,7 +78,7 @@ namespace Gameplay.IA
         }
 
         [Rpc(SendTo.Server)]
-        private void StartLockDownServerRpc(FixedString32Bytes triggerPlayerName, bool isGoal) => StartLockDown(triggerPlayerName, isGoal);
+        private void StartLockDownServerRpc(FixedString128Bytes triggerPlayerName, bool isGoal) => StartLockDown(triggerPlayerName, isGoal);
         
         #endregion
         

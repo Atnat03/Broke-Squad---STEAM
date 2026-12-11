@@ -1361,7 +1361,7 @@ MonoBehaviour:
   ground:
     groundLayer:
       serializedVersion: 2
-      m_Bits: 33857
+      m_Bits: 558145
     checkDist: 0.15
     radiusMultiplier: 0.9
     skin: 0.1
@@ -1369,7 +1369,7 @@ MonoBehaviour:
   body:
     ceilingLayer:
       serializedVersion: 2
-      m_Bits: 32833
+      m_Bits: 557121
     eyeTarget: {fileID: 4606863278405769456}
     visual: {fileID: 4500784853519451236}
     tiedVisual: {fileID: 1389905725531348193}
@@ -1420,7 +1420,7 @@ MonoBehaviour:
   - {fileID: 7562695900731320287}
   - {fileID: 6825690942879551924}
   - {fileID: 8858575147179892241}
-  tiedUpSpeed: 0.6
+  tiedUpSpeed: 0.8
   _jumpSound: SFX_SO_Joueur/Jump
   _crouchSound: SFX_SO_Joueur/Crouch
 --- !u!114 &88644022890520242
@@ -3159,8 +3159,8 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   _health: {fileID: 5092067612077265200}
   _interactZone: {fileID: 4937843153300796056}
-  reviveDistance: 2.5
-  reviveDuration: 4
+  reviveDistance: 3
+  reviveDuration: 2
   progressDecayPerSecond: 0.5
   heartbeatInterval: 0.1
   heartbeatTimeout: 0.15
@@ -4123,7 +4123,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7810801521420072008}
   - component: {fileID: 7243523188588558967}
-  - component: {fileID: 1319910830222411102}
   - component: {fileID: 9152810200286441079}
   m_Layer: 7
   m_Name: PhotoCamera
@@ -4198,14 +4197,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &1319910830222411102
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6152989678899068830}
-  m_Enabled: 1
 --- !u!114 &9152810200286441079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5377,6 +5368,7 @@ MonoBehaviour:
   playerInput: {fileID: 88644022890520242}
   player: {fileID: 7696705341883764508}
   eyeTarget: {fileID: 4606863278405769456}
+  shake: {fileID: 3686038176522723902}
   sensX: 0.1
   sensY: 0.1
   leanObstacleMask:
@@ -5781,7 +5773,7 @@ MonoBehaviour:
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 5
   m_Viewport: {fileID: 2856020766269304442}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 8233304071358428378}
@@ -5852,7 +5844,7 @@ MonoBehaviour:
     m_Bits: 512
   _obstacleMask:
     serializedVersion: 2
-    m_Bits: 65
+    m_Bits: 557121
   _gizmoDebug: 0
   _maxDistanceToInteract: 2
   _centerBody: {fileID: 7091030498040248174}
@@ -6351,7 +6343,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6573897181936772393}
   - component: {fileID: 3591460502052093032}
-  - component: {fileID: 6626208582372704995}
   - component: {fileID: 4305016015991217478}
   m_Layer: 7
   m_Name: ItemInHandCamera
@@ -6426,14 +6417,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &6626208582372704995
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8556020722458211020}
-  m_Enabled: 1
 --- !u!114 &4305016015991217478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6766,7 +6749,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7581625287927444679}
   - component: {fileID: 1270529060125861589}
-  - component: {fileID: 772484442486229405}
   - component: {fileID: 2110958377535410810}
   m_Layer: 7
   m_Name: EmoteCamera
@@ -6841,14 +6823,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &772484442486229405
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8996726575376587457}
-  m_Enabled: 1
 --- !u!114 &2110958377535410810
 MonoBehaviour:
   m_ObjectHideFlags: 0

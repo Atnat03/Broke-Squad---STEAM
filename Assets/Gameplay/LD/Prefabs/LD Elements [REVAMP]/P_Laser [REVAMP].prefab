@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.LockDownEffect
   ShowTopMostFoldoutHeaderGroup: 1
+  _messageToDisplayWhenTrigger: ' was detected !'
 --- !u!1 &3057059191744326380
 GameObject:
   m_ObjectHideFlags: 0
@@ -78,6 +79,8 @@ Transform:
   - {fileID: 4267070731748496623}
   - {fileID: 1786658368729004312}
   - {fileID: 4426700545244344687}
+  - {fileID: 5010174566120512387}
+  - {fileID: 2955878544143020130}
   m_Father: {fileID: 8094870002797406815}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4367556856766305489
@@ -188,6 +191,8 @@ MonoBehaviour:
     - {fileID: 6449687154760027324}
     Effects:
     - {fileID: 2257774923366086189}
+    - {fileID: 3982620456084431630}
+    - {fileID: 7150417747957792916}
   - Trigger: {fileID: 2908931540265481149}
     AdditionnalTriggers: []
     Action: 0
@@ -204,6 +209,65 @@ MonoBehaviour:
     Conditions: []
     Effects:
     - {fileID: 4338826482415676260}
+  _alreadySaved: 1
+  _isSaveForVision:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 1
+  _visionColor: {r: 1, g: 0, b: 0, a: 1}
+  renderers: []
+--- !u!1 &4637481983767641472
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2955878544143020130}
+  - component: {fileID: 7150417747957792916}
+  m_Layer: 0
+  m_Name: Push (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2955878544143020130
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4637481983767641472}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3787847208468969999}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7150417747957792916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4637481983767641472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9206c68290a44845ae33d7207de2eb7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.PushPlayerEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  mode: 0
+  localDirection: {x: 0, y: 0, z: 1}
+  pivot: {fileID: 64137770638009553}
+  pushSpeed: 6
+  upwardSpeed: 1
+  decay: 15
 --- !u!1 &5130926795394719669
 GameObject:
   m_ObjectHideFlags: 0
@@ -496,6 +560,54 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  _setSfx: 
+  _clearedSfx: 
+--- !u!1 &7118853219511717500
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5010174566120512387}
+  - component: {fileID: 3982620456084431630}
+  m_Layer: 0
+  m_Name: Damage (Effect)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5010174566120512387
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7118853219511717500}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3787847208468969999}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3982620456084431630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7118853219511717500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f45a43cb9de37b5458e9971119ac0811, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.LD.DamageEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _damage: 5
 --- !u!1 &7692076052966010943
 GameObject:
   m_ObjectHideFlags: 0

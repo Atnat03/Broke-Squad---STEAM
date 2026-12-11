@@ -1,10 +1,12 @@
+using Bus;
 using Gameplay.Items;
+using Gameplay.UI;
 using Unity.Netcode;
 using UnityEngine;
 
 namespace Gameplay.Controller
 {
-    public class KeyholeTarget : MonoBehaviour, IInteractable
+    public class KeyholeTarget : MonoBusListener, IInteractable
     {
         [SerializeField] private Outline _outline;
         
@@ -20,6 +22,8 @@ namespace Gameplay.Controller
         [Range(0f, 1f)] public float approachAmount = 0.85f;
 
         private KeyholeView _view;
+        
+        [SerializeField] public OcclusionPortal _occlusionPortal;
 
         [Header("Tooltip")]
         [SerializeField] TooltipConfig _tooltipConfig;
@@ -50,17 +54,21 @@ namespace Gameplay.Controller
         {
             var playerObject = NetworkManager.Singleton.LocalClient?.PlayerObject;
             if (playerObject == null || !playerObject.TryGetComponent(out PlayerController player)) return;
-
+            
             Begin(player);
         }
 
         public void Begin(PlayerController player)
         {
             if (InUse || viewPoint == null || player.IsDown) return;
-
+            
+            if(_occlusionPortal)
+                _occlusionPortal.open = true;
+            
             _view = new KeyholeView(this, () =>
             {
                 if (standPoint != null) player.SnapTo(standPoint.position, BaseYaw);
+                InvokeEvent<OnKeyHole_EVENT>(new OnKeyHole_EVENT(){wentIn = true});
             });
             player.PlayerCamera.SetOverride(_view);
         }

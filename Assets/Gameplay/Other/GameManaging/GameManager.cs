@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Bus;
 using Gameplay.Controller;
 using Gameplay.PlayerData;
+using Gameplay.UI;
 using MyPrint;
 using Network.HUB;
 using Unity.Netcode;
@@ -132,6 +133,7 @@ namespace Gameplay.Other
             else
             {
                 ABPrint.Print("U cant win, u dont have the goal !!", ABColor.Red);
+                
             }
         }
         
@@ -198,8 +200,23 @@ namespace Gameplay.Other
         [Rpc(SendTo.Server)]
         public void ClientReadyRpc(RpcParams rpcParams = default)
         {
-            _readyClients.Add(rpcParams.Receive.SenderClientId);
+            ulong sender = rpcParams.Receive.SenderClientId;
+            _readyClients.Add(sender);
+
+            if (_isGameStated.Value)
+            {
+                StartForLateJoinerRpc(RpcTarget.Single(sender, RpcTargetUse.Temp));
+                return;
+            }
+
             CheckIfTotalPlayerAreHere();
+        }
+
+        [Rpc(SendTo.SpecifiedInParams)]
+        private void StartForLateJoinerRpc(RpcParams rpcParams = default)
+        {
+            InvokeEvent(new OnLoadingScreenAppear { IsVisible = false });
+            InvokeEvent(new OnStartTheGame());
         }
     }
 }

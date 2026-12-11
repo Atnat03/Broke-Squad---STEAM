@@ -25,6 +25,9 @@ namespace Gameplay.LD
         [SerializeField] private float _duration = 4;
         private Coroutine _movingCoroutine;
         
+        [Header("SFX")]
+        [SerializeField, SoundName] private string _sfx;
+        
         [SerializeField] private bool _up;
         
         private void Awake()
@@ -44,6 +47,8 @@ namespace Gameplay.LD
 
             if (_movingCoroutine != null)
                 StopCoroutine(_movingCoroutine);
+
+            PlaySfxClientRpc();
             
             _movingCoroutine = StartCoroutine(MovingRoutine());
         }
@@ -51,7 +56,6 @@ namespace Gameplay.LD
         [Rpc(SendTo.Server)]
         private void ActivateMovingServerRpc() => ActivateMoving();
         
-
         private IEnumerator MovingRoutine()
         {
             Vector3 startT = _up ? _downPosition.position : _upPosition.position;
@@ -79,7 +83,7 @@ namespace Gameplay.LD
             }
 
             transform.position = endT;
-
+            
             _movingCoroutine = null;
         }
         
@@ -87,6 +91,16 @@ namespace Gameplay.LD
         {
             CurrentVelocity = (transform.position - _lastPosition) / Time.deltaTime;
             _lastPosition = transform.position;
+        }
+        
+        [Rpc(SendTo.Everyone)]
+        private void PlaySfxClientRpc()
+        {
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = _sfx,
+                Position = transform.position
+            });
         }
     }
 }

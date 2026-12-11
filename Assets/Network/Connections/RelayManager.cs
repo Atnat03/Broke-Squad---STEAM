@@ -9,11 +9,18 @@ using Unity.Services.Core;
 using Unity.Services.Relay;
 using Unity.Services.Relay.Models;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Network.Connections
 {
     public class RelayManager : MonoBehaviour
     {
+        [SerializeField] private int _maxPlayerConnexions = 5;
+        [SerializeField] private string _hubSceneName = "HUB";
+        
+        private const string PREF_LAST_CODE = "LastJoinCode";
+        
+        public static bool IsJoining { get; private set; }
         public static string LastJoinCode;
         public static RelayManager instance;
 
@@ -27,6 +34,28 @@ namespace Network.Connections
             while (!AuthenticationService.Instance.IsSignedIn)
                 await Task.Yield();
         }
+
+        private async Task EnsureNetworkStopped()
+        {
+            NetworkManager nm =  NetworkManager.Singleton;
+            if (nm == null) return;
+            
+            if(nm.IsListening) nm.Shutdown();
+
+            while (nm.ShutdownInProgress)
+            {
+                await Task.Yield();
+            }
+        }
+        
+        private void SaveCode(string code)
+        {
+            LastJoinCode = code;
+            PlayerPrefs.SetString(PREF_LAST_CODE, code);
+            PlayerPrefs.Save();
+            
+            GUIUtility.systemCopyBuffer = LastJoinCode;
+        }
         
         #region Create a relay
 
@@ -34,21 +63,23 @@ namespace Network.Connections
         {
             try
             {
-                await InitializeServices(); 
+                await InitializeServices();
 
-                Allocation allocation = await RelayService.Instance.CreateAllocationAsync(3);
+                Allocation allocation = await RelayService.Instance.CreateAllocationAsync(_maxPlayerConnexions - 1);
 
                 ABPrint.Print("[START CREATE GAME]", ABColor.Yellow);
                 
                 string joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
-                LastJoinCode = joinCode;
-
+                SaveCode(joinCode);
+                
                 ABPrint.Print("[GAME CREATE WITH CODE : " + joinCode + "]", ABColor.Green);
                 
                 var utp = NetworkManager.Singleton.GetComponent<UnityTransport>();
                 utp.SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, "dtls"));
 
-                NetworkManager.Singleton.StartHost();
+                var nm = NetworkManager.Singleton;
+                
+                nm.StartHost();
 
                 return joinCode;
             }
@@ -65,58 +96,67 @@ namespace Network.Connections
         
         public async Task<bool> JoinRelay(string joinCode)
         {
+            joinCode = joinCode?.Trim().ToUpperInvariant();
+
+            if (string.IsNullOrEmpty(joinCode) || joinCode == "0")
+            {
+                Debug.LogWarning("[JoinRelay] code vide ou 0");
+                return false;
+            }
+
+            IsJoining = true;
             try
             {
                 await InitializeServices();
-                if (string.IsNullOrEmpty(joinCode) || joinCode == "0") return false;
-
+                
                 JoinAllocation joinAllocation = await RelayService.Instance.JoinAllocationAsync(joinCode);
+
                 var utp = NetworkManager.Singleton.GetComponent<UnityTransport>();
                 utp.SetRelayServerData(AllocationUtils.ToRelayServerData(joinAllocation, "dtls"));
 
-                bool ok = NetworkManager.Singleton.StartClient();
-                if (ok) StartCoroutine(CheckConnectionAfterDelay());
-                return ok;
+                NetworkManager.Singleton.OnClientDisconnectCallback += OnDisc;
+                if (!NetworkManager.Singleton.StartClient())
+                {
+                    return false;
+                }
+                
+                SaveCode(joinCode);
+                return true;
+            }
+            catch (RelayServiceException e)
+            {
+                Debug.LogWarning("Code invalide ou partie terminée : " + e.Message);
+                return false;
             }
             catch (Exception e)
             {
-                Debug.LogError("Erreur dans JoinRelay: " + e.Message);
+                Debug.LogError("Erreur dans JoinRelay: " + e);
                 return false;
             }
+            finally
+            {
+                IsJoining = false;
+                if (NetworkManager.Singleton != null)
+                    NetworkManager.Singleton.OnClientDisconnectCallback -= OnDisc;
+            }
         }
-        
+
+        private void OnDisc(ulong id) => Debug.LogWarning($"[JoinRelay] déconnecté : '{NetworkManager.Singleton.DisconnectReason}'");
+            
         #endregion
         
         #region Disconneted
         
         private void OnApplicationQuit()
         {
-            DisconnectRelay();
+            if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+                NetworkManager.Singleton.Shutdown();
         }
         
-        void DisconnectRelay()
+        public async void LeaveGame()
         {
-            if (NetworkManager.Singleton == null) return;
-
-            if (NetworkManager.Singleton.IsHost)
-            {
-                NetworkManager.Singleton.Shutdown();
-                Debug.Log("Host Relay arrêté et déconnecté.");
-            }
-            else if (NetworkManager.Singleton.IsClient)
-            {
-                NetworkManager.Singleton.Shutdown();
-                Debug.Log("Client Relay arrêté et déconnecté.");
-            }
-        }
-        
-        private IEnumerator CheckConnectionAfterDelay()
-        {
-            yield return new WaitForSeconds(10f);
-            if (!NetworkManager.Singleton.IsConnectedClient)
-            {
-                Debug.LogError("Connexion échouée !");
-            }
+            await EnsureNetworkStopped();
+            SceneManager.LoadScene(_hubSceneName);
         }
         
         #endregion

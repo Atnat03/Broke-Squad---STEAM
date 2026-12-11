@@ -1,7 +1,9 @@
 ﻿    using System;
     using Bus;
     using Gameplay.Controller;
+    using Gameplay.UI;
     using MyPrint;
+    using Unity.Netcode;
     using UnityEngine;
 
     namespace Gameplay.Items
@@ -235,6 +237,7 @@
                 if (_playerCamera != null && _playerCamera.HasOverride)
                 {
                     _playerCamera.ReleaseOverride();
+                    InvokeEvent(new OnKeyHole_EVENT{wentIn = false});
                     return;
                 }
                 
