@@ -43,6 +43,7 @@ MonoBehaviour:
   - rid: 7202345609054912641
   PassifList:
   - rid: 7202345609054912642
+  AlreadyOnVision: 0
   VisionColor:
     serializedVersion: 2
     rgba: 4278190335
@@ -70,11 +71,13 @@ MonoBehaviour:
         _damage: 10
         _canDamagePlayer: 1
         _destroyOnApplyDamage: 0
+        _hitSound: 
     - rid: 7493938474522247168
       type: {class: AnimationModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
         _condition:
           rid: -2
+        _animationCooldown: 1
         _animationType: 0
         _animationName: Drink
         _boolAnimation: 0
@@ -87,11 +90,15 @@ MonoBehaviour:
         newRegenParSecond: 1000
         effectDuration: 10
         regenDelay: 0
+        popupMessage: Infinite Stamina
+        popupColor: {r: 0.1333333, g: 0.5450981, b: 0.1333333, a: 1}
+        priority: 1
     - rid: 7832862682398589471
       type: {class: DrunkEffectWhenUseModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
         _condition:
           rid: -2
+        _drunkMaterial: {fileID: 2100000, guid: 376726dcb829f5f4e9a55487cbf8ff31, type: 2}
         _drunkDuration: 10
         _sfxName: Joueur/Drink
         _volume: 0.5

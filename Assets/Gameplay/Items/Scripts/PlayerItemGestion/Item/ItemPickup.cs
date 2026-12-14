@@ -1,19 +1,12 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.InteropServices.WindowsRuntime;
 using Bus;
-using CartoonFX;
-using Gameplay.Controller.Minimap;
 using Gameplay.Items.PickingUp;
 using Gameplay.Other.SuspiciousSound;
-using JetBrains.Annotations;
-using MyPrint;
 using Unity.Netcode;
 using Unity.Netcode.Components;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Animations;
 
 namespace Gameplay.Items
 {
