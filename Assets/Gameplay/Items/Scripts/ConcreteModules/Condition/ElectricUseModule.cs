@@ -87,8 +87,10 @@ namespace Gameplay.Items
 
         protected override void OnComeInHand()
         {
+            ABPrint.Print("OnComeinHand", ABColor.White);
             _isInHand = true;
             if (!Context.Inventory.IsServer) return;
+            
 
             SendUI(true, _currentPercentValue, -1);
             SendHasPileView(_currentPercentValue > 0);
@@ -157,13 +159,24 @@ namespace Gameplay.Items
 
         private void SendHasPileView(bool state)
         {
-            Context.SendEventToEveryone(new OnModuleDoAction_EVENT
+            ulong instanceId = Context.IsHold ? Context.Core.Instance.InstanceId : Context.Pickup.Instance.InstanceId;
+
+            OnModuleDoAction_EVENT e = new OnModuleDoAction_EVENT
             {
                 ClientId = Context.Inventory.OwnerClientId,
                 KeyEvent = _keyEventPile,
-                InstanceId = Context.Core.Instance.InstanceId,
+                InstanceId = instanceId,
                 ValueB = state
-            });
+            };
+            
+            if (Context.IsHold)
+            {
+                Context.SendEventToEveryone(e);
+            }
+            else
+            {
+                Context.SendEventToEveryoneNotHold(e);
+            }
         }
 
         public void SetCorrectVisual()

@@ -25,6 +25,7 @@ namespace Gameplay.LD
         [SerializeField] private TooltipForTrigger _itemIconSpritePrefab;
         [SerializeField] private Transform _itemIconPosition;
         [SerializeField] private SO_Item _itemNeedData;
+        [SerializeField] private KeyCondition _keyCondition;
         
         Coroutine _seeingRoutine = null;
         PlayerInventory _playerInventoryInstance = null;
@@ -60,20 +61,24 @@ namespace Gameplay.LD
         
         public void Interact(ulong clientId)
         {
+            // popups
             if (_playerInventoryInstance)
             {
                 if (_itemNeedData)
                 {
-                    if (!_playerInventoryInstance.HasThisItemInInventory(_itemNeedData))
+                    if (!_keyCondition.IsOpen)
                     {
-                        InvokeEvent(new OnShowPopupInfo_EVENT()
+                        if (!_playerInventoryInstance.HasThisItemInInventory(_itemNeedData))
                         {
-                            KeyEvent = $"NEED_ITEM_{_itemNeedData.ItemName}_EVENT",
-                            Message = $"You need the {_itemNeedData.ItemName}.",
-                            ColorBackground = Color.bisque,
-                            Duration = 1.5f,
-                            Priority = 2
-                        });
+                            InvokeEvent(new OnShowPopupInfo_EVENT()
+                            {
+                                KeyEvent = $"NEED_ITEM_{_itemNeedData.ItemName}_EVENT",
+                                Message = $"You need the {_itemNeedData.ItemName}.",
+                                ColorBackground = Color.bisque,
+                                Duration = 1.5f,
+                                Priority = 2
+                            });
+                        }
                     }
                 }
             }
@@ -151,6 +156,7 @@ namespace Gameplay.LD
         private void CreateItemIcon()
         {
             if (!_itemIconSpritePrefab || !_itemIconPosition || !_itemNeedData) return;
+            if (!_keyCondition || _keyCondition.IsOpen) return;
             
             TooltipForTrigger tooltip = Instantiate(_itemIconSpritePrefab, _itemIconPosition.position, _itemIconPosition.rotation);
 

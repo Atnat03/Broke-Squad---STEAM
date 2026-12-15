@@ -8,9 +8,11 @@ namespace Gameplay.Items
     public class ItemContext
     {
         public ItemCore Core { get; }
+        public ItemPickup Pickup { get; }
         public PlayerInventory Inventory { get; }
         public Camera Camera { get; }
         private readonly PlayerInventoryReplication _replication;
+        public bool IsHold { get; }
 
         public ItemContext(ItemCore core, Camera camera, PlayerInventory inventory)
         {
@@ -18,6 +20,14 @@ namespace Gameplay.Items
             Camera = camera;
             Inventory = inventory;
             _replication = inventory.GetComponent<PlayerInventoryReplication>();
+
+            IsHold = true;
+        }
+
+        public ItemContext(ItemPickup pickup)
+        {
+            IsHold = true;
+            Pickup = pickup;
         }
 
         public void SendToServer(IItemModule module, OnModuleDoAction_EVENT itemEvent)
@@ -28,6 +38,7 @@ namespace Gameplay.Items
         
         public void SendEventTo(ulong clientId, OnModuleDoAction_EVENT data) => _replication.SendEvent(clientId, data);
         public void SendEventToEveryone(OnModuleDoAction_EVENT data) => _replication.SendEventToEveryOne(data);
+        public void SendEventToEveryoneNotHold(OnModuleDoAction_EVENT data) => Pickup.EventEveryoneRpc(data);
         
         public Coroutine StartCoroutine(IEnumerator routine) => _replication != null ? _replication.StartCoroutine(routine) : null;
 
