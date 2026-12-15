@@ -1,13 +1,16 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using Bus;
 using Gameplay.Controller;
 using Gameplay.PlayerData;
 using Gameplay.UI;
 using MyPrint;
+using Network.Connections;
 using Network.HUB;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Gameplay.Other
 {
@@ -42,6 +45,9 @@ namespace Gameplay.Other
         private readonly NetworkVariable<int> _totalMoneyInTruck = new();
         
         private readonly NetworkVariable<float> _gameTimer = new();
+
+        [Header("Event to activate for late players")] 
+        [SerializeField] private UnityEvent _eventStartGame;
         
         public override void OnNetworkSpawn()
         {
@@ -57,6 +63,33 @@ namespace Gameplay.Other
 
                 ListenToEvent<OnPlayerSpawn>(_ => CheckIfTotalPlayerAreHere());
             }
+            
+            switch (PlayerLocalData.instance.TypeConnection)
+            {
+                case ConnectionType.Lobby:
+                    break;
+                case ConnectionType.Dev:
+                    if(IsServer)
+                        PlayStartEventsClientRpc();
+                    break;
+                case ConnectionType.LateJoin:
+                    if (HasStarted)
+                        PlayStartEvents();
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
+
+        private void PlayStartEvents()
+        {
+            _eventStartGame?.Invoke();
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void PlayStartEventsClientRpc()
+        {
+            _eventStartGame?.Invoke();
         }
 
         public override void OnNetworkDespawn()
@@ -168,17 +201,15 @@ namespace Gameplay.Other
 
         private IEnumerator WaitForStartingGame()
         {
-            ABPrint.Print("WaitForStartingGame");
-            
             OnStartAnimationClientRpc();
             yield return new WaitForSeconds(AnimationTime + 1);
             StartTheRealGame();
-            
-            ABPrint.Print("StartTheRealGame");
         }
 
         private void StartTheRealGame()
         {
+            ABPrint.Print("StartTheRealGame");
+            
             _isGameStated.Value = true;
             OnStartGameClientRpc();
         }

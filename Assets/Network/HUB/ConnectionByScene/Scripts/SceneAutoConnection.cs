@@ -110,6 +110,8 @@ namespace Network.HUB
             {
                 StartHost();
             }
+
+            PlayerLocalData.instance.TypeConnection = ConnectionType.Dev;
             
             InvokeEvent(new OnStartCreateGame_EVENT());
         
@@ -131,7 +133,7 @@ namespace Network.HUB
                 
                 yield return new WaitForSeconds(0.5f);
             }
-
+            
             if(NetworkManager.Singleton.IsServer)
             {
                 string sceneName = SceneUtility.GetScenePathByBuildIndex(_selectedSceneId);
