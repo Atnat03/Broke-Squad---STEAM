@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using Gameplay.Controller;
-using MyPrint;
+﻿using Gameplay.Controller;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -19,22 +17,31 @@ namespace Gameplay.LD
         [SerializeField] private float pushSpeed = 12f;
         [SerializeField] private float upwardSpeed = 0f;
         [SerializeField] private float decay = 15f;
-        
+
         public override void Activate(LDActivation activation)
         {
+            if (!IsServer) return;
+
             var nm = NetworkManager.Singleton;
-            var player = nm.ConnectedClients[activation.InstigatorClientId].PlayerObject.GetComponent<PlayerController>();
-            TryPush(player);
-        }
-        
-        private void TryPush(PlayerController other)
-        {
-            var player = other;
-            if (player == null) return;
+            if (!nm.ConnectedClients.TryGetValue(activation.InstigatorClientId, out var client)) return;
+
+            var playerObj = client.PlayerObject;
+            if (playerObj == null) return;
             
-            Vector3 dir = GetDirection(player.transform.position);
+            Vector3 dir = GetDirection(playerObj.transform.position);
             if (dir.sqrMagnitude < 1e-4f) return;
 
+            PushRpc(dir, RpcTarget.Single(activation.InstigatorClientId, RpcTargetUse.Temp));
+        }
+        
+        [Rpc(SendTo.SpecifiedInParams)]
+        private void PushRpc(Vector3 dir, RpcParams rpcParams = default)
+        {
+            var playerObj = NetworkManager.Singleton.LocalClient?.PlayerObject;
+            if (playerObj == null) return;
+
+            if (!playerObj.TryGetComponent(out PlayerController player)) return;
+            player.Motor.StopMoving();
             player.Push(dir * pushSpeed, upwardSpeed, decay);
         }
 
