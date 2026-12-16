@@ -43,8 +43,7 @@ public class SceneSpawner : NetworkBusListener
         if (!NetworkManager.ConnectedClients.TryGetValue(clientId, out var client)) return;
         if (client.PlayerObject != null) return;
 
-        int index = NetworkManager.ConnectedClientsIds.Count - 1;
-        var point = SpawnPointManager.instance.GetPlayerSpawnPoint(index);
+        var point = SpawnPointManager.instance.GetPlayerSpawnPoint((int)clientId);
 
         var player = Instantiate(playerPrefab, point.position, point.rotation);
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
