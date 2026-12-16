@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Bus;
 using Gameplay.Items.PickingUp;
 using Gameplay.Other.SuspiciousSound;
+using MyPrint;
 using Unity.Netcode;
 using Unity.Netcode.Components;
 using UnityEngine;
@@ -86,7 +87,14 @@ namespace Gameplay.Items
             if (IsServer)
             {
                 if (_instance == null)
+                {
+                    ABPrint.Print("Initialize cause no instance");
+                    
+                    ItemContext context = new ItemContext(this);
                     _instance = new ItemInstance(_itemData);
+                    foreach (var module in Instance.AllModules())
+                        module.Initialize(context);
+                }
 
                 _networkInstanceId.Value = _instance.InstanceId;
                 
@@ -362,5 +370,8 @@ namespace Gameplay.Items
                 r.SetPropertyBlock(_visionBlock);
             }
         }
+        
+        [Rpc(SendTo.Everyone)]
+        public void EventEveryoneRpc(OnModuleDoAction_EVENT data) => EventBus.InvokeEvent(data);
     }
 }

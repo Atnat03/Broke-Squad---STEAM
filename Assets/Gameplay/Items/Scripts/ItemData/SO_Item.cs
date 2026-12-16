@@ -21,6 +21,7 @@ namespace Gameplay.Items
         [SerializeReference] public List<IPassif> PassifList;
         [SerializeField] public bool AlreadyOnVision = false;
         [SerializeField] public Color32 VisionColor = Color.red;
+        [SerializeField] public bool ShowPingOnVision = true;
         
         public void SetID(int id) => ID = id;
     }

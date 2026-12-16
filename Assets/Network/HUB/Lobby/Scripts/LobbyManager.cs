@@ -310,6 +310,8 @@ namespace Network.HUB
 
                 OnJoinLobby?.Invoke(_joinedLobby, true);
 
+                PlayerLocalData.instance.TypeConnection = ConnectionType.Lobby;
+                
                 Debug.Log("Lobby created !! " + lobby.Name + " / " + lobby.Id);
             }
             catch (LobbyServiceException e)
@@ -346,6 +348,8 @@ namespace Network.HUB
                     });
 
                 OnJoinLobby?.Invoke(_joinedLobby, false);
+                
+                PlayerLocalData.instance.TypeConnection = ConnectionType.Lobby;
             }
             catch (LobbyServiceException e)
             {
