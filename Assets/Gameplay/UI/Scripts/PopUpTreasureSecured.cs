@@ -1,0 +1,35 @@
+using Bus;
+using Gameplay.Items;
+using Gameplay.UI;
+using MyPrint;
+using Unity.Netcode;
+using UnityEngine;
+
+public class PopUpTreasureSecured : NetworkBusListener
+{
+    public void OnCollisionEnter(Collision other)
+    {
+        if(!IsServer) return;
+        
+        if (other.collider.transform.root.TryGetComponent(out ItemPickup item))
+        {
+            if (item.Instance.GetModule(typeof(TreasureModule)) is TreasureModule treasure)
+            {
+                SendPopUpRpc();
+            }
+        }
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void SendPopUpRpc()
+    {
+        InvokeEvent(new OnShowPopupInfo_EVENT()
+        {
+            KeyEvent = "TREASURE_SECURED",
+            Message = "Treasure secured !",
+            ColorBackground =  Color.gold,
+            Duration = 1,
+            Priority = 3
+        });
+    }
+}
