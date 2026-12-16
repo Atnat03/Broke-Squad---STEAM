@@ -66,7 +66,7 @@ namespace Gameplay.LD
             {
                 if (_itemNeedData)
                 {
-                    if (!_keyCondition.IsOpen)
+                    if (_keyCondition && !_keyCondition.IsOpen)
                     {
                         if (!_playerInventoryInstance.HasThisItemInInventory(_itemNeedData))
                         {
@@ -156,7 +156,10 @@ namespace Gameplay.LD
         private void CreateItemIcon()
         {
             if (!_itemIconSpritePrefab || !_itemIconPosition || !_itemNeedData) return;
-            if (!_keyCondition || _keyCondition.IsOpen) return;
+            if (_keyCondition)
+            {
+                if(_keyCondition.IsOpen) return;
+            }
             
             TooltipForTrigger tooltip = Instantiate(_itemIconSpritePrefab, _itemIconPosition.position, _itemIconPosition.rotation);
 
