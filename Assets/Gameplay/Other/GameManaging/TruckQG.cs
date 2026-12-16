@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Bus;
 using Gameplay.Items;
+using Gameplay.UI;
 using MyPrint;
 using Unity.Netcode;
 using UnityEditor;
@@ -90,9 +91,10 @@ namespace Gameplay.Other
                 }
             }
 
+            if(!hasTheGoal) SendPopUpCantWinRpc(false);
             if (totalPlayerIn != NetworkManager.ConnectedClients.Count)
             {
-                SendPopUpCantWinRpc();
+                SendPopUpCantWinRpc(hasTheGoal);
                 hasTheGoal = false;
             }
             
@@ -104,12 +106,31 @@ namespace Gameplay.Other
         }
 
         [Rpc(SendTo.Everyone)]
-        private void SendPopUpCantWinRpc()
+        private void SendPopUpCantWinRpc(bool hasTheGoal)
         {
-            InvokeEvent(new OnModuleDoAction_EVENT
+            if (hasTheGoal)
             {
-                KeyEvent = _keyEventCantWin
-            });
+                InvokeEvent(new OnShowPopupInfo_EVENT()
+                {
+                    KeyEvent = _keyEventCantWin,
+                    Message = "Need everybody in the truck !",
+                    ColorBackground =  Color.orange,
+                    Duration = 1,
+                    Priority = 2
+                });
+            }
+            else
+            {
+                InvokeEvent(new OnShowPopupInfo_EVENT()
+                {
+                    KeyEvent = "NEED_OBJECTIVE_POPUP",
+                    Message = "Need the objective to leave !",
+                    ColorBackground =  Color.orange,
+                    Duration = 1,
+                    Priority = 2
+                });
+            }
+            
         }
     }
 }

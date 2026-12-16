@@ -13,11 +13,16 @@ namespace Gameplay.LD
 		[Header("Sfx")]
 		[SerializeField, SoundName] private string _sfxGoodKey;
 		[SerializeField, SoundName] private string _sfxWrongKey;
+
+		public bool IsOpen => _isOpen.Value;
+		
+		private readonly NetworkVariable<bool> _isOpen = new NetworkVariable<bool>();
 		
 		public override bool CanActivate(LDActivation activation)
 		{
+			if(IsOpen) return false;
 			if (!activation.TryGetInstigator(out var playerNO)) return false;
-
+			
 			PlayerInventory inventory = playerNO.GetComponentInChildren<PlayerInventory>();
 			if (inventory == null) return false;
 
@@ -32,7 +37,8 @@ namespace Gameplay.LD
 					
 					if (b)
 					{
-						first.Condition.UseItem();
+						_isOpen.Value = true;
+						first.Condition?.UseItem();
 					}
 
 					ReplicateSoundRpc(b);

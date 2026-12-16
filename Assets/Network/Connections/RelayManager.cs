@@ -17,11 +17,9 @@ namespace Network.Connections
     {
         [SerializeField] private int _maxPlayerConnexions = 5;
         [SerializeField] private string _hubSceneName = "HUB";
-        [SerializeField] private float _joinTimeout = 15f;
         
         private const string PREF_LAST_CODE = "LastJoinCode";
         
-        public static string SavedJoinCode => PlayerPrefs.GetString(PREF_LAST_CODE, "");
         public static bool IsJoining { get; private set; }
         public static string LastJoinCode;
         public static RelayManager instance;
@@ -80,12 +78,6 @@ namespace Network.Connections
                 utp.SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, "dtls"));
 
                 var nm = NetworkManager.Singleton;
-                nm.ConnectionApprovalCallback = (req, res) =>
-                {
-                    res.Approved = true;
-                    res.CreatePlayerObject = false;
-                    res.Pending = false;
-                };
                 
                 nm.StartHost();
 
@@ -104,10 +96,7 @@ namespace Network.Connections
         
         public async Task<bool> JoinRelay(string joinCode)
         {
-            if (IsJoining) return false;
-
             joinCode = joinCode?.Trim().ToUpperInvariant();
-            Debug.Log($"[JoinRelay] code = '{joinCode}'");
 
             if (string.IsNullOrEmpty(joinCode) || joinCode == "0")
             {
@@ -119,12 +108,8 @@ namespace Network.Connections
             try
             {
                 await InitializeServices();
-                Debug.Log("[JoinRelay] services OK");
-
-                await EnsureNetworkStopped();
-
+                
                 JoinAllocation joinAllocation = await RelayService.Instance.JoinAllocationAsync(joinCode);
-                Debug.Log("[JoinRelay] allocation OK");
 
                 var utp = NetworkManager.Singleton.GetComponent<UnityTransport>();
                 utp.SetRelayServerData(AllocationUtils.ToRelayServerData(joinAllocation, "dtls"));
@@ -132,23 +117,9 @@ namespace Network.Connections
                 NetworkManager.Singleton.OnClientDisconnectCallback += OnDisc;
                 if (!NetworkManager.Singleton.StartClient())
                 {
-                    Debug.LogWarning("[JoinRelay] StartClient a renvoyé false");
                     return false;
                 }
-
-                float t = _joinTimeout;
-                while (!NetworkManager.Singleton.IsConnectedClient)
-                {
-                    t -= Time.unscaledDeltaTime;
-                    if (t <= 0f || !NetworkManager.Singleton.IsListening)
-                    {
-                        Debug.LogWarning($"[JoinRelay] échec connexion (timeout={t <= 0f}, listening={NetworkManager.Singleton.IsListening})");
-                        await EnsureNetworkStopped();
-                        return false;
-                    }
-                    await Task.Yield();
-                }
-
+                
                 SaveCode(joinCode);
                 return true;
             }
@@ -170,8 +141,7 @@ namespace Network.Connections
             }
         }
 
-        private void OnDisc(ulong id) =>
-            Debug.LogWarning($"[JoinRelay] déconnecté : '{NetworkManager.Singleton.DisconnectReason}'");
+        private void OnDisc(ulong id) => Debug.LogWarning($"[JoinRelay] déconnecté : '{NetworkManager.Singleton.DisconnectReason}'");
             
         #endregion
         

@@ -1,4 +1,5 @@
 ﻿using System;
+using Gameplay.UI;
 using MyPrint;
 using Unity.Collections;
 using UnityEngine;
@@ -16,7 +17,13 @@ namespace Gameplay.Items
         
         [SerializeField] private float _startPercentValue = 100;
         [SerializeField, Tooltip("En %")] private float _electricNeededToUse = 10;
+        
+        [Header("Popup")]
         [SerializeField] private string _keyEventCantUse = "CANT_USE_ELECTRIC";
+        [SerializeField] string popupMessage = "You don't have battery !";
+        [SerializeField] private Color popupColor = Color.softRed;
+        [SerializeField] private float popupDuration = 1f;
+        [SerializeField] private int priority = 5;
 
         [Header("SFX")] 
         [SerializeField, SoundName] private string _sfxCharge;
@@ -36,6 +43,15 @@ namespace Gameplay.Items
             
             if (!r)
             {
+                Context.Inventory.InvokeEvent(new OnShowPopupInfo_EVENT()
+                {
+                    KeyEvent = _keyEventCantUse,
+                    Message = popupMessage,
+                    ColorBackground =  popupColor,
+                    Duration = popupDuration,
+                    Priority = priority
+                });
+                
                 Context.SendEventTo(Context.Inventory.OwnerClientId, new OnModuleDoAction_EVENT
                 {
                     KeyEvent = _keyEventCantUse,
@@ -71,8 +87,10 @@ namespace Gameplay.Items
 
         protected override void OnComeInHand()
         {
+            ABPrint.Print("OnComeinHand", ABColor.White);
             _isInHand = true;
             if (!Context.Inventory.IsServer) return;
+            
 
             SendUI(true, _currentPercentValue, -1);
             SendHasPileView(_currentPercentValue > 0);
@@ -99,6 +117,15 @@ namespace Gameplay.Items
             {
                 ClientId = Context.Inventory.OwnerClientId,
                 KeyEvent = _keyEventAddNewPile
+            });
+            
+            Context.Inventory.InvokeEvent(new OnShowPopupInfo_EVENT()
+            {
+                KeyEvent = _keyEventAddNewPile,
+                Message = "Battery inserted",
+                ColorBackground =  Color.softYellow,
+                Duration = 1,
+                Priority = 3
             });
             
             if (_isInHand)
@@ -132,13 +159,24 @@ namespace Gameplay.Items
 
         private void SendHasPileView(bool state)
         {
-            Context.SendEventToEveryone(new OnModuleDoAction_EVENT
+            ulong instanceId = Context.IsHold ? Context.Core.Instance.InstanceId : Context.Pickup.Instance.InstanceId;
+
+            OnModuleDoAction_EVENT e = new OnModuleDoAction_EVENT
             {
                 ClientId = Context.Inventory.OwnerClientId,
                 KeyEvent = _keyEventPile,
-                InstanceId = Context.Core.Instance.InstanceId,
+                InstanceId = instanceId,
                 ValueB = state
-            });
+            };
+            
+            if (Context.IsHold)
+            {
+                Context.SendEventToEveryone(e);
+            }
+            else
+            {
+                Context.SendEventToEveryoneNotHold(e);
+            }
         }
 
         public void SetCorrectVisual()

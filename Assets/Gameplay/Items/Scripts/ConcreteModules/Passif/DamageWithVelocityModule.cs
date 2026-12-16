@@ -17,6 +17,9 @@ namespace Gameplay.Items
         [SerializeField] private bool _canDamagePlayer = true;
         [SerializeField] private bool _destroyOnApplyDamage = false;
         
+        [Header("SFX")]
+        [SerializeField, SoundName] private string _hitSound;
+        
         private Rigidbody _rb;
         
         public void OnCollide(Collision collision, ItemPickup item)
@@ -37,6 +40,12 @@ namespace Gameplay.Items
                     if (!_canDamagePlayer)
                         return;
                 }
+                
+                Context.SendSoundToEveryone(new OnModuleDoAction_EVENT
+                {
+                    ValueS = _hitSound,
+                    Position = item.transform.position,
+                });
                 
                 damageable.ApplyDamage(_damage, item.NetworkObject);
             }

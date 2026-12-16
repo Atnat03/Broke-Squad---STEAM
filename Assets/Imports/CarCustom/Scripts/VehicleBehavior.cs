@@ -37,7 +37,6 @@ namespace Vehicle
         InputAction _moveAction;
         float _accelInput;
         float _steerInput;
-        float _velocity;
         
         //Network
         public const ulong NoDriver = ulong.MaxValue;
@@ -55,8 +54,6 @@ namespace Vehicle
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody>();
-
-            _velocity = 0;
             
             _inputs = new Player();
             _moveAction = _inputs.Gameplay.Movement;

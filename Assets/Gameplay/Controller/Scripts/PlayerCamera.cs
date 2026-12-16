@@ -102,8 +102,6 @@ namespace Gameplay.Controller
         private float _lastWeight;
         private float _sensMultiplier = 1f;
         public float OverrideWeight => _override?.Weight ?? 0f;
-
-        
         
         private void Awake()
         {

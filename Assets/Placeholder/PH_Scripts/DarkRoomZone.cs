@@ -15,35 +15,27 @@ public class DarkRoomZone : MonoBehaviour
     private void Awake()
     {
         GetComponent<Collider>().isTrigger = true;
-        Debug.Log($"[DarkRoomZone] Prêt sur '{name}'", this);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log($"[DarkRoomZone] ENTER : '{other.name}' (tag '{other.tag}')", other);
-
         var sw = other.GetComponentInParent<LightLayerSwitcher>();
         if (sw != null) sw.EnterDark(blackoutMask.value);
 
         var player = GetPlayerRoot(other);
         if (player == null)
         {
-            Debug.Log($"[DarkRoomZone] Aucun objet tagué 'Player' trouvé sur '{other.name}' ou ses parents.", other);
             return;
         }
-        Debug.Log($"[DarkRoomZone] Joueur trouvé : '{player.name}'", player);
 
         playersInside.TryGetValue(player, out int count);
         playersInside[player] = count + 1;
-        Debug.Log($"[DarkRoomZone] '{player.name}' compteur = {count + 1}", player);
 
         if (count == 0) SetPseudoColor(player, darkColor);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        Debug.Log($"[DarkRoomZone] EXIT : '{other.name}'", other);
-
         var sw = other.GetComponentInParent<LightLayerSwitcher>();
         if (sw != null) sw.ExitDark();
 
@@ -52,12 +44,10 @@ public class DarkRoomZone : MonoBehaviour
 
         if (!playersInside.TryGetValue(player, out int count))
         {
-            Debug.LogWarning($"[DarkRoomZone] '{player.name}' sort mais n'était pas enregistré comme entré.", player);
             return;
         }
 
         count--;
-        Debug.Log($"[DarkRoomZone] '{player.name}' compteur = {count}", player);
 
         if (count <= 0)
         {
@@ -72,7 +62,6 @@ public class DarkRoomZone : MonoBehaviour
 
     [SerializeField] private string playerLayerName = "Player";
 
-// Remonte jusqu'à l'objet le plus haut qui est sur le layer Player
     private Transform GetPlayerRoot(Collider other)
     {
         int playerLayer = LayerMask.NameToLayer(playerLayerName);
@@ -92,28 +81,22 @@ public class DarkRoomZone : MonoBehaviour
         Transform pseudo = FindChildRecursive(player, pseudoObjectName);
         if (pseudo == null)
         {
-            Debug.LogError($"[DarkRoomZone] Aucun enfant nommé '{pseudoObjectName}' sous '{player.name}'. Vérifie le nom exact (majuscules, espaces) et qu'il est bien sous l'objet tagué Player.", player);
             return;
         }
-        Debug.Log($"[DarkRoomZone] Objet '{pseudoObjectName}' trouvé : '{GetPath(pseudo)}'", pseudo);
 
         var ugui = pseudo.GetComponentInChildren<TextMeshProUGUI>(true);
         if (ugui != null)
         {
             ugui.color = color;
-            Debug.Log($"[DarkRoomZone] Couleur de '{ugui.name}' → {color}", ugui);
             return;
         }
 
         var anyTmp = pseudo.GetComponentInChildren<TMP_Text>(true);
         if (anyTmp != null)
         {
-            Debug.LogWarning($"[DarkRoomZone] Pas de TextMeshProUGUI, mais un {anyTmp.GetType().Name} sur '{anyTmp.name}'. Couleur appliquée quand même.", anyTmp);
             anyTmp.color = color;
             return;
         }
-
-        Debug.LogError($"[DarkRoomZone] Aucun composant TextMeshPro sur '{pseudo.name}' ni ses enfants.", pseudo);
     }
 
     private Transform FindChildRecursive(Transform parent, string childName)

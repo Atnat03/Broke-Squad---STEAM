@@ -1,9 +1,6 @@
-﻿using System;
-using MyPrint;
+﻿using MyPrint;
 using TMPro;
-using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Network.Connections.JoinPlayedGame
 {
@@ -14,6 +11,8 @@ namespace Network.Connections.JoinPlayedGame
         public async void JoinAGame()
         {
             if (RelayManager.IsJoining) return;
+            
+            PlayerLocalData.instance.TypeConnection = ConnectionType.LateJoin;
             
             bool ok = await RelayManager.instance.JoinRelay(inputField.text);
 

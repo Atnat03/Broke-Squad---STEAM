@@ -262,8 +262,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  _setSfx: 
-  _clearedSfx: 
+  _setSfx: SFX_SO_LD/VentOpen
+  _clearedSfx: SFX_SO_LD/VentClose
 --- !u!1 &1888975203940841694
 GameObject:
   m_ObjectHideFlags: 0
@@ -531,10 +531,11 @@ Transform:
   m_GameObject: {fileID: 2312578277433064476}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.08000017, z: 0.000000067055225}
+  m_LocalPosition: {x: 0, y: 0.08000004, z: 0.000000067055225}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6721732243283540503}
   m_Father: {fileID: 5326435288511829027}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1289487023614934497
@@ -586,10 +587,11 @@ MonoBehaviour:
       Icon: {fileID: 0}
     _requiredModule:
       rid: -2
-  _timeNeedToTriggerIcon: 2
-  _itemIconSpritePrefab: {fileID: 0}
-  _itemIconPosition: {fileID: 0}
-  _itemNeedData: {fileID: 0}
+  _timeNeedToTriggerIcon: 1
+  _itemIconSpritePrefab: {fileID: 9221202715326920400, guid: d048bfd8a7837f34789509da8c3231ca, type: 3}
+  _itemIconPosition: {fileID: 6721732243283540503}
+  _itemNeedData: {fileID: 11400000, guid: 28feb0c77d8975c448b9b1854e4413fb, type: 2}
+  _keyCondition: {fileID: 8576816205767835891}
   PlayerWhoTriggerId: 0
   references:
     version: 2
@@ -1646,8 +1648,8 @@ MonoBehaviour:
   _flag: 2
   _triggerOpen: Open
   _triggerClose: Close
-  _soundTriggerOn: 
-  _soundTriggerOff: 
+  _soundTriggerOn: SFX_SO_LD/VentOpen
+  _soundTriggerOff: SFX_SO_LD/VentClose
 --- !u!1 &6435551045936671114
 GameObject:
   m_ObjectHideFlags: 0
@@ -2175,6 +2177,37 @@ MonoBehaviour:
     Message: opened a
     InteractTrigger: {fileID: 0}
     MessageWithoutInteract: vent.
+--- !u!1 &8158203944536584719
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6721732243283540503}
+  m_Layer: 9
+  m_Name: PopupPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6721732243283540503
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8158203944536584719}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0.001, y: 0, z: 0.02}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5058391382989745024}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &8167196832206438937
 GameObject:
   m_ObjectHideFlags: 0
@@ -2462,7 +2495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2994236569
+  GlobalObjectIdHash: 594186752
   InScenePlacedSourceGlobalObjectIdHash: 594186752
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0

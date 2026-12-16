@@ -142,7 +142,7 @@ public class PhotoModuleOnGroundView : NetworkBehaviour
         _currentTexture = null;
     }
 
-    private void OnDestroy()
+    public override void OnDestroy()
     {
         Cleanup();
     }

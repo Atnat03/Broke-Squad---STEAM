@@ -32,6 +32,7 @@ namespace Gameplay.Items
         {
             if(_bridge)
             {
+                _bridge.PlayerInventory.OnSlotsChanged += RefreshInventoryUI;
                 _bridge.PlayerInventory.OnSlotSelectedChanged += SelectedSlotChanged;
                 _bridge.PlayerInventory.OnUpdateSlots += UpdateSlots;
                 _bridge.PlayerInventory.OnPickupItem += PickupItem;
@@ -43,16 +44,37 @@ namespace Gameplay.Items
             
             _tooltipParent.SetActive(false);
         }
-        
+
         void OnDisable()
         {
             if (_bridge)
             {
+                _bridge.PlayerInventory.OnSlotsChanged -= RefreshInventoryUI;
                 _bridge.PlayerInventory.OnSlotSelectedChanged -= SelectedSlotChanged;
                 _bridge.PlayerInventory.OnUpdateSlots -= UpdateSlots;
                 _bridge.PlayerInventory.OnPickupItem -= PickupItem;
                 _bridge.PlayerInventory.OnDropItem -= DropItem;
                 _bridge.PlayerInventory.OnTooltipChange -= UpdateTooltip;
+            }
+        }
+        
+        private void RefreshInventoryUI()
+        {
+            for (int i = 0; i < _slotsUIList.Length; i++)
+            {
+                int id = _bridge.PlayerInventory.GetSlotItemId(i);
+
+                Sprite icon = _emptyIcon;
+
+                if (id != -1)
+                {
+                    SO_Item data = _bridge.PlayerInventory.DataBase.GetItemData(id);
+
+                    if (data && data.Icon)
+                        icon = data.Icon;
+                }
+
+                _slotsUIList[i].SetIcon(icon);
             }
         }
 
@@ -76,21 +98,15 @@ namespace Gameplay.Items
         
         private void UpdateSlots(int selected, int id)
         {
-            if (selected < 0 || selected >= _slotsUIList.Length) return;
+            if (selected < 0 || selected >= _slotsUIList.Length)
+                return;
 
             for (int i = 0; i < _slotsUIList.Length; i++)
-                _slotsUIList[i].SetSelectedImage(i == selected);
-
-            Sprite icon = _emptyIcon;
-
-            if (id != -1)
             {
-                SO_Item data = _bridge.PlayerInventory.DataBase.GetItemData(id);
-                if (data && data.Icon)
-                    icon = data.Icon;
+                _slotsUIList[i].SetSelectedImage(i == selected);
             }
-            
-            _slotsUIList[selected].SetIcon(icon);
+
+            RefreshInventoryUI();
         }
 
         private void PickupItem()

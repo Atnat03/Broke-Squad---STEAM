@@ -27,7 +27,7 @@ public class BallReset : NetworkBehaviour
         else ResetBallServerRpc();
     }
 
-    [Rpc(SendTo.Server, RequireOwnership = false)]
+    [Rpc(SendTo.Server)]
     private void ResetBallServerRpc() => DoReset();
 
     private void DoReset()

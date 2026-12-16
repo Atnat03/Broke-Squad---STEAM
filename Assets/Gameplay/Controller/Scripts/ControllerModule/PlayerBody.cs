@@ -72,14 +72,6 @@ namespace Gameplay.Controller
         {
             _capsule.height = Mathf.MoveTowards(_capsule.height, _targetHeight, _profile.crouchTransitionSpeed * dt);
             Recenter();
-
-            return; //The bottom part was used to stretch the player visual
-            if (visual == null ) return;
-            float ratio = _capsule.height / _initialHeight;
-            visual.localScale = new Vector3(_visualBaseScale.x, _visualBaseScale.y * ratio, _visualBaseScale.z);
-            Vector3 pos = visual.localPosition;
-            pos.y = _bottomOffsetY + _capsule.height /2f;
-            visual.localPosition = pos;
         }
 
         //Only called on non-owner

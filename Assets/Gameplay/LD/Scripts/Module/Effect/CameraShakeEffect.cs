@@ -13,7 +13,6 @@ namespace Gameplay.LD
         
         public override void Activate(LDActivation activation)
         {
-            
             ReplicateCameraShakeRpc(activation.InstigatorClientId);
         }
 

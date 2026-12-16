@@ -57,7 +57,7 @@ namespace Gameplay.Controller
         #region Items
         private void AddMarker(ItemPickup item)
         {
-            if (item == null || _active.ContainsKey(item)) return;
+            if (item == null || _active.ContainsKey(item) || !item.Instance.Data.ShowPingOnVision) return;
 
             var marker = GetMarker();
             marker.Init(item.transform, item.Instance.Data.Icon, _offset, _cam);
@@ -77,7 +77,7 @@ namespace Gameplay.Controller
         private void AddMarker(LDElement element)
         {
             if (element == null || _triggersByElement.ContainsKey(element)) return;
-
+            
             _tmpTriggers.Clear();
             element.GetComponentsInChildren(true, _tmpTriggers);
 
@@ -86,6 +86,7 @@ namespace Gameplay.Controller
             {
                 var data = trigger.ItemNeedData;
                 if (data == null || data.Icon == null) continue;  
+                
                 if (_activeTriggers.ContainsKey(trigger)) continue;
 
                 var marker = GetMarker();
