@@ -12,6 +12,8 @@ namespace Network.Connections.JoinPlayedGame
         {
             if (RelayManager.IsJoining) return;
             
+            PlayerLocalData.instance.TypeConnection = ConnectionType.LateJoin;
+            
             bool ok = await RelayManager.instance.JoinRelay(inputField.text);
 
             if (!ok)

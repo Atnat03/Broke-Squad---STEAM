@@ -23,6 +23,7 @@ namespace Gameplay.Items
         private SerializedProperty _passif;
         private SerializedProperty _alreadyOnVision;
         private SerializedProperty _visionColor;
+        private SerializedProperty _showPingOnVision;
         
         private readonly Color _itemColor = new Color(0.1f, 0.3f, 0.2f); 
         private readonly Color _visualColor = new Color(0.3f, 0.25f, 0.15f); 
@@ -48,6 +49,7 @@ namespace Gameplay.Items
             _secondActions = serializedObject.FindProperty(nameof(SO_Item.SecondActionList));
             _alreadyOnVision = serializedObject.FindProperty(nameof(SO_Item.AlreadyOnVision));
             _passif = serializedObject.FindProperty(nameof(SO_Item.PassifList));
+            _showPingOnVision = serializedObject.FindProperty(nameof(SO_Item.ShowPingOnVision));
             
             UpdateAssetIcon(true);
         }
@@ -67,6 +69,7 @@ namespace Gameplay.Items
             EditorGUILayout.PropertyField(_weight);
             EditorGUILayout.PropertyField(_alreadyOnVision);
             EditorGUILayout.PropertyField(_visionColor);
+            EditorGUILayout.PropertyField(_showPingOnVision);
             EndSection();
             
             //Visuels
