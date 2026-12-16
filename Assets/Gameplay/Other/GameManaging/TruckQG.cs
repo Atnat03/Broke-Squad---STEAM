@@ -6,6 +6,7 @@ using MyPrint;
 using Unity.Netcode;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Gameplay.Other
 {
@@ -18,6 +19,7 @@ namespace Gameplay.Other
 
         [Header("Event pop up")] 
         [SerializeField] private string _keyEventCantWin = "CANT_WIN_EVENT";
+        [SerializeField] private string _keyEventTreasureSecured = "TREASURE_SECURED";
 
         public override void OnNetworkSpawn()
         {
@@ -39,7 +41,7 @@ namespace Gameplay.Other
         {
             TryToWinServerRpc();
         }
-
+        
         [Rpc(SendTo.Server)]
         private void TryToWinServerRpc()
         {
@@ -130,7 +132,6 @@ namespace Gameplay.Other
                     Priority = 2
                 });
             }
-            
         }
     }
 }
