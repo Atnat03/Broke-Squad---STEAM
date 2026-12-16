@@ -20,11 +20,13 @@ namespace Gameplay.Other.Sound.Music
         
         public override void OnNetworkSpawn()
         {
+            if (_audioSource != null && _musicGroup != null)
+                _audioSource.outputAudioMixerGroup = _musicGroup;
+            
             if (!IsServer)
                 return;
 
-            if (_audioSource != null && _musicGroup != null)
-                _audioSource.outputAudioMixerGroup = _musicGroup;
+            
 
             ListenToEvent<OnGrabGoal_EVENT>(ChangeMusicToDangerous);
             ListenToEvent<OnLockDownStart_EVENT>(ChangeMusicToLockDown);
