@@ -1,7 +1,9 @@
 using System.Collections;
 using Bus;
+using Gameplay.Other;
 using TMPro;
 using Unity.Collections;
+using Unity.Netcode;
 using UnityEngine;
 
 namespace Gameplay.UI
@@ -11,18 +13,14 @@ namespace Gameplay.UI
         public FixedString128Bytes KeyEvent;
     }
 
-    public struct OnDialogueNext_EVENT
-    {
-    }
+    public struct OnDialogueNext_EVENT { }
 
-    [CreateAssetMenu(menuName = "UI/Dialogue")]
-    public class DialogueData : ScriptableObject
+    public struct OnFinishDialogue
     {
-        public string Key;
-        [TextArea] public string[] Lines;
+        public ulong ClientId;
     }
-
-    public class DialogueView : NetworkBusListener
+    
+    public class DialogueView : MonoBusListener
     {
         [SerializeField] private Animator animator;
         [SerializeField] private TextMeshProUGUI label;
@@ -39,9 +37,10 @@ namespace Gameplay.UI
         private void OnEnable()
         {
             ListenToEvent<OnDialogueShow_EVENT>(Show);
+            ListenToEvent<OnStartTheGame>(_ => animator.gameObject.SetActive(false));
             ListenToEvent<OnDialogueNext_EVENT>(Next);
         }
-
+        
         private void OnDisable()
         {
             StopTyping();
@@ -49,20 +48,27 @@ namespace Gameplay.UI
 
         private void Show(OnDialogueShow_EVENT data)
         {
-            var key = data.KeyEvent.ToString();
+            animator.gameObject.SetActive(true);
+            
+            var key = data.KeyEvent;
             var dialogue = System.Array.Find(dialogues, d => d.Key == key);
+            
             if (dialogue == null || dialogue.Lines.Length == 0) return;
 
             _current = dialogue;
             _index = 0;
+            
             animator.SetBool("IsOpen", true);
             StartTyping(_current.Lines[_index]);
         }
 
         private void Next(OnDialogueNext_EVENT data)
         {
-            Debug.Log("{DialogueView} Next");
-            if (_current == null) return;
+            if (_current == null)
+            {
+                Finish();
+                return;
+            }
             
             if (_isTyping)
             {
@@ -73,9 +79,8 @@ namespace Gameplay.UI
             _index++;
             if (_index >= _current.Lines.Length)
             {
-                _current = null;
-                label.text = "";
-                animator.SetBool("IsOpen", false);
+                Finish();
+                
                 return;
             }
 
@@ -83,6 +88,18 @@ namespace Gameplay.UI
             StartTyping(_current.Lines[_index]);
         }
 
+        private void Finish()
+        {
+            _current = null;
+            label.text = "";
+            animator.SetBool("IsOpen", false);
+
+            InvokeEvent(new OnFinishDialogue
+            {
+                ClientId = NetworkManager.Singleton.LocalClientId,
+            });
+        }
+        
         private void StartTyping(string text)
         {
             StopTyping();
