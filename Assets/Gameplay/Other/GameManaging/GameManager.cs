@@ -207,7 +207,6 @@ namespace Gameplay.Other
         {
             if(!IsServer) return;
             
-            
             _isGameStated.Value = true;
             OnStartGameClientRpc();
         }
@@ -222,8 +221,10 @@ namespace Gameplay.Other
         [Rpc(SendTo.Everyone)]
         private void OnStartGameClientRpc()
         {
+            _eventStartGame?.Invoke();
             InvokeEvent(new OnLoadingScreenAppear { IsVisible = false });
             InvokeEvent(new OnStartTheGame());
+            InvokeEvent(new OnCinematicFinish_EVENT());
         }
         
         [Rpc(SendTo.Server)]

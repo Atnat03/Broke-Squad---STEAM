@@ -5,11 +5,13 @@ using Network.HUB;
 using NUnit.Framework;
 using Unity.Netcode;
 
-public struct OnNewPlayerFinish
+public struct OnNewPlayerFinish_EVENT
 {
     public NetworkList<ulong> PlayerAlreadyFinished;
     public int MaxPlayerExpected;
 }
+
+public struct OnCinematicFinish_EVENT { }
 
 namespace Gameplay.Other.Cinematic
 {
@@ -26,7 +28,7 @@ namespace Gameplay.Other.Cinematic
 
         private void UpdateList()
         {
-            InvokeEvent(new OnNewPlayerFinish
+            InvokeEvent(new OnNewPlayerFinish_EVENT
             {
                 PlayerAlreadyFinished = _hasFinish,
                 MaxPlayerExpected = NetworkManager.Singleton.ConnectedClients.Count
@@ -47,12 +49,8 @@ namespace Gameplay.Other.Cinematic
             
             _hasFinish.Add(clientId);
             
-            ABPrint.Print("Finish : " + _hasFinish.Count + " / " + LocalTestOrNot.NumberPlayer, ABColor.Yellow);
-            
             if (_hasFinish.Count == LocalTestOrNot.NumberPlayer)
             {
-                ABPrint.Print("All finish !!", ABColor.Orange);
-                
                 GameManager.instance.StartTheRealGame();
             }
         }
