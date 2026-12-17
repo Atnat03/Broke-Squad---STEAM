@@ -37,18 +37,35 @@ MonoBehaviour:
   OffsetRotationDrop: {x: 0, y: 0, z: 0}
   FirstActionList:
   - rid: 7832863006510546944
+  - rid: 5418592706814542040
   SecondActionList:
   - rid: 7202345609054912641
   PassifList:
   - rid: 7202345609054912642
+  AlreadyOnVision: 0
   VisionColor:
     serializedVersion: 2
-    rgba: 4278190335
+    rgba: 4278234442
+  ShowPingOnVision: 0
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 5418592706814542040
+      type: {class: HealOtherModule, ns: Gameplay.Items, asm: Assembly-CSharp}
+      data:
+        _condition:
+          rid: 5418592706814542041
+        _healAmount: 50
+        _stringName: 
+        _volume: 0.5
+    - rid: 5418592706814542041
+      type: {class: NumberOfUseModule, ns: Gameplay.Items, asm: Assembly-CSharp}
+      data:
+        _numberOfUse: 3
+        _destroyWhenEmpty: 0
+        _keyEventCantUse: CANT_USE_NUMBER
     - rid: 7202345609054912641
       type: {class: ThrowModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
@@ -68,12 +85,14 @@ MonoBehaviour:
         _damage: 10
         _canDamagePlayer: 1
         _destroyOnApplyDamage: 0
+        _hitSound: 
     - rid: 7832863006510546944
       type: {class: SelfHealModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
         _condition:
           rid: 7832863006510546945
-        _amont: 50
+        _keyEvent: SELF_HEALING_EVENT
+        _amount: 50
     - rid: 7832863006510546945
       type: {class: NumberOfUseModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
