@@ -29,9 +29,10 @@ namespace Gameplay.Other
                 Message = new FixedString128Bytes(data.Message),
             };
             
-            _eventInGameList.Add(eventInGame);
+            if(!data.NotRegister)
+                _eventInGameList.Add(eventInGame);
 
-            DisplayMessageDebugClientRpc(_eventInGameList[^1].Message);
+            DisplayMessageDebugClientRpc(eventInGame.Message);
         }
 
         [Rpc(SendTo.Everyone)]
