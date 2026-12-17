@@ -257,6 +257,7 @@ namespace Gameplay.Controller
             _input.OnJumpPressed += _motor.BufferJump;
             _input.OnJumpPressed += () => { if (IsSitting) StandUp(); };
             _playerInput.OnInteractInput += () => {if (IsSitting) StandUp();};
+            _playerInput.OnNextDialogue += () => InvokeEvent(new OnDialogueNext_EVENT());
 
             footsteps.Init(PlaySound, this);
         }

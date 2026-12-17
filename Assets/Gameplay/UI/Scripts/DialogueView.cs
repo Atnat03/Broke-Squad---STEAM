@@ -61,6 +61,7 @@ namespace Gameplay.UI
 
         private void Next(OnDialogueNext_EVENT data)
         {
+            Debug.Log("{DialogueView} Next");
             if (_current == null) return;
             
             if (_isTyping)
