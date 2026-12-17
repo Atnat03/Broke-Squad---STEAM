@@ -18,7 +18,7 @@ namespace Gameplay.Other
         {
             if (IsServer)
             {
-                ListenToEvent<OnPlayerSpawn>(AddNewPlayerInList);
+                ListenToEvent<OnPlayerSpawnPersonalisation>(AddNewPlayerInList);
                 ListenToEvent<Win_EVENT>(WinSoDisplayPlayerData);
                 
                 ListenToEvent<OnAddKill_EVENT>(PlayerDoKill);
@@ -27,7 +27,7 @@ namespace Gameplay.Other
             }
         }
 
-        private void AddNewPlayerInList(OnPlayerSpawn data)
+        private void AddNewPlayerInList(OnPlayerSpawnPersonalisation data)
         {
             _playerDataInGameList.Add(new PlayerDataInGame
             {

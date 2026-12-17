@@ -54,16 +54,6 @@ namespace Gameplay.Other
             instance = this;
             _loose.OnValueChanged += OnLoose;
             
-            if (IsServer)
-            {
-                ListenToEvent<OnTryToWin_EVENT>(TryToWin);
-                ListenToEvent<DownedChanged_EVENT>(_ => CheckAllPlayersDown());
-                
-                NetworkManager.OnClientDisconnectCallback += OnClientDisconnected;
-
-                ListenToEvent<OnPlayerSpawn>(_ => CheckIfTotalPlayerAreHere());
-            }
-            
             switch (PlayerLocalData.instance.TypeConnection)
             {
                 case ConnectionType.Lobby:
@@ -78,6 +68,16 @@ namespace Gameplay.Other
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
+            }
+            
+            if (IsServer)
+            {
+                ListenToEvent<OnTryToWin_EVENT>(TryToWin);
+                ListenToEvent<DownedChanged_EVENT>(_ => CheckAllPlayersDown());
+                
+                NetworkManager.OnClientDisconnectCallback += OnClientDisconnected;
+
+                ListenToEvent<OnPlayerSpawn>(_ => CheckIfTotalPlayerAreHere());
             }
         }
 
@@ -185,7 +185,7 @@ namespace Gameplay.Other
         {
             if (!IsServer) return;
             
-            if (LocalTestOrNot.IsDevTest)
+            if (PlayerLocalData.instance.TypeConnection == ConnectionType.Dev)
             {
                 StartTheRealGame();
                 return;
