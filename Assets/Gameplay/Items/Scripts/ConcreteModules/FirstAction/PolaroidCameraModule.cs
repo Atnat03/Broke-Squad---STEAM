@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using Gameplay.UI;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -170,6 +171,8 @@ namespace Gameplay.Items
 
                 pickup.SetKinematic();
             }
+            
+            PhotoAlbumManager.Instance.SendPhotoToEveryone(data.BytesData);
             
             Context.SendEventToEveryone(new OnModuleDoAction_EVENT
             {

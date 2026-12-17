@@ -9,6 +9,7 @@ using MyPrint;
 using Network.Connections;
 using Network.HUB;
 using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -20,7 +21,6 @@ namespace Gameplay.Other
         public int TotalMoney;
     }
     
-    public struct OnStartAnimationStart{}
     public struct OnStartTheGame{}
     public struct Win_EVENT{}
     
@@ -30,8 +30,7 @@ namespace Gameplay.Other
         
         public float GameTime => _gameTimer.Value;
 
-        [Header("Testing")]
-        public float AnimationTime = 2;
+        [SerializeField] private string _cinematicDialogueKey = "BriefingCinematic";
         
         public bool HasStarted => _isGameStated.Value;
         private readonly NetworkVariable<bool> _isGameStated = new(false);
@@ -77,7 +76,7 @@ namespace Gameplay.Other
                 
                 NetworkManager.OnClientDisconnectCallback += OnClientDisconnected;
 
-                ListenToEvent<OnPlayerSpawn>(_ => CheckIfTotalPlayerAreHere());
+                ListenToEvent<OnPlayerSetUp_EVENT>(_ => CheckIfTotalPlayerAreHere());
             }
         }
 
@@ -180,7 +179,6 @@ namespace Gameplay.Other
             });
         }
         
-        
         private void CheckIfTotalPlayerAreHere()
         {
             if (!IsServer) return;
@@ -195,20 +193,20 @@ namespace Gameplay.Other
             if (_readyClients.Count < LocalTestOrNot.NumberPlayer) return;
 
             _startSequenceStarted = true;
-            StartCoroutine(WaitForStartingGame());
+
+            StartCoroutine(WaitForAnimation());
         }
 
-
-        private IEnumerator WaitForStartingGame()
+        private IEnumerator WaitForAnimation()
         {
+            yield return new WaitForSeconds(0.5f);
             OnStartAnimationClientRpc();
-            yield return new WaitForSeconds(AnimationTime + 1);
-            StartTheRealGame();
         }
 
-        private void StartTheRealGame()
+        public void StartTheRealGame()
         {
-            ABPrint.Print("StartTheRealGame");
+            if(!IsServer) return;
+            
             
             _isGameStated.Value = true;
             OnStartGameClientRpc();
@@ -218,7 +216,7 @@ namespace Gameplay.Other
         private void OnStartAnimationClientRpc()
         {
             InvokeEvent(new OnLoadingScreenAppear { IsVisible = false });
-            InvokeEvent(new OnStartAnimationStart());
+            InvokeEvent(new OnDialogueShow_EVENT{KeyEvent = _cinematicDialogueKey});
         }
         
         [Rpc(SendTo.Everyone)]

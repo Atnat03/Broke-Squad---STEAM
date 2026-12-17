@@ -11,7 +11,7 @@ namespace Gameplay.UI.Scripts
         
         public void OnEnable()
         {
-            ListenToEvent<OnStartAnimationStart>(_ =>
+            /*ListenToEvent<OnStartAnimationStart>(_ =>
             {
                 ABPrint.Print("Animation Start");
                 _animationUIForStart.SetActive(true);
@@ -20,7 +20,7 @@ namespace Gameplay.UI.Scripts
             {
                 ABPrint.Print("Start the game");
                 _animationUIForStart.SetActive(false);
-            });
+            });*/
         }
     }
 }
