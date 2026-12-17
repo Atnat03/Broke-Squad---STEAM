@@ -98,14 +98,26 @@ namespace Gameplay.LD
             if (_currentOccupant.Value == rpcParams.Receive.SenderClientId)
                 _currentOccupant.Value = NoPlayer;
         }
-        
 
+        
+        
         public void SetCanLeaveSeat(bool canLeave)
         {
-            if (!IsServer) return;
+            if (!IsServer)
+            {
+                SetCanLeaveServerRPC(canLeave);
+                return;
+            }
 
             _canLeaveSeat.Value = canLeave;
         }
+        
+        [Rpc(SendTo.Server)]
+        public void SetCanLeaveServerRPC(bool canLeave)
+        {
+            _canLeaveSeat.Value = canLeave;
+        }
+        
     }
     
 }
