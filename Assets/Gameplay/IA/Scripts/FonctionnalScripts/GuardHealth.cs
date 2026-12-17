@@ -1,13 +1,16 @@
 ﻿using System;
 using System.Collections;
+using Bus;
+using Gameplay.Items;
 using Gameplay.LD.Scripts;
+using Gameplay.Other;
 using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
 
 namespace Gameplay.IA
 {
-    public class GuardHealth : NetworkBehaviour, IDamageable, IStunnable
+    public class GuardHealth : NetworkBusListener, IDamageable, IStunnable
     {
         [Header("Settings")] 
         [SerializeField] private float _baseHP = 100;
@@ -59,6 +62,21 @@ namespace Gameplay.IA
             
             if (_currentHP.Value <= 0)
             {
+                if(source != null)
+                {
+                    ulong clientId = source.OwnerClientId;
+                    if (source.TryGetComponent(out ItemPickup pickup))
+                    {
+                        clientId = pickup.ThrownBy.Value;
+                    }
+
+                    InvokeEvent(new OnAddSuccess_EVENT
+                    {
+                        ClientID = clientId,
+                        Value = Brain.ParticipationGainWhenKill,
+                    });
+                }
+                
                 Death();
                 return;
             }

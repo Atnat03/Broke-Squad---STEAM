@@ -524,6 +524,7 @@ namespace Gameplay.Items
 
             pickup.Setup(item);
             pickup._isSaveForVision.Value = true;
+            pickup.ThrownBy.Value = OwnerClientId;
 
             pickup.GetComponent<NetworkObject>().Spawn();
             pickup.RB.isKinematic = false;

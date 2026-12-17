@@ -22,8 +22,6 @@ namespace Gameplay.Items
         {
             if (_alreadyTrigger != 0) return;
             
-            ABPrint.Print("Start holding", ABColor.Pink);
-            
             Context.SendToServer(this, new OnModuleDoAction_EVENT()
             {
                 ClientId = Context.Inventory.OwnerClientId,

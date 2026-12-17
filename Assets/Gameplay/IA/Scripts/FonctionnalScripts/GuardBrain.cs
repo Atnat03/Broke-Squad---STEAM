@@ -41,6 +41,9 @@ namespace Gameplay.IA
         [Header("Message")]
         [SerializeField][TextArea] private string _messageWhenDetectedPlayer = " was detected !";
 
+        [Header("Point Participation")] 
+        [SerializeField] public int ParticipationGainWhenKill = 10;
+        
         private bool _isLockDownActive;
 
         //Network Variables
