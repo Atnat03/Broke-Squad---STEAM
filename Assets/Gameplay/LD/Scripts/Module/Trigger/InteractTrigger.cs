@@ -51,7 +51,9 @@ namespace Gameplay.LD
                 State = false,
                 Inventory = null,
             });
-            Context.Element._isSaveForVision.Value = true;
+            
+            if(IsServer)
+                Context.Element._isSaveForVision.Value = true;
         }
         
         private void OnDisable()

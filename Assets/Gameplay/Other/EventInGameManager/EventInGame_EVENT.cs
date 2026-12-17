@@ -69,6 +69,7 @@ namespace Gameplay.Other
     
     public struct OnAdd_EventInGame_EVENT
     {
+        public bool NotRegister;
         public FixedString128Bytes Message;
     }
 

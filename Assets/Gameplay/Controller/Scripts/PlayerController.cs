@@ -394,6 +394,12 @@ namespace Gameplay.Controller
             _syncedName = playerName;
             
             ReplicatePersonalisationRpc(colorId, playerName);
+            
+            InvokeEvent(new OnPlayerSpawn
+            {
+                ClientId = OwnerClientId,
+                PlayerName = playerName,
+            });
         }
 
         [Rpc(SendTo.Server)]

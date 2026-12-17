@@ -1,7 +1,10 @@
-﻿using Bus;
+﻿using System.Collections;
+using Bus;
 using Gameplay.Controller;
+using MyPrint;
 using NUnit.Framework;
 using Unity.Netcode;
+using UnityEngine;
 using UnityEngine.Networking.PlayerConnection;
 
 namespace Gameplay.Other
@@ -26,38 +29,31 @@ namespace Gameplay.Other
 
         private void AddNewPlayerInList(OnPlayerSpawn data)
         {
-            if (AlreadyHavePlayer(data.ClientId))
+            _playerDataInGameList.Add(new PlayerDataInGame
             {
-                _playerDataInGameList.Add(new PlayerDataInGame
-                {
-                    ClientID =  data.ClientId,
-                    PlayerName = NetworkManager.Singleton.ConnectedClients[data.ClientId].PlayerObject.GetComponent<PlayerController>().PlayerName,
-                    NumberDeath = 0,
-                    NumberKill = 0,
-                    Participation = 0
-                });
+                ClientID =  data.ClientId,
+                PlayerName = data.PlayerName,
+                NumberDeath = 0,
+                NumberKill = 0,
+                Participation = 0
+            });
             }
-        }
-
-        private bool AlreadyHavePlayer(ulong clientId)
-        {
-            foreach (var player in _playerDataInGameList)
-            {
-                if(player.ClientID == clientId)
-                    return true;
-            }
-
-            return false;
-        }
         
         private void WinSoDisplayPlayerData(Win_EVENT data)
         {
             if(!IsServer) return;
             
+            StartCoroutine(BufferShow());
+        }
+
+        private IEnumerator BufferShow()
+        {
+            yield return new WaitForEndOfFrame();
+            
             DisplayPlayerDataRpc();
         }
-        
-        
+
+
         [Rpc(SendTo.Everyone)]
         private void DisplayPlayerDataRpc()
         {

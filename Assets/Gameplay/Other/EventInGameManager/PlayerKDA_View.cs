@@ -1,4 +1,5 @@
 ﻿using Bus;
+using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -21,7 +22,9 @@ namespace Gameplay.Other
             {
                 PlayerKDA_Element kda = Instantiate(_kdaElementPrefab, _playerKdaElementParent);
 
-                string percentage = ((player.Participation / data.MaxParticipation) * 100 ) +"%";
+                string percentage = string.Empty;
+                if(data.MaxParticipation > 0)
+                    percentage = ((player.Participation / data.MaxParticipation) * 100 ) +"%";
                 
                 kda.SetUp(
                     player.PlayerName.Value, 

@@ -113,10 +113,14 @@
                 string ownerName = EventInGame_Utils.GetPlayerNameWithColor(owner.PlayerName, owner.PlayerColorId);
                 string message = $"{ownerName} was killed";
 
+                bool notRegister = false;
+                
                 if (source)
                 {
                     if (source.transform.root.TryGetComponent(out PlayerController player))
                     {
+                        notRegister = true;
+                        
                         InvokeEvent(new OnAddKill_EVENT
                         {
                             ClientID = player.OwnerClientId
@@ -142,6 +146,7 @@
 
                 InvokeEvent(new OnAdd_EventInGame_EVENT
                 {
+                    NotRegister = notRegister,
                     Message = message
                 });
             }
