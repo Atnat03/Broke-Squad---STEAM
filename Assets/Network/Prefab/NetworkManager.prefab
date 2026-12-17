@@ -117,7 +117,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2232174212685683770
 RectTransform:
   m_ObjectHideFlags: 0
@@ -559,6 +559,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 168dd6ee95ec41c8ba01383c7823f84e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Network.Connections.RelayManager
+  _maxPlayerConnexions: 5
+  _hubSceneName: HUB
 --- !u!114 &6958532051376274424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -573,7 +575,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Multiplayer.Tools.NetworkSimulator.Runtime::Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulator
   m_PresetAsset: {fileID: 0}
   m_PresetReference:
-    rid: 3391097442949660899
+    rid: 3391097666208530795
   m_Scenario:
     rid: -2
   m_IsScenarioSettingsFolded: 0
@@ -583,7 +585,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3391097442949660899
+    - rid: 3391097666208530795
       type: {class: NetworkSimulatorPreset, ns: Unity.Multiplayer.Tools.NetworkSimulator.Runtime, asm: Unity.Multiplayer.Tools.NetworkSimulator.Runtime}
       data:
         <Name>k__BackingField: 'Home Broadband [WIFI, Cable, Console, PC]'
@@ -841,7 +843,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8568910409289222500}
   - component: {fileID: 7300200000422857401}
-  - component: {fileID: 5142331106366149763}
   - component: {fileID: 8762452304478450042}
   m_Layer: 0
   m_Name: PersistantCamera
@@ -874,7 +875,7 @@ Camera:
   m_GameObject: {fileID: 5234760931705304501}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 2
+  m_ClearFlags: 4
   m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -916,14 +917,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &5142331106366149763
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5234760931705304501}
-  m_Enabled: 1
 --- !u!114 &8762452304478450042
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -939,7 +932,7 @@ MonoBehaviour:
   m_RenderShadows: 0
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
-  m_CameraType: 0
+  m_CameraType: 1
   m_Cameras: []
   m_RendererIndex: -1
   m_VolumeLayerMask:
