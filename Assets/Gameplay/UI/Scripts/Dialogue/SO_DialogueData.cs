@@ -8,8 +8,8 @@ namespace Gameplay.UI
     {
         public string Key;
         public LinesDialogueData[] Lines;
-        [SerializeField, SoundName] private string StartDialogueSound;
-        [SerializeField, SoundName] private string EndDialogueSound;
+        [SoundName] public string StartDialogueSound;
+        [SoundName] public string EndDialogueSound;
     }
 
     [Serializable]
