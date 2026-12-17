@@ -6,6 +6,7 @@ using Gameplay.LD;
 using Gameplay.Other;
 using Gameplay.Other.SuspiciousSound;
 using Gameplay.PlayerData;
+using Gameplay.UI;
 using MyPrint;
 using Network.Connections;
 using Network.HUB;
@@ -494,16 +495,31 @@ namespace Gameplay.Controller
         {
             if (!IsOwner || !IsSitting) return;
 
-            var seat = _seat;
-            _seat = null;
+            if (_seat.CanLeaveSeat)
+            {
+                var seat = _seat;
+                _seat = null;
 
-            _rb.isKinematic = false;
-            _rb.position = seat.ExitPoint.position;
-            _rb.linearVelocity = Vector3.zero;
-            _motor.StopMoving();          
-            PopLock();
-            _netSitting.Value = false;
-            seat.LeaveRpc();
+                _rb.isKinematic = false;
+                _rb.position = seat.ExitPoint.position;
+                _rb.linearVelocity = Vector3.zero;
+                _motor.StopMoving();          
+                PopLock();
+                _netSitting.Value = false;
+                seat.LeaveRpc();
+            }
+            else
+            {
+                InvokeEvent(new OnShowPopupInfo_EVENT()
+                {
+                    KeyEvent = $"CANT_GETUP_SEAT_EVENT",
+                    Message = $"You can't get up.",
+                    ColorBackground = Color.softRed,
+                    Duration = 1.5f,
+                    Priority = 3
+                });
+            }
+            
         }
         
         

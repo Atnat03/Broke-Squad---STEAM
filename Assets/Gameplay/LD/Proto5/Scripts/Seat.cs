@@ -1,3 +1,4 @@
+using System;
 using Gameplay.Controller;
 using Gameplay.Items;
 using Unity.Netcode;
@@ -15,11 +16,14 @@ namespace Gameplay.LD
         [SerializeField] private float maxSitDistance = 3f;
         [SerializeField] private Outline _outline;
         
+        
+        private readonly NetworkVariable<bool> _canLeaveSeat = new(true);
         private readonly NetworkVariable<ulong> _currentOccupant = new(NoPlayer);
         
         public Transform SitPoint => sitPoint;
         public Transform ExitPoint => exitPoint != null ? exitPoint : sitPoint;
         public bool IsFree => _currentOccupant.Value == NoPlayer;
+        public bool CanLeaveSeat => _canLeaveSeat.Value;
         public Outline outline => _outline;
         
 
@@ -89,8 +93,18 @@ namespace Gameplay.LD
         [Rpc(SendTo.Server)]
         public void LeaveRpc(RpcParams rpcParams = default)
         {
+            if (!_canLeaveSeat.Value) return;
+
             if (_currentOccupant.Value == rpcParams.Receive.SenderClientId)
                 _currentOccupant.Value = NoPlayer;
+        }
+        
+
+        public void SetCanLeaveSeat(bool canLeave)
+        {
+            if (!IsServer) return;
+
+            _canLeaveSeat.Value = canLeave;
         }
     }
     

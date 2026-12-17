@@ -151,7 +151,8 @@ namespace Gameplay.Controller
                 _override?.ProcessLook(ref _yRotation, ref _xRotation);
             }
 
-            player.SetYaw(_yRotation);
+            if (!player.IsSitting)
+                player.SetYaw(_yRotation);
         }
 
         private void LateUpdate()

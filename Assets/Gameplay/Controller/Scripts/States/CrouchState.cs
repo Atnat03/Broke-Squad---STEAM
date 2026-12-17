@@ -14,7 +14,7 @@ namespace Gameplay.Controller.States
 
         public override void OnFixedUpdate()
         {
-            Motor.TargetSpeed = Profile.crouchSpeed;
+            Motor.TargetSpeed = Profile.crouchSpeed * Motor.CrouchSpeedMultiplier;
             Body.SetTargetHeight(Body.CrouchHeight);
         }
     }
