@@ -33,14 +33,18 @@
             private IInteractable _currentHoverInteractable = null;
             private IHoldInteractable _heldInteractable;
             private Component _heldComponent;
-            private bool _canInteract = true;
 
             public Action<bool, Tooltip> OnTooltipChange;
             private string _lastHeldTooltip;
 
             public Action<IHoldInteractable> OnInteractOnObject;
             public bool HasInteractionTarget => _heldInteractable != null || (_playerCamera != null && _playerCamera.HasOverride) || (_currentHoverInteractable != null && _currentHoverInteractable is not Seat);
-
+            
+            private float _blockedUntil;
+            private bool CanInteract => Time.unscaledTime >= _blockedUntil;
+            
+            private static bool IsAlive(object o) => o is UnityEngine.Object u ? u != null : o != null;
+            
             Vector3 origin;
             Vector3 direction;
             Vector3 center;
@@ -77,15 +81,23 @@
             {
                 if (!IsOwner || _camera == null) return;
 
-                if (!_canInteract)
+                if (_heldInteractable != null && !IsAlive(_heldInteractable))
                 {
                     _heldInteractable = null;
-                    _currentHoverInteractable = null;
-                    return;
+                    _heldComponent = null;
                 }
+                if (_currentHoverInteractable != null && !IsAlive(_currentHoverInteractable))
+                {
+                    _currentHoverInteractable = null;
+                    OnTooltipChange?.Invoke(false, new Tooltip { Message = string.Empty, Icon = null });
+                }
+                
+                if (!CanInteract) return;
                 
                 if (_heldInteractable != null)
                 {
+                    if (IsHeldTooFar()) { ReleaseHold(); return; }
+                    
                     if (_heldInteractable is IInteractable held)
                     {
                         Tooltip t = held.GetTooltip(null);
@@ -246,6 +258,8 @@
             // When press E => check if they're an IInteractable in front of us then Interact with it is there is
             private void TryToInteract()
             {
+                if (!CanInteract) return;
+                
                 if (_playerCamera != null && _playerCamera.HasOverride)
                 {
                     _playerCamera.ReleaseOverride();
@@ -253,7 +267,7 @@
                     return;
                 }
                 
-                IInteractable target = _currentHoverInteractable ?? GetAimingInteractable();
+                IInteractable target = IsAlive(_currentHoverInteractable) ? _currentHoverInteractable : GetAimingInteractable();
                 if (target == null)
                     return;
                 
@@ -274,46 +288,22 @@
             private void ReleaseHold()
             {
                 if (_heldInteractable == null) return;
-                _heldInteractable.HoldEnd(OwnerClientId);
+                if (IsAlive(_heldInteractable))
+                    _heldInteractable.HoldEnd(OwnerClientId);
                 _heldInteractable = null;
                 _heldComponent = null;
             }
 
-
             public void ClearInteraction()
             {
                 ReleaseHold();
+                if (IsAlive(_currentHoverInteractable))
+                    _currentHoverInteractable.SetOutline(new StartOutliningData { State = false, Inventory = null });
 
-                if (_currentHoverInteractable != null)
-                {
-                    _currentHoverInteractable.SetOutline(new StartOutliningData
-                    {
-                        State = false,
-                        Inventory = null
-                    });
-                }
-
-                OnTooltipChange?.Invoke(false, new Tooltip
-                {
-                    Message = string.Empty,
-                    Icon = null
-                });
-
+                OnTooltipChange?.Invoke(false, new Tooltip { Message = string.Empty, Icon = null });
                 _lastHeldTooltip = null;
                 _currentHoverInteractable = null;
-
-                _canInteract = false;
-
-                StopCoroutine(nameof(WaitBeforeReInteract));
-                StartCoroutine(WaitBeforeReInteract());
+                _blockedUntil = Time.unscaledTime + 0.5f;
             }
-
-            private IEnumerator WaitBeforeReInteract()
-            {
-                yield return new WaitForSeconds(0.5f);
-
-                _canInteract = true;
-            }
-
         }
     }
