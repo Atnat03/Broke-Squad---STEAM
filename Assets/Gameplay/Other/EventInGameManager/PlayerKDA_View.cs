@@ -22,9 +22,13 @@ namespace Gameplay.Other
             {
                 PlayerKDA_Element kda = Instantiate(_kdaElementPrefab, _playerKdaElementParent);
 
-                string percentage = string.Empty;
-                if(data.MaxParticipation > 0)
-                    percentage = ((player.Participation / data.MaxParticipation) * 100 ) +"%";
+                string percentage = "0%";
+
+                if (data.MaxParticipation > 0)
+                {
+                    float percent = (float)player.Participation / data.MaxParticipation * 100f;
+                    percentage = $"{percent:F1}%";
+                }
                 
                 kda.SetUp(
                     player.PlayerName.Value, 
