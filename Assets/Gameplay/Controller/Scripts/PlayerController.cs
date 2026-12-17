@@ -396,7 +396,7 @@ namespace Gameplay.Controller
             
             ReplicatePersonalisationRpc(colorId, playerName);
             
-            InvokeEvent(new OnPlayerSpawn
+            InvokeEvent(new OnPlayerSpawnPersonalisation
             {
                 ClientId = OwnerClientId,
                 PlayerName = playerName,
