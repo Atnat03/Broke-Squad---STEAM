@@ -6,7 +6,11 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public struct OnPlayerSpawn{}
+public struct OnPlayerSpawn
+{
+    public ulong ClientId;
+    public string PlayerName;
+}
 
 public class SceneSpawner : NetworkBusListener
 {
@@ -48,7 +52,5 @@ public class SceneSpawner : NetworkBusListener
         var player = Instantiate(playerPrefab, point.position, point.rotation);
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
         player.GetComponent<PlayerController>().TeleportClientRpc(point.position, point.rotation);
-
-        InvokeEvent(new OnPlayerSpawn());
     }
 }
