@@ -77,6 +77,7 @@ namespace Gameplay.Items
             _rb.isKinematic = _isKinematicStart;
 
             _isSaveForVision.OnValueChanged += ChangeLayerForModel;
+            _alreadySaving = _isSaveForVision.Value;
             
             if (_isSaveForVision.Value)
                 ChangeLayerForModel(false, true);
@@ -120,6 +121,11 @@ namespace Gameplay.Items
             {
                 ThrowGhost.TryClaim(this);
             }
+        }
+
+        public override void OnNetworkPreDespawn()
+        {
+            _alreadySaving = false;
         }
 
         public void ChangeLayerForModel(bool previousValue, bool newValue)
@@ -189,14 +195,18 @@ namespace Gameplay.Items
                 _hoverInfo.OnHoverUpdate(state);
             }
 
-            if (!_alreadySaving && !_isSaveForVision.Value)
+            if (!_alreadySaving && !_isSaveForVision.Value && IsSpawned)
             {
+                _alreadySaving = true;
                 AskForSaveForVisionRpc();
             }
         }
 
         [Rpc(SendTo.Server)]
-        private void AskForSaveForVisionRpc() => _isSaveForVision.Value = true;
+        private void AskForSaveForVisionRpc()
+        {
+            _isSaveForVision.Value = true;
+        }
         
         public void Interact(ulong clientId)
         {
