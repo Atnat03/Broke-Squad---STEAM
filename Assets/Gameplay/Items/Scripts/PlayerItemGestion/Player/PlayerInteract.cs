@@ -305,5 +305,34 @@
                 _currentHoverInteractable = null;
                 _blockedUntil = Time.unscaledTime + 0.5f;
             }
+            
+            public void ResetInteractionState()
+            {
+                if (_heldInteractable != null && IsAlive(_heldInteractable))
+                {
+                    try { _heldInteractable.HoldEnd(OwnerClientId); }
+                    catch (Exception e) { Debug.LogException(e); }
+                }
+                _heldInteractable = null;
+                _heldComponent = null;
+
+                if (_currentHoverInteractable != null && IsAlive(_currentHoverInteractable))
+                {
+                    try
+                    {
+                        _currentHoverInteractable.SetOutline(new StartOutliningData { State = false, Inventory = null });
+                    }
+                    catch (Exception e) { Debug.LogException(e); }
+                }
+                _currentHoverInteractable = null;
+
+                if (_playerCamera != null && _playerCamera.HasOverride)
+                    _playerCamera.ReleaseOverride();
+
+                _lastHeldTooltip = null;
+                _blockedUntil = 0f;
+
+                OnTooltipChange?.Invoke(false, new Tooltip { Message = string.Empty, Icon = null });
+            }
         }
     }
