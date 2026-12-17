@@ -108,10 +108,10 @@ namespace Gameplay.Other
 
                 if (player.ClientID == data.ClientID)
                 {
-                    player.Participation++;
+                    player.Participation += data.Value;
                     _playerDataInGameList[i] = player;
                     
-                    _numberMaxSuccess.Value++;
+                    _numberMaxSuccess.Value += data.Value;
                     
                     break;
                 }
