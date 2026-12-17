@@ -92,6 +92,11 @@
                 if (_playerHp.Value <= 0)
                 {
                     BuildEventMessage(source);
+                    
+                    InvokeEvent(new OnAddDeath_EVENT
+                    {
+                        ClientID = OwnerClientId
+                    });
                         
                     _playerDown.Value = true;
                     PlayDeathRpc();
@@ -112,6 +117,11 @@
                 {
                     if (source.transform.root.TryGetComponent(out PlayerController player))
                     {
+                        InvokeEvent(new OnAddKill_EVENT
+                        {
+                            ClientID = player.OwnerClientId
+                        });
+                        
                         message = $"{player.PlayerName} killed {ownerName}";
                     }
                     else if (source.TryGetComponent(out ItemPickup itemPickup))
