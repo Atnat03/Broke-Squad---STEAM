@@ -24,15 +24,16 @@ namespace Gameplay.UI
     {
         [SerializeField] private Animator animator;
         [SerializeField] private TextMeshProUGUI label;
-        [SerializeField] private DialogueData[] dialogues;
+        [SerializeField] private SO_DialogueData[] dialogues;
         
         [SerializeField] private float speedText = 0.03f;
 
-        private DialogueData _current;
+        private SO_DialogueData _current;
         private int _index;
 
         private Coroutine _typingRoutine;
         private bool _isTyping;
+        private string _currentLineSound;
 
         private void OnEnable()
         {
@@ -44,7 +45,10 @@ namespace Gameplay.UI
         private void OnDisable()
         {
             StopTyping();
+            StopSound(_currentLineSound);
+            _currentLineSound = null;
         }
+
 
         private void Show(OnDialogueShow_EVENT data)
         {
@@ -59,7 +63,9 @@ namespace Gameplay.UI
             _index = 0;
             
             animator.SetBool("IsOpen", true);
-            StartTyping(_current.Lines[_index]);
+            
+            PlaySound(_current.StartDialogueSound);
+            ShowLine(_index);
         }
 
         private void Next(OnDialogueNext_EVENT data)
@@ -84,11 +90,27 @@ namespace Gameplay.UI
             }
 
             animator.SetTrigger("Next");
-            StartTyping(_current.Lines[_index]);
+            ShowLine(_index);
         }
 
+        private void ShowLine(int index)
+        {
+            var line = _current.Lines[index];
+
+            StopSound(_currentLineSound);       
+            _currentLineSound = line.LinesSound;
+            
+            PlaySound(line.LinesSound);
+            StartTyping(line.Lines);
+        }
+        
         private void Finish()
         {
+            StopSound(_currentLineSound);
+            _currentLineSound = null;
+            
+            PlaySound(_current.EndDialogueSound);
+            
             _current = null;
             label.text = "";
             animator.SetBool("IsOpen", false);
@@ -145,5 +167,28 @@ namespace Gameplay.UI
             _typingRoutine = null;
             animator.SetBool("Talking", false);
         }
+        public void PlaySound(string soundName)
+        {
+            if (string.IsNullOrEmpty(soundName)) return; 
+
+            InvokeEvent(new OnPlaySoundEvent
+            {
+                SoundName = soundName,
+                Position = transform.position,
+                Volume = 1f,
+                Pitch = 1f,
+                Is2D = true,
+                Shared = false
+            });
+        }
+        
+        private void StopSound(string soundName)
+        {
+            if (string.IsNullOrEmpty(soundName)) return;
+
+            InvokeEvent(new OnStopSoundEvent { SoundName = soundName });
+        }
+        
     }
+    
 }
