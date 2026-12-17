@@ -2,6 +2,7 @@
     using System.Collections;
     using Bus;
     using Gameplay.Controller;
+    using Gameplay.LD;
     using Gameplay.UI;
     using MyPrint;
     using Unity.Netcode;
@@ -38,7 +39,8 @@
             private string _lastHeldTooltip;
 
             public Action<IHoldInteractable> OnInteractOnObject;
-            
+            public bool HasInteractionTarget => _heldInteractable != null || (_playerCamera != null && _playerCamera.HasOverride) || (_currentHoverInteractable != null && _currentHoverInteractable is not Seat);
+
             Vector3 origin;
             Vector3 direction;
             Vector3 center;
