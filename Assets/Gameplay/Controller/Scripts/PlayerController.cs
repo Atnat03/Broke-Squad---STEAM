@@ -2,6 +2,7 @@
 using System.Collections;
 using Bus;
 using Gameplay.Controller.States;
+using Gameplay.Items;
 using Gameplay.LD;
 using Gameplay.Other;
 using Gameplay.Other.SuspiciousSound;
@@ -34,6 +35,7 @@ namespace Gameplay.Controller
         [Header("To Assign")]
         public PlayerCamera PlayerCamera;
         [SerializeField] private PlayerHealth health;
+        [SerializeField] private PlayerInteract playerInteract;
         public Renderer[] meshRenderer;
 
         [Header("Tied Up")]
@@ -224,6 +226,7 @@ namespace Gameplay.Controller
         {
             _rb = GetComponent<Rigidbody>();
             _capsule = GetComponent<CapsuleCollider>();
+            if (playerInteract == null) playerInteract = GetComponentInChildren<PlayerInteract>();
             if(!IsOwner)_rb.isKinematic = true;
             _rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
             _rb.interpolation = RigidbodyInterpolation.Interpolate;
@@ -256,7 +259,11 @@ namespace Gameplay.Controller
             _input.OnJumpPressed += () => JumpPressed?.Invoke();
             _input.OnJumpPressed += _motor.BufferJump;
             _input.OnJumpPressed += () => { if (IsSitting) StandUp(); };
-            _playerInput.OnInteractInput += () => {if (IsSitting) StandUp();};
+            _playerInput.OnInteractInput += () =>
+            {
+                if (IsSitting && (playerInteract == null || !playerInteract.HasInteractionTarget))
+                    StandUp();
+            };
             _playerInput.OnNextDialogue += () => InvokeEvent(new OnDialogueNext_EVENT());
 
             footsteps.Init(PlaySound, this);

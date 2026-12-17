@@ -1,6 +1,7 @@
 ﻿    using System;
     using Bus;
     using Gameplay.Controller;
+    using Gameplay.LD;
     using Gameplay.UI;
     using MyPrint;
     using Unity.Netcode;
@@ -36,6 +37,8 @@
             private string _lastHeldTooltip;
 
             public Action<IHoldInteractable> OnInteractOnObject;
+            
+            public bool HasInteractionTarget => _heldInteractable != null || (_playerCamera != null && _playerCamera.HasOverride) || (_currentHoverInteractable != null && _currentHoverInteractable is not Seat);
             
             #region Network Start
             
