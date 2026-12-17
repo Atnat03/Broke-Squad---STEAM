@@ -48,13 +48,13 @@ namespace Gameplay.UI
 
         private void Show(OnDialogueShow_EVENT data)
         {
-            animator.gameObject.SetActive(true);
-            
             var key = data.KeyEvent;
             var dialogue = System.Array.Find(dialogues, d => d.Key == key);
             
             if (dialogue == null || dialogue.Lines.Length == 0) return;
 
+            animator.gameObject.SetActive(true);
+            
             _current = dialogue;
             _index = 0;
             
@@ -66,7 +66,6 @@ namespace Gameplay.UI
         {
             if (_current == null)
             {
-                Finish();
                 return;
             }
             
