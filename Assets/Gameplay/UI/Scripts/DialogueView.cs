@@ -33,6 +33,7 @@ namespace Gameplay.UI
 
         private Coroutine _typingRoutine;
         private bool _isTyping;
+        private string _currentLineSound;
 
         private void OnEnable()
         {
@@ -44,7 +45,10 @@ namespace Gameplay.UI
         private void OnDisable()
         {
             StopTyping();
+            StopSound(_currentLineSound);
+            _currentLineSound = null;
         }
+
 
         private void Show(OnDialogueShow_EVENT data)
         {
@@ -93,12 +97,18 @@ namespace Gameplay.UI
         {
             var line = _current.Lines[index];
 
+            StopSound(_currentLineSound);       
+            _currentLineSound = line.LinesSound;
+            
             PlaySound(line.LinesSound);
             StartTyping(line.Lines);
         }
         
         private void Finish()
         {
+            StopSound(_currentLineSound);
+            _currentLineSound = null;
+            
             PlaySound(_current.EndDialogueSound);
             
             _current = null;
@@ -170,6 +180,13 @@ namespace Gameplay.UI
                 Is2D = true,
                 Shared = false
             });
+        }
+        
+        private void StopSound(string soundName)
+        {
+            if (string.IsNullOrEmpty(soundName)) return;
+
+            InvokeEvent(new OnStopSoundEvent { SoundName = soundName });
         }
         
     }
