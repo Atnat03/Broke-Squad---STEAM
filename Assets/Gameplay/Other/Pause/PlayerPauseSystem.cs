@@ -16,7 +16,8 @@ namespace Gameplay.Other
         [Header("UI")]
         [SerializeField] private GameObject _uiPause;
         
-        private bool _isPause;
+        private static bool _isPause;
+        public static bool Paused => _isPause;
         
         public void Start()
         {

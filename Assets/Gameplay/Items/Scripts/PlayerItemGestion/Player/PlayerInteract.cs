@@ -3,6 +3,7 @@
     using Bus;
     using Gameplay.Controller;
     using Gameplay.LD;
+    using Gameplay.Other;
     using Gameplay.UI;
     using MyPrint;
     using Unity.Netcode;
@@ -76,7 +77,8 @@
             private void Update()
             {
                 if (!IsOwner || _camera == null) return;
-
+                if(PlayerPauseSystem.Paused) return;
+                
                 if (!_canInteract)
                 {
                     _heldInteractable = null;
@@ -246,6 +248,7 @@
             // When press E => check if they're an IInteractable in front of us then Interact with it is there is
             private void TryToInteract()
             {
+                if(PlayerPauseSystem.Paused) return;
                 if (_playerCamera != null && _playerCamera.HasOverride)
                 {
                     _playerCamera.ReleaseOverride();
