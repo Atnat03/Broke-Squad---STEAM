@@ -12,7 +12,6 @@ namespace Gameplay.UI
 
     public struct OnDialogueNext_EVENT
     {
-        public FixedString128Bytes KeyEvent;
     }
     
     [CreateAssetMenu(menuName = "Gameplay/Dialogue")]
@@ -50,7 +49,7 @@ namespace Gameplay.UI
 
         private void Next(OnDialogueNext_EVENT data)
         {
-            if (_current == null || data.KeyEvent.ToString() != _current.Key) return;
+            if (_current == null) return;
 
             _index++;
             if (_index >= _current.Lines.Length)
