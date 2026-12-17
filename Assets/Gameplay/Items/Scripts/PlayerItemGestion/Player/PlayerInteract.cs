@@ -1,4 +1,5 @@
 ﻿    using System;
+    using System.Collections;
     using Bus;
     using Gameplay.Controller;
     using Gameplay.LD;
@@ -32,13 +33,17 @@
             private IInteractable _currentHoverInteractable = null;
             private IHoldInteractable _heldInteractable;
             private Component _heldComponent;
+            private bool _canInteract = true;
 
             public Action<bool, Tooltip> OnTooltipChange;
             private string _lastHeldTooltip;
 
             public Action<IHoldInteractable> OnInteractOnObject;
-            
             public bool HasInteractionTarget => _heldInteractable != null || (_playerCamera != null && _playerCamera.HasOverride) || (_currentHoverInteractable != null && _currentHoverInteractable is not Seat);
+
+            Vector3 origin;
+            Vector3 direction;
+            Vector3 center;
             
             #region Network Start
             
@@ -71,6 +76,14 @@
             private void Update()
             {
                 if (!IsOwner || _camera == null) return;
+
+                if (!_canInteract)
+                {
+                    _heldInteractable = null;
+                    _currentHoverInteractable = null;
+                    return;
+                }
+                
                 if (_heldInteractable != null)
                 {
                     if (_heldInteractable is IInteractable held)
@@ -162,10 +175,6 @@
 
                 return null;
             }
-
-            Vector3 origin;
-            Vector3 direction;
-            Vector3 center;
             
             private float GetDistanceToInteract()
             {
@@ -269,5 +278,42 @@
                 _heldInteractable = null;
                 _heldComponent = null;
             }
+
+
+            public void ClearInteraction()
+            {
+                ReleaseHold();
+
+                if (_currentHoverInteractable != null)
+                {
+                    _currentHoverInteractable.SetOutline(new StartOutliningData
+                    {
+                        State = false,
+                        Inventory = null
+                    });
+                }
+
+                OnTooltipChange?.Invoke(false, new Tooltip
+                {
+                    Message = string.Empty,
+                    Icon = null
+                });
+
+                _lastHeldTooltip = null;
+                _currentHoverInteractable = null;
+
+                _canInteract = false;
+
+                StopCoroutine(nameof(WaitBeforeReInteract));
+                StartCoroutine(WaitBeforeReInteract());
+            }
+
+            private IEnumerator WaitBeforeReInteract()
+            {
+                yield return new WaitForSeconds(0.5f);
+
+                _canInteract = true;
+            }
+
         }
     }
