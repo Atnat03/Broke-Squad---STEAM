@@ -17,3 +17,8 @@ public struct OnPlaySoundEvent
     public bool Is2D; // true pour UI
     public bool Shared; // true si son envoyé au autres joueurs 
 }
+
+public struct OnStopSoundEvent
+{
+    public string SoundName;
+}

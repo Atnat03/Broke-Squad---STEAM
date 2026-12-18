@@ -17,6 +17,7 @@ namespace Gameplay.LD
 	public class TriggerEventInGameEffect : LDEffectModule
 	{
 		[SerializeField] private MessageToRecap _dataMessage;
+		[SerializeField] private int _participationGain = 15;
 		
 		public override void Activate(LDActivation activation)
 		{
@@ -63,6 +64,12 @@ namespace Gameplay.LD
 			InvokeEvent(new OnAdd_EventInGame_EVENT
 			{
 				Message = message
+			});
+			
+			InvokeEvent(new OnAddSuccess_EVENT
+			{
+				ClientID = transform.parent.GetComponentInChildren<InteractTrigger>().PlayerWhoTriggerId,
+				Value = _participationGain
 			});
 		}
 	}

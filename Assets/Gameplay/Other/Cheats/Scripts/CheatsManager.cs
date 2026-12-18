@@ -14,17 +14,19 @@ using UnityEngine.UI;
 
 namespace Gameplay.Controller
 {
-    public class CheatsManager : NetworkBusListener
+    public class 
+        CheatsManager : NetworkBusListener
     {
-        [Header("References")] [SerializeField]
-        private PlayerHealth _playerHealth;
-
+        [Header("References")] 
+        [SerializeField] private PlayerHealth _playerHealth;
+        [SerializeField] private PlayerInteract _playerInteract;
         [SerializeField] private PlayerRevive _playerRevive;
         [SerializeField] private PlayerController _playerController;
 
         private Player _playerInputs;
 
-        [Header("Item Give")] [SerializeField] private PlayerInventory _inventory;
+        [Header("Item Give")] 
+        [SerializeField] private PlayerInventory _inventory;
         [SerializeField] private CheatGiveItemElement _prefabCheatItemGive;
         [SerializeField] private Transform _parentGiveItemSpawn;
         [SerializeField] private GameObject _itemGiveUI;
@@ -33,10 +35,12 @@ namespace Gameplay.Controller
 
         [Header("Lock Down")] [SerializeField] private Button _stopAggroButton;
 
-        [Header("Teleport")] [SerializeField] private List<Button> _playerTeleportsButton;
+        [Header("Teleport")] 
+        [SerializeField] private List<Button> _playerTeleportsButton;
         [SerializeField] private Button _spawnTeleportButton;
 
-        [Header("Noclip")] [SerializeField] private float _noclipSpeed = 8f;
+        [Header("Noclip")]
+        [SerializeField] private float _noclipSpeed = 8f;
         [SerializeField] private float _noclipSprintMultiplier = 3f;
         [SerializeField] private TextMeshProUGUI _noclipText;
 
@@ -262,6 +266,15 @@ namespace Gameplay.Controller
         private void DesactivateAllGuardAggroClientRpc()
         {
             InvokeEvent(new OnLockDownEnd_EVENT());
+        }
+
+        public void ClearHand()
+        {
+            if (!IsOwner) return;
+            
+            _inventory.ClearCurrentSlot();
+
+            _playerInteract.ResetInteractionState();
         }
         
         #region Noclip

@@ -56,6 +56,7 @@ namespace Gameplay.Controller
         public Action<int> OnSelectedItemInInventory;
         
         public Action OnPause;
+        public Action OnNextDialogue;
         
         private void Awake()
         {
@@ -118,6 +119,7 @@ namespace Gameplay.Controller
             _playerInputs.Inventory.SecondItem.performed += PerformSelectSecondItem;
             
             _playerInputs.Gameplay.ActionInInventory.performed += PerformActionInInventory;
+            _playerInputs.UI.Next.performed += NextDialogue;
         }
 
         private void OnDisable()
@@ -156,6 +158,7 @@ namespace Gameplay.Controller
             _playerInputs.Gameplay.ActionInInventory.performed -= PerformActionInInventory;
             
             _playerInputs.Gameplay.Pause.performed -= PerformPause;
+            _playerInputs.UI.Next.performed -= NextDialogue;
             
             _playerInputs.Disable();
         }
@@ -324,6 +327,11 @@ namespace Gameplay.Controller
         private void PerformSelectFirstItem(InputAction.CallbackContext obj)
         {
             OnSelectedItemInInventory?.Invoke(0);
+        }
+
+        private void NextDialogue(InputAction.CallbackContext obj)
+        {
+            OnNextDialogue?.Invoke();
         }
         
         private void OnDestroy() => _playerInputs.Dispose();

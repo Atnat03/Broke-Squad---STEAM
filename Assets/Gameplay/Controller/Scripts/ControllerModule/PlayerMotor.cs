@@ -25,6 +25,7 @@ namespace Gameplay.Controller
         public float ClimbVelocity { get; set; }
         public Vector2? ForcedMove { get; set; }
         public Vector3 PlatformVelocity { get; set; }
+        public float CrouchSpeedMultiplier { get; set; } = 1f;
         private Vector2 MoveInput => CanMove ? (ForcedMove ?? _input.Move) : Vector2.zero;
         public Vector3 HorizontalVelocity => new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z);
         public float PushDecay { get; set; } = 12f;

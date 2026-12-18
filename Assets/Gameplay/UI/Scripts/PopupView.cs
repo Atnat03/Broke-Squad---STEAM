@@ -68,7 +68,7 @@ namespace Gameplay.UI
             _currentPriority = data.Priority;
             _currentPopup.GetComponentInChildren<TextMeshProUGUI>().text = data.Message.ToString();
             _currentPopup.GetComponentInChildren<Image>().color = data.ColorBackground;
-            StartCoroutine(PopupCooldown(data.Duration));
+            _coroutine = StartCoroutine(PopupCooldown(data.Duration));
         }
         
         IEnumerator PopupCooldown(float duration)

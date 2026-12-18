@@ -74,7 +74,7 @@ namespace Gameplay.Items
         public Action OnDropItem;
         public Action<int, int> OnUpdateSlots;
         public Action<bool> OnSlotSelectedChanged;
-        public Action<bool, Tooltip> OnTooltipChange;
+        public Action<bool, Tooltip, Sprite> OnTooltipChange;
         public Action<bool, ActionInInventory_SO> OnCanComboUpdate;
         
         public Action OnSlotsChanged;
@@ -146,7 +146,7 @@ namespace Gameplay.Items
 
                 bool isItem = _currentItem.Instance.Data.TooltipInHand.IsItem;
                 
-                OnTooltipChange?.Invoke(isItem, _currentItem.Instance.Data.TooltipInHand.TooltipInHand);
+                OnTooltipChange?.Invoke(isItem, _currentItem.Instance.Data.TooltipInHand.TooltipInHand, _currentItem.Instance.Data.Icon);
             }
         }
         
@@ -520,10 +520,11 @@ namespace Gameplay.Items
             Physics.SyncTransforms();
 
             float offset = GetBottomOffset(pickup.gameObject);
-            pickup.transform.position = groundPoint + Vector3.up * (offset + 0.01f);
+            pickup.transform.position = groundPoint + Vector3.up * (offset + 0.1f);
 
             pickup.Setup(item);
             pickup._isSaveForVision.Value = true;
+            pickup.ThrownBy.Value = OwnerClientId;
 
             pickup.GetComponent<NetworkObject>().Spawn();
             pickup.RB.isKinematic = false;
@@ -551,7 +552,7 @@ namespace Gameplay.Items
             if (IsOwner)
             {
                 _currentItem.UnsubscribeFromInput(_playerInput);
-                OnTooltipChange?.Invoke(false, new Tooltip());
+                OnTooltipChange?.Invoke(false, new Tooltip(), null);
             }
 
             if (!IsServer)

@@ -2,10 +2,12 @@
 using System.Collections;
 using Bus;
 using Gameplay.Controller.States;
+using Gameplay.Items;
 using Gameplay.LD;
 using Gameplay.Other;
 using Gameplay.Other.SuspiciousSound;
 using Gameplay.PlayerData;
+using Gameplay.UI;
 using MyPrint;
 using Network.Connections;
 using Network.HUB;
@@ -33,6 +35,7 @@ namespace Gameplay.Controller
         [Header("To Assign")]
         public PlayerCamera PlayerCamera;
         [SerializeField] private PlayerHealth health;
+        [SerializeField] private PlayerInteract playerInteract;
         public Renderer[] meshRenderer;
 
         [Header("Tied Up")]
@@ -223,6 +226,7 @@ namespace Gameplay.Controller
         {
             _rb = GetComponent<Rigidbody>();
             _capsule = GetComponent<CapsuleCollider>();
+            if (playerInteract == null) playerInteract = GetComponentInChildren<PlayerInteract>();
             if(!IsOwner)_rb.isKinematic = true;
             _rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
             _rb.interpolation = RigidbodyInterpolation.Interpolate;
@@ -255,7 +259,12 @@ namespace Gameplay.Controller
             _input.OnJumpPressed += () => JumpPressed?.Invoke();
             _input.OnJumpPressed += _motor.BufferJump;
             _input.OnJumpPressed += () => { if (IsSitting) StandUp(); };
-            _playerInput.OnInteractInput += () => {if (IsSitting) StandUp();};
+            _playerInput.OnInteractInput += () =>
+            {
+                if (IsSitting && (playerInteract == null || !playerInteract.HasInteractionTarget))
+                    StandUp();
+            };
+            _playerInput.OnNextDialogue += () => InvokeEvent(new OnDialogueNext_EVENT());
 
             footsteps.Init(PlaySound, this);
         }
@@ -393,6 +402,12 @@ namespace Gameplay.Controller
             _syncedName = playerName;
             
             ReplicatePersonalisationRpc(colorId, playerName);
+            
+            InvokeEvent(new OnPlayerSpawnPersonalisation
+            {
+                ClientId = OwnerClientId,
+                PlayerName = playerName,
+            });
         }
 
         [Rpc(SendTo.Server)]
@@ -494,16 +509,31 @@ namespace Gameplay.Controller
         {
             if (!IsOwner || !IsSitting) return;
 
-            var seat = _seat;
-            _seat = null;
+            if (_seat.CanLeaveSeat)
+            {
+                var seat = _seat;
+                _seat = null;
 
-            _rb.isKinematic = false;
-            _rb.position = seat.ExitPoint.position;
-            _rb.linearVelocity = Vector3.zero;
-            _motor.StopMoving();          
-            PopLock();
-            _netSitting.Value = false;
-            seat.LeaveRpc();
+                _rb.isKinematic = false;
+                _rb.position = seat.ExitPoint.position;
+                _rb.linearVelocity = Vector3.zero;
+                _motor.StopMoving();          
+                PopLock();
+                _netSitting.Value = false;
+                seat.LeaveRpc();
+            }
+            else
+            {
+                InvokeEvent(new OnShowPopupInfo_EVENT()
+                {
+                    KeyEvent = $"CANT_GETUP_SEAT_EVENT",
+                    Message = $"You can't get up.",
+                    ColorBackground = Color.softRed,
+                    Duration = 1.5f,
+                    Priority = 3
+                });
+            }
+            
         }
         
         

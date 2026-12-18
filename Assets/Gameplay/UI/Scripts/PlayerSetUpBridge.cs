@@ -1,3 +1,4 @@
+using System;
 using Gameplay.Controller;
 using Gameplay.Items;
 using Gameplay.PlayerData;
@@ -11,7 +12,7 @@ public class PlayerSetUpBridge : MonoBehaviour
     public PlayerInventory PlayerInventory;
     public PlayerInput PlayerInput;
     public PlayerOutlineToggle PlayerOutlineToggle;
-
+    
     public void SetUp(
         PlayerController controller, 
         PlayerHealth playerHealth, 

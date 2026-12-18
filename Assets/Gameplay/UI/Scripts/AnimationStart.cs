@@ -11,11 +11,16 @@ namespace Gameplay.UI.Scripts
         
         public void OnEnable()
         {
-            ListenToEvent<OnStartAnimationStart>(_ =>
+            /*ListenToEvent<OnStartAnimationStart>(_ =>
             {
+                ABPrint.Print("Animation Start");
                 _animationUIForStart.SetActive(true);
             });
-            ListenToEvent<OnStartTheGame>(_ => _animationUIForStart.SetActive(false));
+            ListenToEvent<OnStartTheGame>(_ =>
+            {
+                ABPrint.Print("Start the game");
+                _animationUIForStart.SetActive(false);
+            });*/
         }
     }
 }

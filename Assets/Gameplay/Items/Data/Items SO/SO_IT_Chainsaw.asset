@@ -42,9 +42,11 @@ MonoBehaviour:
   PassifList:
   - rid: 7202345609054912642
   - rid: 7203101116948808037
+  AlreadyOnVision: 1
   VisionColor:
     serializedVersion: 2
     rgba: 4278190335
+  ShowPingOnVision: 1
   references:
     version: 2
     RefIds:
@@ -69,6 +71,7 @@ MonoBehaviour:
         _damage: 10
         _canDamagePlayer: 1
         _destroyOnApplyDamage: 0
+        _hitSound: 
     - rid: 7203101116948808037
       type: {class: CreateSuspiciousSoundModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
@@ -85,6 +88,10 @@ MonoBehaviour:
       type: {class: ElectricUseModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
         _startPercentValue: 0
-        _electricNeededToUse: 10
+        _electricNeededToUse: 50
         _keyEventCantUse: CANT_USE_ELECTRIC
+        popupMessage: You don't have battery !
+        popupColor: {r: 0.8627452, g: 0.1921569, b: 0.1960784, a: 1}
+        popupDuration: 1
+        priority: 5
         _sfxCharge: 

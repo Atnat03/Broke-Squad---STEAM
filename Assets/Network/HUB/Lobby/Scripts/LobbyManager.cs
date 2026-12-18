@@ -77,7 +77,7 @@ namespace Network.HUB
 
                 _playerName = "...";
                 
-                string _sceneName = SceneUtility.GetScenePathByBuildIndex(1);
+                string _sceneName = SceneUtility.GetScenePathByBuildIndex(2);
                 _sceneNameToPlayTogether = System.IO.Path.GetFileNameWithoutExtension(_sceneName);
                 _selectedMap = _sceneNameToPlayTogether;
             }

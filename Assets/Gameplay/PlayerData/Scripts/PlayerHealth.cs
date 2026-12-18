@@ -92,6 +92,11 @@
                 if (_playerHp.Value <= 0)
                 {
                     BuildEventMessage(source);
+                    
+                    InvokeEvent(new OnAddDeath_EVENT
+                    {
+                        ClientID = OwnerClientId
+                    });
                         
                     _playerDown.Value = true;
                     PlayDeathRpc();
@@ -108,10 +113,19 @@
                 string ownerName = EventInGame_Utils.GetPlayerNameWithColor(owner.PlayerName, owner.PlayerColorId);
                 string message = $"{ownerName} was killed";
 
+                bool notRegister = false;
+                
                 if (source)
                 {
                     if (source.transform.root.TryGetComponent(out PlayerController player))
                     {
+                        notRegister = true;
+                        
+                        InvokeEvent(new OnAddKill_EVENT
+                        {
+                            ClientID = player.OwnerClientId
+                        });
+                        
                         message = $"{player.PlayerName} killed {ownerName}";
                     }
                     else if (source.TryGetComponent(out ItemPickup itemPickup))
@@ -132,6 +146,7 @@
 
                 InvokeEvent(new OnAdd_EventInGame_EVENT
                 {
+                    NotRegister = notRegister,
                     Message = message
                 });
             }

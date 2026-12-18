@@ -51,7 +51,9 @@ namespace Gameplay.LD
                 State = false,
                 Inventory = null,
             });
-            Context.Element._isSaveForVision.Value = true;
+            
+            if(IsServer)
+                Context.Element._isSaveForVision.Value = true;
         }
         
         private void OnDisable()
@@ -84,6 +86,8 @@ namespace Gameplay.LD
             }
             
             PostPlayerIdWhoTriggerServerRpc(clientId);
+            
+            if (Context == null) return;
             Context.RequestInteract(this);
         }
         
@@ -120,6 +124,8 @@ namespace Gameplay.LD
                 CancelIcon();
             }
 
+            if (Context == null || Context.Element == null || !IsSpawned) return;
+            
             if (!Context.Element._alreadySaved && !Context.Element._isSaveForVision.Value && data.State)
             {
                 AskForSaveForVisionRpc();
