@@ -1,11 +1,15 @@
 using System;
+using Bus;
 using Gameplay.Controller;
 using Gameplay.Items;
 using Gameplay.PlayerData;
+using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerSetUp : NetworkBehaviour
+public struct OnPlayerSetUp_EVENT { }
+
+public class PlayerSetUp : NetworkBusListener
 {
     [Serializable]
     public struct SpawnableObjectInPlayerPrefab
@@ -40,5 +44,14 @@ public class PlayerSetUp : NetworkBehaviour
                 }
             }
         }
+        
+        SendPlayerSetUpRpc();
+    }
+
+    [Rpc(SendTo.Server)]
+    private void SendPlayerSetUpRpc()
+    {
+        ABPrint.Print("Send Player");
+        InvokeEvent(new OnPlayerSetUp_EVENT());
     }
 }

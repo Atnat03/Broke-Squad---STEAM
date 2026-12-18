@@ -42,9 +42,12 @@ MonoBehaviour:
   - rid: 7202345609054912642
   - rid: 5418592523587944636
   - rid: 5418592523587944819
+  - rid: 5418592706814542003
+  AlreadyOnVision: 1
   VisionColor:
     serializedVersion: 2
     rgba: 4278251519
+  ShowPingOnVision: 1
   references:
     version: 2
     RefIds:
@@ -59,6 +62,11 @@ MonoBehaviour:
       data:
         _type: 1
         _message: found an Treasure
+    - rid: 5418592706814542003
+      type: {class: ShowMessageModule, ns: Gameplay.Items, asm: Assembly-CSharp}
+      data:
+        _keyEventAppear: TREASURE_INFO_APPEAR
+        _keyEventDisappear: TREASURE_INFO_DISAPPEAR
     - rid: 7202345609054912641
       type: {class: ThrowModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
@@ -78,3 +86,4 @@ MonoBehaviour:
         _damage: 10
         _canDamagePlayer: 1
         _destroyOnApplyDamage: 0
+        _hitSound: 

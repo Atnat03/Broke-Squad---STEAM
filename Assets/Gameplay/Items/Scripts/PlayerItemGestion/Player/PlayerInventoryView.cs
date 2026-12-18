@@ -1,7 +1,5 @@
-﻿using System.Resources;
-using Bus;
+﻿using Bus;
 using TMPro;
-using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,7 +20,7 @@ namespace Gameplay.Items
         [Header("Tooltip")]
         [SerializeField] private GameObject _tooltipParent;
         [SerializeField] private TextMeshProUGUI _tooltipText;
-        [SerializeField] private Image _tooltipIcon;
+        [SerializeField] private Image _itemInHandIcon;
         
         [Header("SFX")]
         [SerializeField, SoundName] private string _pickUpSound;
@@ -115,13 +113,12 @@ namespace Gameplay.Items
         private void DropItem()
         { }
         
-        private void UpdateTooltip(bool isVisible, Tooltip data)
+        private void UpdateTooltip(bool isVisible, Tooltip data, Sprite itemIcon)
         {
             _tooltipParent.SetActive(isVisible);
             _tooltipText.text = data.Message;
-            
-            _tooltipIcon.gameObject.SetActive(_tooltipIcon != null);
-            _tooltipIcon.sprite = data.Icon;
+
+            _itemInHandIcon.sprite = itemIcon;
         }
     }
 }

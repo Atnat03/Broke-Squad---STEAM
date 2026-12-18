@@ -3,6 +3,7 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using Bus;
+using MyPrint;
 using Network.Connections;
 using Unity.Multiplayer.PlayMode;
 using Unity.Netcode;
@@ -100,6 +101,8 @@ namespace Network.HUB
                 return;
 
             LocalTestOrNot.IsDevTest = true;
+            
+            ABPrint.Print("TryConnect");
             
             bool isServer = CurrentPlayer.Tags.Contains("Server_2") || 
                             CurrentPlayer.Tags.Contains("Server_3") ||

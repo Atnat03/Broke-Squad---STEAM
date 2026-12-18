@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections;
+using Gameplay.LD;
+using Gameplay.Other;
 using Gameplay.UI;
 using MyPrint;
 using UnityEngine;
@@ -34,7 +36,8 @@ namespace Gameplay.Items
         [Header("Drop")]
         [SerializeField] private ItemPickup _spawnItem;
         
-        
+        [Header("Participation")]
+        [SerializeField] private int _participationGain = 10;
         
         private float _currentFill = 0;
         private Coroutine _decayCoroutine;
@@ -122,7 +125,9 @@ namespace Gameplay.Items
             
             Context.SendToServer(this, new OnModuleDoAction_EVENT
             {
-                Position = Context.Camera.transform.position + Context.Camera.transform.forward * 0.5f
+                Position = Context.Camera.transform.position + Context.Camera.transform.forward * 0.5f,
+                ClientId = Context.Inventory.OwnerClientId,
+                ValueI = _participationGain
             });
             
             ConsumeCondition(new OnModuleDoAction_EVENT());
@@ -131,6 +136,12 @@ namespace Gameplay.Items
         public void ServerExecute(OnModuleDoAction_EVENT data)
         {
             Context.SpawnGameObject(_spawnItem.gameObject, data.Position, Quaternion.identity);
+            
+            Context.Inventory.InvokeEvent(new OnAddSuccess_EVENT
+            {
+                ClientID = data.ClientId,
+                Value = data.ValueI
+            });
         }
 
         IEnumerator DecayCoroutine()

@@ -17,7 +17,8 @@
     {
         public class PlayerHealth : NetworkBusListener, IDamageable
         {
-            [SerializeField] private float MaxHpValue = 100;
+            [SerializeField] private float maxHpValue = 100;
+            [SerializeField] private float hpOnRevive = 50;
             private int _previousTakeDamageSoundPlayed = -1;
             
             [Header("References")]
@@ -39,7 +40,7 @@
                      NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
             
             public float CurrentHp => _playerHp.Value;
-            public float MaxHp => MaxHpValue;
+            public float MaxHp => maxHpValue;
             public bool IsDowned => _playerDown.Value;
             public bool IsInvincible => _playerInvincible.Value;
             public PlayerRevive PlayerRevive => _playerRevive;
@@ -58,7 +59,7 @@
                 _playerHp.OnValueChanged += OnHpChanged;
                 
                 if (IsServer)
-                    _playerHp.Value = MaxHpValue;
+                    _playerHp.Value = maxHpValue;
 
                 _playerInvincible.OnValueChanged += OnInvincibleChanged;
                 _playerDown.OnValueChanged += OnDownedChanged;
@@ -91,6 +92,11 @@
                 if (_playerHp.Value <= 0)
                 {
                     BuildEventMessage(source);
+                    
+                    InvokeEvent(new OnAddDeath_EVENT
+                    {
+                        ClientID = OwnerClientId
+                    });
                         
                     _playerDown.Value = true;
                     PlayDeathRpc();
@@ -107,10 +113,19 @@
                 string ownerName = EventInGame_Utils.GetPlayerNameWithColor(owner.PlayerName, owner.PlayerColorId);
                 string message = $"{ownerName} was killed";
 
+                bool notRegister = false;
+                
                 if (source)
                 {
                     if (source.transform.root.TryGetComponent(out PlayerController player))
                     {
+                        notRegister = true;
+                        
+                        InvokeEvent(new OnAddKill_EVENT
+                        {
+                            ClientID = player.OwnerClientId
+                        });
+                        
                         message = $"{player.PlayerName} killed {ownerName}";
                     }
                     else if (source.TryGetComponent(out ItemPickup itemPickup))
@@ -131,6 +146,7 @@
 
                 InvokeEvent(new OnAdd_EventInGame_EVENT
                 {
+                    NotRegister = notRegister,
                     Message = message
                 });
             }
@@ -145,7 +161,7 @@
             public void Heal(float amount)
             {
                 if (!IsServer || amount <= 0f || _playerDown.Value) return;
-                _playerHp.Value = Mathf.Min(_playerHp.Value + Mathf.CeilToInt(amount), MaxHpValue);
+                _playerHp.Value = Mathf.Min(_playerHp.Value + Mathf.CeilToInt(amount), maxHpValue);
             }
             
             public void SetInvincible(bool value)
@@ -158,7 +174,7 @@
             {
                 if (!IsServer || !_playerDown.Value) return;
 
-                _playerHp.Value = MaxHpValue;
+                _playerHp.Value = hpOnRevive;
                 _playerDown.Value = false;
                 PlayRezRpc();
             }
