@@ -9,8 +9,7 @@ namespace Gameplay.Items
     {   
         private string _keyEvent = "PAINTING_EVENT";
         
-        [SerializeField] private Material paintMat; 
-        [SerializeField] private Color inkColor = Color.magenta;
+        [SerializeField] private Color32 inkColor = Color.magenta;
         [SerializeField] private float radius = 0.5f;
         [SerializeField] private float hardness = 0.6f;
         [SerializeField] private float maxDistance = 50f;
@@ -45,7 +44,7 @@ namespace Gameplay.Items
                     Paintable paintable = hit.collider.GetComponent<Paintable>();
                     if (paintable != null)
                     {
-                        paintable.Paint(paintMat, hit.point, radius, hardness, inkColor);
+                        paintable.Paint(hit.point, radius, hardness, inkColor.r, inkColor.g, inkColor.b);
                     }
                 }
                 

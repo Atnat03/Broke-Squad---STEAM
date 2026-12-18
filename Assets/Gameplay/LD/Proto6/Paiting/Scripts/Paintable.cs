@@ -1,46 +1,57 @@
-﻿using UnityEngine;
+﻿using Bus;
+using Unity.Netcode;
+using UnityEngine;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(Renderer))]
-public class Paintable : MonoBehaviour
+public class Paintable : NetworkBusListener
 {
-    public int resolution = 1024;
-    public RenderTexture mask;
-    Renderer rend;
-    CommandBuffer cmd;
+    [SerializeField] private Material _paintMat;
+    
+    private int _resolution = 1024;
+    [SerializeField]private RenderTexture _mask;
+    Renderer _rend;
+    CommandBuffer _cmd;
 
     void Start()
     {
-        rend = GetComponent<Renderer>();
-        mask = new RenderTexture(resolution, resolution, 0, RenderTextureFormat.ARGB32);
-        mask.filterMode = FilterMode.Bilinear;
-        mask.Create();
+        _rend = GetComponent<Renderer>();
+        _mask = new RenderTexture(_resolution, _resolution, 0, RenderTextureFormat.ARGB32);
+        _mask.filterMode = FilterMode.Bilinear;
+        _mask.Create();
 
         var prev = RenderTexture.active;
-        RenderTexture.active = mask;
+        RenderTexture.active = _mask;
         GL.Clear(false, true, Color.clear);
         RenderTexture.active = prev;
 
-        rend.material.SetTexture("_PaintMask", mask);
+        _rend.material.SetTexture("_PaintMask", _mask);
         
-        Debug.Log("Material : " + rend.material.shader.name
-                                + " | HasProperty _PaintMask : " + rend.material.HasProperty("_PaintMask"));
-        
-        cmd = new CommandBuffer { name = "Paint" };
+        _cmd = new CommandBuffer { name = "Paint" };
     }
 
-    public void Paint(Material paintMat, Vector3 point, float radius, float hardness, Color color)
+    public void Paint(Vector3 point, float radius, float hardness, byte r, byte g, byte b)
     {
-        paintMat.SetVector("_HitPos", point);
-        paintMat.SetFloat("_Radius", radius);
-        paintMat.SetFloat("_Hardness", hardness);
-        paintMat.SetColor("_Color", color);
-
-        cmd.Clear();
-        cmd.SetRenderTarget(mask);
-        cmd.DrawRenderer(rend, paintMat, 0, 0);
-        Graphics.ExecuteCommandBuffer(cmd);
+        ReplicatePaintingRpc(point, radius, hardness, r, g, b);
     }
 
-    void OnDestroy() { if (mask) mask.Release(); }
+    [Rpc(SendTo.Everyone)]
+    private void ReplicatePaintingRpc(Vector3 point, float radius, float hardness, byte r, byte g, byte b)
+    {
+        _paintMat.SetVector("_HitPos", point);
+        _paintMat.SetFloat("_Radius", radius);
+        _paintMat.SetFloat("_Hardness", hardness);
+
+        Color32 color = new Color32(r, g, b, 1);
+        
+        _paintMat.SetColor("_Color", color);
+
+        _cmd.Clear();
+        _cmd.SetRenderTarget(_mask);
+        _cmd.DrawRenderer(_rend, _paintMat, 0, 0);
+        Graphics.ExecuteCommandBuffer(_cmd);
+    }
+    
+
+    public override void OnDestroy() { if (_mask) _mask.Release(); }
 }
