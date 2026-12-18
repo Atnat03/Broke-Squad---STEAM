@@ -159,24 +159,33 @@ namespace Gameplay.Items
 
         private void SendHasPileView(bool state)
         {
-            ulong instanceId = Context.IsHold ? Context.Core.Instance.InstanceId : Context.Pickup.Instance.InstanceId;
+            if (Context == null) return;
 
-            OnModuleDoAction_EVENT e = new OnModuleDoAction_EVENT
+            ulong instanceId;
+            ulong clientId = 0;
+
+            if (Context.IsHold)
             {
-                ClientId = Context.Inventory.OwnerClientId,
+                if (Context.Core?.Instance == null || Context.Inventory == null) return;
+                instanceId = Context.Core.Instance.InstanceId;
+                clientId = Context.Inventory.OwnerClientId;
+            }
+            else
+            {
+                if (Context.Pickup?.Instance == null) return;
+                instanceId = Context.Pickup.Instance.InstanceId;
+            }
+
+            var e = new OnModuleDoAction_EVENT
+            {
+                ClientId = clientId,
                 KeyEvent = _keyEventPile,
                 InstanceId = instanceId,
                 ValueB = state
             };
-            
-            if (Context.IsHold)
-            {
-                Context.SendEventToEveryone(e);
-            }
-            else
-            {
-                Context.SendEventToEveryoneNotHold(e);
-            }
+
+            if (Context.IsHold) Context.SendEventToEveryone(e);
+            else Context.SendEventToEveryoneNotHold(e);
         }
 
         public void SetCorrectVisual()

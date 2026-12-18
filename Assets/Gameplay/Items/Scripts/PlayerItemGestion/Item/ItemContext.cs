@@ -26,7 +26,7 @@ namespace Gameplay.Items
 
         public ItemContext(ItemPickup pickup)
         {
-            IsHold = true;
+            IsHold = false;
             Pickup = pickup;
         }
 
