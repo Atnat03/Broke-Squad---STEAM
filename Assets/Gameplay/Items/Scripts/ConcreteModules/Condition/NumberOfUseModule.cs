@@ -31,6 +31,7 @@ namespace Gameplay.Items
 
         protected override void OnComeInHand()
         {
+            if(!Context.Inventory) return;
             if (!Context.Inventory.IsServer) return;
             
             Context.SendEventTo(Context.Inventory.OwnerClientId, new OnModuleDoAction_EVENT

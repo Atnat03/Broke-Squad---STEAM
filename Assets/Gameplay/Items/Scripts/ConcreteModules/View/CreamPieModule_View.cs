@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using Bus;
 using UnityEngine;
 using UnityEngine.Events;
@@ -12,9 +11,7 @@ namespace Gameplay.Items
         [SerializeField] private string _keyEvent = "CREAM_PIE_EVENT";
 
         [Header("UI")] 
-        [SerializeField] private UnityEvent _onActivatePie;
-        [SerializeField] private UnityEvent _onDesactivatePie;
-        [SerializeField] private UnityEvent _onDesactivatePieAfterDelay;
+        [SerializeField] private GameObject _creamPie;
         [SerializeField] private Image _creamPieImage;
         
         Coroutine _cooldownPie;
@@ -40,15 +37,11 @@ namespace Gameplay.Items
 
         private IEnumerator CooldownPie(float duration)
         {
-            _onActivatePie?.Invoke();
+            _creamPie.SetActive(true);
             
             yield return new WaitForSeconds(duration);
             
-            _onDesactivatePie?.Invoke();
-            
-            yield return new WaitForSeconds(0.5f);
-            
-            _onDesactivatePieAfterDelay?.Invoke();
+            _creamPie.SetActive(false);
         }
     }
 }
