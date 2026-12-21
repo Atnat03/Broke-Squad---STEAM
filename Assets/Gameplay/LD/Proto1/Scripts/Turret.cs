@@ -1,7 +1,7 @@
-using System.Collections.Generic;
 using Bus;
 using Gameplay.IA;
 using Gameplay.LD.Scripts;
+using Gameplay.UI;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -24,6 +24,8 @@ namespace Gameplay.LD.Proto1
         [SerializeField] private float detectionRange = 7f;
         [SerializeField] private bool requireLineOfSight = true;
         [SerializeField] private LayerMask obstacleMask = ~0;
+        [SerializeField] private float switchMargin = 1.5f;
+        [SerializeField] private float lostSightDelay = 0.5f;
 
         [Header("Shooting")]
         [SerializeField] private TurretProjectile projectilePrefab;
@@ -45,33 +47,44 @@ namespace Gameplay.LD.Proto1
         [SerializeField] private float inactiveRotationSpeed = 3f;
         [SerializeField] private float destroyedPitch = 85f;
 
+        [Header("Target warning")]
+        [SerializeField] private float warningCooldown = 8f;
+        [SerializeField] private float warningDuration = 2f;
+        [SerializeField] private int warningPriority = 1;
+        [SerializeField] private Color warningColor = Color.softRed;
+
+        private const ulong NoTarget = ulong.MaxValue;
+
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int ColorId = Shader.PropertyToID("_Color");
+        private static float nextWarningTime;
 
         private readonly NetworkVariable<bool> isActive = new NetworkVariable<bool>(false);
         private readonly NetworkVariable<bool> isDead = new NetworkVariable<bool>(false);
         private readonly NetworkVariable<float> health = new NetworkVariable<float>(100f);
-        private readonly NetworkVariable<ulong> targetId = new NetworkVariable<ulong>(ulong.MaxValue);
+        private readonly NetworkVariable<ulong> targetId = new NetworkVariable<ulong>(NoTarget);
 
         private float nextFireTime;
+        private float lastSeenTime;
+        private float flashTimer;
         private Vector3 restForward;
         private MaterialPropertyBlock propertyBlock;
         private Color[] baseColors;
-        private float flashTimer;
 
         public bool IsActive => isActive.Value;
         public bool IsDead => isDead.Value;
         public float Health => health.Value;
         public float HealthNormalized => maxHealth > 0f ? health.Value / maxHealth : 0f;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetWarningCooldown() => nextWarningTime = 0f;
+
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();
 
-            restForward = turretHead.forward;
-            restForward.y = 0f;
-            if (restForward.sqrMagnitude < 0.001f) restForward = Vector3.forward;
-            restForward.Normalize();
+            restForward = Vector3.ProjectOnPlane(turretHead.forward, Vector3.up).normalized;
+            if (restForward == Vector3.zero) restForward = Vector3.forward;
 
             if (IsServer) health.Value = maxHealth;
 
@@ -79,6 +92,7 @@ namespace Gameplay.LD.Proto1
 
             isActive.OnValueChanged += OnStateChanged;
             isDead.OnValueChanged += OnStateChanged;
+            targetId.OnValueChanged += OnTargetChanged;
             ListenToEvent<OnLockDownStart_EVENT>(_ => SetActive(true));
             ListenToEvent<OnLockDownEnd_EVENT>(_ => SetActive(false));
             RefreshVisuals();
@@ -88,25 +102,22 @@ namespace Gameplay.LD.Proto1
         {
             isActive.OnValueChanged -= OnStateChanged;
             isDead.OnValueChanged -= OnStateChanged;
+            targetId.OnValueChanged -= OnTargetChanged;
             base.OnNetworkDespawn();
         }
 
-        private void OnStateChanged(bool previous, bool current) => RefreshVisuals();
-
         public void SetActive(bool value)
         {
-            if (!IsServer) return;
-            if (value && isDead.Value) return;
+            if (!IsServer || (value && isDead.Value)) return;
 
             isActive.Value = value;
-            if (!value) targetId.Value = ulong.MaxValue;
-            else nextFireTime = Time.time + 0.5f;
+            if (value) nextFireTime = Time.time + 0.5f;
+            else targetId.Value = NoTarget;
         }
 
         public void ApplyDamage(float damage, NetworkObject source = null)
         {
-            if (!IsServer) return;
-            if (!canBeKilled || isDead.Value || damage <= 0f) return;
+            if (!IsServer || !canBeKilled || isDead.Value || damage <= 0f) return;
 
             health.Value = Mathf.Max(0f, health.Value - damage);
             DamageFlashClientRpc();
@@ -124,7 +135,7 @@ namespace Gameplay.LD.Proto1
         {
             isDead.Value = true;
             isActive.Value = false;
-            targetId.Value = ulong.MaxValue;
+            targetId.Value = NoTarget;
         }
 
         private void Update()
@@ -141,170 +152,156 @@ namespace Gameplay.LD.Proto1
             UpdateLaser();
         }
 
-        private void CacheTint()
-        {
-            var list = new List<Renderer>();
-            if (tintRenderers != null && tintRenderers.Length > 0)
-            {
-                list.AddRange(tintRenderers);
-            }
-            else
-            {
-                foreach (var r in GetComponentsInChildren<Renderer>())
-                {
-                    if (r is LineRenderer || r is ParticleSystemRenderer) continue;
-                    list.Add(r);
-                }
-            }
-
-            tintRenderers = list.ToArray();
-            propertyBlock = new MaterialPropertyBlock();
-            baseColors = new Color[tintRenderers.Length];
-
-            for (int i = 0; i < tintRenderers.Length; i++)
-            {
-                Color c = Color.white;
-                var mat = tintRenderers[i] != null ? tintRenderers[i].sharedMaterial : null;
-                if (mat != null)
-                {
-                    if (mat.HasProperty(BaseColorId)) c = mat.GetColor(BaseColorId);
-                    else if (mat.HasProperty(ColorId)) c = mat.GetColor(ColorId);
-                }
-                baseColors[i] = c;
-            }
-        }
-
-        private void ApplyTint()
-        {
-            if (baseColors == null) return;
-
-            for (int i = 0; i < tintRenderers.Length; i++)
-            {
-                var r = tintRenderers[i];
-                if (r == null) continue;
-
-                Color c;
-                if (isDead.Value) c = deadColor;
-                else if (flashTimer > 0f && flashDuration > 0f)
-                    c = Color.Lerp(baseColors[i], damageColor, flashTimer / flashDuration);
-                else c = baseColors[i];
-
-                r.GetPropertyBlock(propertyBlock);
-                propertyBlock.SetColor(BaseColorId, c);
-                propertyBlock.SetColor(ColorId, c);
-                r.SetPropertyBlock(propertyBlock);
-            }
-        }
-
         private void ServerLogic()
         {
-            NetworkObject target = FindClosestTarget();
-            targetId.Value = target != null ? target.NetworkObjectId : ulong.MaxValue;
+            NetworkObject target = FindTarget();
+            targetId.Value = target != null ? target.NetworkObjectId : NoTarget;
 
-            if (target == null || Time.time < nextFireTime) return;
+            if (target == null || Time.time < nextFireTime || !CanSee(target)) return;
 
             nextFireTime = Time.time + fireInterval;
-            Fire(target.transform.position + Vector3.up * aimOffsetY);
+            Fire(AimPoint(target));
         }
 
-        private NetworkObject FindClosestTarget()
+        private NetworkObject FindTarget()
         {
-            NetworkObject best = null;
-            float bestDist = detectionRange;
-            Vector3 origin = muzzle.position;
+            NetworkObject closest = FindClosestVisiblePlayer();
+
+            if (TryGetTarget(out NetworkObject current))
+            {
+                if (CanSee(current))
+                {
+                    lastSeenTime = Time.time;
+                    bool muchCloser = DistanceTo(current) - DistanceTo(closest) > switchMargin;
+                    return muchCloser ? closest : current;
+                }
+
+                if (Time.time - lastSeenTime < lostSightDelay) return current;
+            }
+
+            lastSeenTime = Time.time;
+            return closest;
+        }
+
+        private NetworkObject FindClosestVisiblePlayer()
+        {
+            NetworkObject closest = null;
 
             foreach (var client in NetworkManager.Singleton.ConnectedClientsList)
             {
                 var player = client.PlayerObject;
-                if (player == null) continue;
-
-                Vector3 pos = player.transform.position + Vector3.up * aimOffsetY;
-                float d = Vector3.Distance(origin, pos);
-                if (d > bestDist) continue;
-
-                if (requireLineOfSight &&
-                    Physics.Linecast(origin, pos, obstacleMask, QueryTriggerInteraction.Ignore))
-                    continue;
-
-                best = player;
-                bestDist = d;
+                if (player == null || !CanSee(player)) continue;
+                if (closest == null || DistanceTo(player) < DistanceTo(closest)) closest = player;
             }
-            return best;
+
+            return closest;
+        }
+
+        private Vector3 AimPoint(NetworkObject target) => target.transform.position + Vector3.up * aimOffsetY;
+
+        private float DistanceTo(NetworkObject target) => Vector3.Distance(turretHead.position, AimPoint(target));
+
+        private bool CanSee(NetworkObject target)
+        {
+            float distance = DistanceTo(target);
+            if (distance > detectionRange) return false;
+            if (!requireLineOfSight) return true;
+
+            Vector3 origin = turretHead.position;
+            Vector3 direction = (AimPoint(target) - origin).normalized;
+
+            foreach (var hit in Physics.RaycastAll(origin, direction, distance, obstacleMask, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider.transform.IsChildOf(transform)) continue;
+                if (hit.collider.GetComponentInParent<TurretProjectile>() != null) continue;
+
+                var netObject = hit.collider.GetComponentInParent<NetworkObject>();
+                if (netObject != null && netObject.IsPlayerObject) continue;
+
+                return false;
+            }
+
+            return true;
         }
 
         private void Fire(Vector3 aimPoint)
         {
-            Vector3 dir = (aimPoint - muzzle.position).normalized;
+            Vector3 direction = (aimPoint - muzzle.position).normalized;
 
-            var proj = Instantiate(projectilePrefab, muzzle.position, Quaternion.LookRotation(dir));
-            proj.GetComponent<NetworkObject>().Spawn(true);
-            proj.Init(dir);
+            var projectile = Instantiate(projectilePrefab, muzzle.position, Quaternion.LookRotation(direction));
+            projectile.GetComponent<NetworkObject>().Spawn(true);
+            projectile.Init(direction);
         }
 
         private bool TryGetTarget(out NetworkObject target)
         {
             target = null;
-            return targetId.Value != ulong.MaxValue &&
+            return targetId.Value != NoTarget &&
                    NetworkManager.Singleton != null &&
-                   NetworkManager.Singleton.SpawnManager.SpawnedObjects
-                       .TryGetValue(targetId.Value, out target);
+                   NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(targetId.Value, out target);
+        }
+
+        private void OnTargetChanged(ulong previous, ulong current)
+        {
+            var localPlayer = NetworkManager.LocalClient?.PlayerObject;
+            if (localPlayer == null || current != localPlayer.NetworkObjectId) return;
+            if (Time.time < nextWarningTime) return;
+
+            nextWarningTime = Time.time + warningCooldown;
+
+            InvokeEvent(new OnShowPopupInfo_EVENT
+            {
+                KeyEvent = "turret_targeted",
+                Message = "You are targeted by a turret !",
+                ColorBackground = warningColor,
+                Priority = warningPriority,
+                Duration = warningDuration
+            });
         }
 
         private void AimVisual()
         {
             if (turretHead == null) return;
 
-            Quaternion desired;
-            float speed;
+            Vector3 direction = restForward;
+            float speed = rotationSpeed;
 
             if (isDead.Value || !isActive.Value)
             {
                 float pitch = isDead.Value ? destroyedPitch : inactivePitch;
                 Vector3 right = Vector3.Cross(Vector3.up, restForward);
-                Vector3 downDir = Quaternion.AngleAxis(pitch, right) * restForward;
-                desired = Quaternion.LookRotation(downDir);
+                direction = Quaternion.AngleAxis(pitch, right) * restForward;
                 speed = inactiveRotationSpeed;
             }
             else if (TryGetTarget(out NetworkObject target))
             {
-                Vector3 dir = (target.transform.position + Vector3.up * aimOffsetY) - turretHead.position;
-                if (dir.sqrMagnitude < 0.001f) return;
-                desired = Quaternion.LookRotation(dir);
-                speed = rotationSpeed;
-            }
-            else
-            {
-                desired = Quaternion.LookRotation(restForward);
-                speed = rotationSpeed;
+                direction = AimPoint(target) - turretHead.position;
             }
 
-            turretHead.rotation = Quaternion.Slerp(turretHead.rotation, desired, speed * Time.deltaTime);
+            if (direction.sqrMagnitude < 0.001f) return;
+
+            turretHead.rotation = Quaternion.Slerp(turretHead.rotation, Quaternion.LookRotation(direction), speed * Time.deltaTime);
         }
 
         private void UpdateLaser()
         {
             if (lineRenderer == null) return;
 
-            bool showLaser = isActive.Value && !isDead.Value;
-            lineRenderer.enabled = showLaser;
-            if (!showLaser) return;
+            lineRenderer.enabled = isActive.Value && !isDead.Value;
+            if (!lineRenderer.enabled) return;
 
             Vector3 start = muzzle.position;
-            Vector3 end;
-            Color color;
+            Vector3 end = start + muzzle.forward * detectionRange;
+            Color color = idleLaserColor;
 
             if (TryGetTarget(out NetworkObject target))
             {
-                end = target.transform.position + Vector3.up * aimOffsetY;
+                end = AimPoint(target);
                 color = lockedLaserColor;
             }
-            else
+            else if (Physics.Raycast(start, muzzle.forward, out RaycastHit hit, detectionRange, obstacleMask, QueryTriggerInteraction.Ignore))
             {
-                end = start + muzzle.forward * detectionRange;
-                if (Physics.Raycast(start, muzzle.forward, out RaycastHit hit, detectionRange,
-                        obstacleMask, QueryTriggerInteraction.Ignore))
-                    end = hit.point;
-                color = idleLaserColor;
+                end = hit.point;
             }
 
             lineRenderer.positionCount = 2;
@@ -313,6 +310,48 @@ namespace Gameplay.LD.Proto1
             lineRenderer.startColor = color;
             lineRenderer.endColor = color;
         }
+
+        private void CacheTint()
+        {
+            if (tintRenderers == null || tintRenderers.Length == 0)
+                tintRenderers = System.Array.FindAll(GetComponentsInChildren<Renderer>(),
+                    r => !(r is LineRenderer || r is ParticleSystemRenderer));
+
+            propertyBlock = new MaterialPropertyBlock();
+            baseColors = new Color[tintRenderers.Length];
+
+            for (int i = 0; i < tintRenderers.Length; i++)
+            {
+                var material = tintRenderers[i] != null ? tintRenderers[i].sharedMaterial : null;
+                baseColors[i] = Color.white;
+
+                if (material == null) continue;
+                if (material.HasProperty(BaseColorId)) baseColors[i] = material.GetColor(BaseColorId);
+                else if (material.HasProperty(ColorId)) baseColors[i] = material.GetColor(ColorId);
+            }
+        }
+
+        private void ApplyTint()
+        {
+            if (baseColors == null) return;
+
+            float flash = flashDuration > 0f ? flashTimer / flashDuration : 0f;
+
+            for (int i = 0; i < tintRenderers.Length; i++)
+            {
+                var r = tintRenderers[i];
+                if (r == null) continue;
+
+                Color color = isDead.Value ? deadColor : Color.Lerp(baseColors[i], damageColor, flash);
+
+                r.GetPropertyBlock(propertyBlock);
+                propertyBlock.SetColor(BaseColorId, color);
+                propertyBlock.SetColor(ColorId, color);
+                r.SetPropertyBlock(propertyBlock);
+            }
+        }
+
+        private void OnStateChanged(bool previous, bool current) => RefreshVisuals();
 
         private void RefreshVisuals()
         {
@@ -324,7 +363,7 @@ namespace Gameplay.LD.Proto1
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, detectionRange);
+            Gizmos.DrawWireSphere(turretHead != null ? turretHead.position : transform.position, detectionRange);
         }
     }
 }

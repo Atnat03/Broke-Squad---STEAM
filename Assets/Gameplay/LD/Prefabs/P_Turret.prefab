@@ -175,11 +175,13 @@ MonoBehaviour:
   damageColor: {r: 1, g: 0, b: 0, a: 1}
   deadColor: {r: 0.03773582, g: 0.03773582, b: 0.03773582, a: 1}
   flashDuration: 0.5
-  detectionRange: 10
+  detectionRange: 15
   requireLineOfSight: 1
   obstacleMask:
     serializedVersion: 2
     m_Bits: 585591
+  switchMargin: 1.5
+  lostSightDelay: 0.5
   projectilePrefab: {fileID: 1169626857358151560, guid: 8e4e640b285544542951008cf90e6acf, type: 3}
   muzzle: {fileID: 6306101771404584580}
   fireInterval: 1.5
@@ -192,6 +194,10 @@ MonoBehaviour:
   inactivePitch: 60
   inactiveRotationSpeed: 3
   destroyedPitch: 85
+  warningCooldown: 8
+  warningDuration: 2
+  warningPriority: 1
+  warningColor: {r: 0.8627452, g: 0.1921569, b: 0.1960784, a: 1}
 --- !u!120 &6962799528328261540
 LineRenderer:
   serializedVersion: 3
