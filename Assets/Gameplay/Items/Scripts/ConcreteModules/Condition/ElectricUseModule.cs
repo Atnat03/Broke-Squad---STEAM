@@ -87,8 +87,8 @@ namespace Gameplay.Items
 
         protected override void OnComeInHand()
         {
-            ABPrint.Print("OnComeinHand", ABColor.White);
             _isInHand = true;
+            if (!Context.Inventory) return;
             if (!Context.Inventory.IsServer) return;
             
 
