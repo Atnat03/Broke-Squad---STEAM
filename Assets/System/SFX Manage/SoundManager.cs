@@ -24,6 +24,7 @@ namespace SFX_Manage
             BuildPool();
 
             ListenToEvent<OnPlaySoundEvent>(OnPlaySound);
+            ListenToEvent<OnStopSoundEvent>(OnStopSound);
         }
 
         private void BuildClipDictionary()
@@ -74,5 +75,16 @@ namespace SFX_Manage
             src.Play();
         }
         
+        private void OnStopSound(OnStopSoundEvent e)
+        {
+            if (string.IsNullOrEmpty(e.SoundName)) return;
+            if (!clips.TryGetValue(e.SoundName, out (AudioClip, float) data)) return;
+
+            foreach (AudioSource src in pool)
+            {
+                if (src.isPlaying && src.clip == data.Item1)
+                    src.Stop();
+            }
+        }
     }
 }

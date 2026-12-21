@@ -94,6 +94,7 @@ namespace Gameplay.Other
     public struct OnAddSuccess_EVENT
     {
         public ulong ClientID;
+        public int Value;
     }
 
     public struct OnDisplayRecapDataPlayer_EVENT

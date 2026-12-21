@@ -274,7 +274,7 @@ namespace Gameplay.Controller
             
             _inventory.ClearCurrentSlot();
 
-            _playerInteract.ClearInteraction();
+            _playerInteract.ResetInteractionState();
         }
         
         #region Noclip

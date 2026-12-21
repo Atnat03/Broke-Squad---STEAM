@@ -1,12 +1,14 @@
 using Bus;
 using Gameplay.Items;
+using Gameplay.Other;
 using Gameplay.UI;
-using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
 
 public class PopUpTreasureSecured : NetworkBusListener
 {
+    [SerializeField] private int _valueGainWhenDropTreasure = 15;
+    
     public void OnCollisionEnter(Collision other)
     {
         if(!IsServer) return;
@@ -15,6 +17,12 @@ public class PopUpTreasureSecured : NetworkBusListener
         {
             if (item.Instance.GetModule(typeof(TreasureModule)) is TreasureModule treasure)
             {
+                InvokeEvent(new OnAddSuccess_EVENT
+                {
+                    ClientID = item.ThrownBy.Value,
+                    Value = _valueGainWhenDropTreasure,
+                });
+                
                 SendPopUpRpc();
             }
         }
@@ -23,7 +31,7 @@ public class PopUpTreasureSecured : NetworkBusListener
     [Rpc(SendTo.Everyone)]
     private void SendPopUpRpc()
     {
-        InvokeEvent(new OnShowPopupInfo_EVENT()
+        InvokeEvent(new OnShowPopupInfo_EVENT
         {
             KeyEvent = "TREASURE_SECURED",
             Message = "Treasure secured !",

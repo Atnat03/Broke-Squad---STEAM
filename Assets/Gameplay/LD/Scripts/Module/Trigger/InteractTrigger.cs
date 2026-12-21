@@ -86,6 +86,8 @@ namespace Gameplay.LD
             }
             
             PostPlayerIdWhoTriggerServerRpc(clientId);
+            
+            if (Context == null) return;
             Context.RequestInteract(this);
         }
         
@@ -122,6 +124,8 @@ namespace Gameplay.LD
                 CancelIcon();
             }
 
+            if (Context == null || Context.Element == null || !IsSpawned) return;
+            
             if (!Context.Element._alreadySaved && !Context.Element._isSaveForVision.Value && data.State)
             {
                 AskForSaveForVisionRpc();

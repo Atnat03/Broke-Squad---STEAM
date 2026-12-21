@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fba00ee032b4e01b43c9681c20ffab8, type: 3}
   m_Name: SO_IT_AntoineTest
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Items.SO_Item
-  ID: 0
+  ID: 50
   ItemName: Wooden Plank
   VisualPrefabLocal: {fileID: 2897417623498628440, guid: 3817e6d66723b6d45bf33d0c4d3a59f4, type: 3}
   VisualPrefabRemote: {fileID: 2897417623498628440, guid: 87a939f72fa526242a480b5dc126dd0b, type: 3}
@@ -36,23 +36,32 @@ MonoBehaviour:
   Weight: 1
   OffsetRotationDrop: {x: 0, y: 0, z: 0}
   FirstActionList:
-  - rid: 650602292645200031
+  - rid: 3391097666208531133
   SecondActionList:
   - rid: 7202345609054912641
   PassifList:
   - rid: 7202345609054912642
   - rid: 7203101205303918804
+  AlreadyOnVision: 0
+  VisionColor:
+    serializedVersion: 2
+    rgba: 4278190335
+  ShowPingOnVision: 1
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 650602292645200031
-      type: {class: SelfHealModule, ns: Gameplay.Items, asm: Assembly-CSharp}
+    - rid: 3391097666208531133
+      type: {class: PaintingModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
         _condition:
           rid: -2
-        _amont: 10
+        inkColor: {r: 0, g: 0, b: 0, a: 1}
+        radius: 0.05
+        hardness: 0.6
+        maxDistance: 2
+        _stepPainting: 0.025
     - rid: 7202345609054912641
       type: {class: ThrowModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
@@ -65,7 +74,6 @@ MonoBehaviour:
         _maxTorqueForce: {x: 5, y: 0, z: 0}
         _spawnDistance: {x: 0.2, y: 0, z: 0.7}
         _stringName: SFX_SO_Joueur/Throw Item
-        _volume: 0.5
     - rid: 7202345609054912642
       type: {class: DamageWithVelocityModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
@@ -73,6 +81,7 @@ MonoBehaviour:
         _damage: 10
         _canDamagePlayer: 1
         _destroyOnApplyDamage: 0
+        _hitSound: 
     - rid: 7203101205303918804
       type: {class: BreakWithVelocity, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:

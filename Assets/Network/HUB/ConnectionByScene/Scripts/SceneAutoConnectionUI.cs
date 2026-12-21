@@ -30,7 +30,7 @@ namespace Network.HUB
         {
             int n = SceneManager.sceneCountInBuildSettings;
         
-            for (int i = 1; i < n; i++)
+            for (int i = 2; i < n; i++)
             {
                 SceneListElement item = Instantiate(_sceneListPrefab, _sceneListParent);
             

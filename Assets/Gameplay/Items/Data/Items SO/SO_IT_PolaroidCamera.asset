@@ -41,9 +41,11 @@ MonoBehaviour:
   - rid: 7202345609054912641
   PassifList:
   - rid: 7202345609054912642
+  AlreadyOnVision: 0
   VisionColor:
     serializedVersion: 2
-    rgba: 4278190335
+    rgba: 4294967295
+  ShowPingOnVision: 0
   references:
     version: 2
     RefIds:
@@ -68,6 +70,7 @@ MonoBehaviour:
         _damage: 10
         _canDamagePlayer: 1
         _destroyOnApplyDamage: 0
+        _hitSound: 
     - rid: 7693030440034631877
       type: {class: PolaroidCameraModule, ns: Gameplay.Items, asm: Assembly-CSharp}
       data:
@@ -75,3 +78,4 @@ MonoBehaviour:
           rid: -2
         _pictureToDropPrefab: {fileID: 4435350158954897153, guid: 48ade7cdf41bc8b46a96c123be52f2a1, type: 3}
         _photoSize: {x: 640, y: 640}
+        _cooldown: 1.5
