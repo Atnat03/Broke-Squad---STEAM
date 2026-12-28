@@ -15,6 +15,7 @@ namespace Gameplay.Other
         
         [Header("UI")]
         [SerializeField] private GameObject _uiPause;
+        [SerializeField] private GameObject _uiSettingsPause;
         
         private static bool _isPause;
         public static bool Paused => _isPause;
@@ -24,6 +25,7 @@ namespace Gameplay.Other
             _bridge.PlayerInput.OnPause += UpdatePause;
                 
             _uiPause.gameObject.SetActive(false);
+            _uiSettingsPause.gameObject.SetActive(false);
         }
 
         private void UpdatePause()
@@ -31,6 +33,7 @@ namespace Gameplay.Other
             _isPause = !_isPause;
             
             _uiPause.gameObject.SetActive(_isPause);
+            if(!_isPause) _uiSettingsPause.gameObject.SetActive(false);
             
             Cursor.visible = !_isPause;
             Cursor.lockState = !_isPause ? CursorLockMode.Locked : CursorLockMode.None;
@@ -38,5 +41,7 @@ namespace Gameplay.Other
 
             _bridge.PlayerController.SetInputEnabled(!_isPause);
         }
+        
+        public void TogglePause() => UpdatePause();
     }
 }
