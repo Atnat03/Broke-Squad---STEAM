@@ -1,5 +1,6 @@
 using System;
 using Bus;
+using Gameplay.PlayerData;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -106,7 +107,7 @@ namespace Gameplay.Controller
         private void Awake()
         {
             _cam = GetComponent<Camera>();
-            _sensMultiplier = PlayerPrefs.GetFloat("MouseSensitivity", 1f);
+            _sensMultiplier = PlayerSettingsStoring.Data.mouseSensitivity;
             playerInput.OnMouseMovement += OnMouseMove;
             playerInput.OnLeanInput += EnterLeanMode;
             playerInput.OnLeanInputCanceled += ExitLeanMode;
@@ -119,6 +120,7 @@ namespace Gameplay.Controller
             playerInput.OnMouseMovement -= OnMouseMove;
             playerInput.OnLeanInput -= EnterLeanMode;
             playerInput.OnLeanInputCanceled -= ExitLeanMode;
+            base.OnDestroy();
         }
 
         private void Start()
@@ -198,7 +200,7 @@ namespace Gameplay.Controller
             
         }
 
-        public void ReloadSensitivity() => _sensMultiplier = PlayerPrefs.GetFloat("MouseSensitivity", 1f);
+        public void ReloadSensitivity() => _sensMultiplier = PlayerSettingsStoring.Data.mouseSensitivity;
         private void OnMouseMove(Vector2 value) => _mouseMovement = value;
         private void EnterLeanMode() => _leanMode = true;
 

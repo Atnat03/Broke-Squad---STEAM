@@ -1,4 +1,5 @@
 using Gameplay.Controller;
+using Gameplay.PlayerData;
 using UnityEngine;
 
 public class CameraFreeRotateLook : MonoBehaviour
@@ -6,13 +7,9 @@ public class CameraFreeRotateLook : MonoBehaviour
     public const string Key = "MouseSensitivity";
     
     [SerializeField] PlayerInput _playerInput;
-
-    private float _sensitivity;
     
     void OnEnable()
     {
-        _sensitivity = PlayerPrefs.GetFloat(Key);
-        
         _playerInput.OnMouseMovement += UpdateRotation;
     }
     
@@ -24,7 +21,7 @@ public class CameraFreeRotateLook : MonoBehaviour
 
     private void UpdateRotation(Vector2 input)
     {
-        float rotationY = input.x * _sensitivity;
+        float rotationY = input.x * PlayerSettingsStoring.Data.mouseSensitivity;
 
         transform.Rotate(0f, rotationY, 0f, Space.Self);
     }

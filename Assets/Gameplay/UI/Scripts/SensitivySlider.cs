@@ -1,4 +1,5 @@
 using Bus;
+using Gameplay.PlayerData;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,30 +12,32 @@ namespace Gameplay.UI.Scripts
 {
     public class SensitivySlider : MonoBusListener
     {
-        public const string Key = "MouseSensitivity";
 
         [SerializeField] private Slider slider;
-        [SerializeField] private TMP_Text valueLabel; // optional
+        [SerializeField] private TMP_Text valueLabel; 
 
         private void Start()
         {
             slider.minValue = 0.1f;
             slider.maxValue = 3f;
-            float saved = PlayerPrefs.GetFloat(Key, 1f);
+            
+            float saved = PlayerSettingsStoring.Data.mouseSensitivity;
             slider.SetValueWithoutNotify(saved);
             UpdateLabel(saved);
             slider.onValueChanged.AddListener(OnChanged);
         }
+        
+        private void OnDisable() => PlayerSettingsStoring.Save();
 
         protected override void OnDestroy()
         {
             slider.onValueChanged.RemoveListener(OnChanged);
-            PlayerPrefs.Save();
+            base.OnDestroy();
         }
 
         private void OnChanged(float v)
         {
-            PlayerPrefs.SetFloat(Key, v);
+            PlayerSettingsStoring.Data.mouseSensitivity = v;
             UpdateLabel(v);
             InvokeEvent(new SensitivityChange_EVENT());
         }
