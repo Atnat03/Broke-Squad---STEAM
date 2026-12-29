@@ -26,6 +26,12 @@ namespace Gameplay.Items
         [Header("Spawn Position")]
         [SerializeField] private Vector3 _spawnDistance = new Vector3(0.2f,0,0.7f);
         
+        [Header("Full Charge Shake")]
+        [SerializeField] private bool _shakeAtMaxCharge = true;
+        [SerializeField] private float _shakeDuration = 0.15f;
+        [SerializeField] private float _shakeMagnitude = 0.03f;
+        
+        
         private float _charge;
         private Coroutine _chargeCoroutine;
 
@@ -227,7 +233,19 @@ namespace Gameplay.Items
                 yield return null;
             }
             _charge = 1f;
+            
+            if (_shakeAtMaxCharge)
+            {
+                Context.Inventory.InvokeEvent(new OnCameraShakeEvent
+                {
+                    PlayerClientId = Context.Inventory.OwnerClientId,
+                    Duration = _shakeDuration,
+                    Magnitude = _shakeMagnitude,
+                    Everyone = false
+                });
+            }
         }
+        
 
         private void SendToUI(bool state)
         {
