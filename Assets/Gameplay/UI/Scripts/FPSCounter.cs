@@ -1,4 +1,5 @@
 using Bus;
+using Gameplay.PlayerData;
 using TMPro;
 using UnityEngine;
 
@@ -33,7 +34,7 @@ namespace Gameplay.UI.Scripts
         void Awake()
         {
             ListenToEvent<FPSCounterChangeVisual_EVENT>(ChangeFPSCounterVisual);
-            text.gameObject.SetActive(false);
+            text.gameObject.SetActive(PlayerSettingsStoring.Data.showFps);
         }
         
         void ChangeFPSCounterVisual(FPSCounterChangeVisual_EVENT evt)

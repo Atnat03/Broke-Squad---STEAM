@@ -18,8 +18,12 @@ namespace Gameplay.PlayerData
     public class SettingsData
     {
         public int version = 1;
+        
         public float mouseSensitivity = 1f;
         public List<ChannelData> channels = new();
+        
+        public bool showFps = false;
+        public int fpsLimit = 60;
         
     }
     public static class PlayerSettingsStoring

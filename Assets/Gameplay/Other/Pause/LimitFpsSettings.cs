@@ -1,5 +1,6 @@
 using System;
 using Bus;
+using Gameplay.PlayerData;
 using MyPrint;
 using TMPro;
 using UnityEngine;
@@ -16,11 +17,15 @@ public class LimitFpsSettings : MonoBusListener
     [Header("UI")]
     [SerializeField] private Slider _sliderFps;
     [SerializeField] private TMP_InputField _inputTextFps;
+    [SerializeField] private Toggle _toggleFps;
 
     private void Start()
     {
         _sliderFps.minValue = 0f;
         _sliderFps.maxValue = 1f;
+        
+        _currentFps = PlayerSettingsStoring.Data.fpsLimit;
+        _toggleFps.SetIsOnWithoutNotify(PlayerSettingsStoring.Data.showFps);
 
         UpdateFps();
     }
@@ -45,6 +50,7 @@ public class LimitFpsSettings : MonoBusListener
     private void UpdateFps()
     {
         _currentFps = Mathf.Clamp(_currentFps, _minimumFpsAvailable, _maximumFpsAvailable);
+        PlayerSettingsStoring.Data.fpsLimit = _currentFps;
 
         Application.targetFrameRate = _currentFps;
 
@@ -56,9 +62,9 @@ public class LimitFpsSettings : MonoBusListener
 
     public void ToggleFpsCounter(Toggle toggle)
     {
-        InvokeEvent(new FPSCounterChangeVisual_EVENT
-        {
-            show = toggle.isOn
-        });
+        PlayerSettingsStoring.Data.showFps = toggle.isOn;
+        InvokeEvent(new FPSCounterChangeVisual_EVENT { show = toggle.isOn });
     }
+    
+    private void OnDisable() => PlayerSettingsStoring.Save();
 }
